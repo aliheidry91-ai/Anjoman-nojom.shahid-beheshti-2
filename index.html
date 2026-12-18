@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>انجمن نجوم دبیرستان شهید بهشتی ۲</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Tahoma,Arial,sans-serif;
+  color:#f2f4ff;
+  background:
+    radial-gradient(ellipse at 20% 10%,#1a2851 0%,transparent 45%),
+    radial-gradient(ellipse at 80% 80%,#241743 0%,transparent 45%),
+    #080d20;
+  line-height:1.9;
+}
+header{
+  text-align:center;
+  padding:30px 15px 20px;
+  background:linear-gradient(135deg,#111b3d,#251646);
+  border-bottom:1px solid #39436d;
+}
+.logo{
+  font-size:45px;
+  margin-bottom:5px;
+}
+header h1{
+  margin:0;
+  font-size:clamp(21px,5vw,34px);
+  color:#fff;
+}
+header p{color:#b9c6ef;margin:5px 0 0}
+nav{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+  padding:13px 10px;
+  background:#101831;
+  position:sticky;
+  top:0;
+  z-index:10;
+  border-bottom:1px solid #303b63;
+}
+nav button{
+  border:1px solid #45517c;
+  border-radius:20px;
+  padding:8px 15px;
+  color:#e8edff;
+  background:#1b2748;
+  cursor:pointer;
+  font-family:inherit;
+  font-size:14px;
+}
+nav button:hover,nav button.active{
+  background:#6651a5;
+  border-color:#a18be9;
+}
+main{max-width:1100px;margin:auto;padding:25px 16px}
+.page{display:none;animation:appear .35s ease}
+.page.active{display:block}
+@keyframes appear{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+h2{
+  color:#c8baff;
+  font-size:25px;
+  margin-top:5px;
+}
+.intro{
+  color:#c6cde8;
+  max-width:800px;
+}
+.panel{
+  background:linear-gradient(145deg,#172342,#17152f);
+  border:1px solid #35436e;
+  border-radius:18px;
+  padding:20px;
+  margin:18px 0;
+  box-shadow:0 10px 30px #0003;
+}
+.hero{
+  text-align:center;
+  padding:25px 10px 10px;
+}
+.hero h2{font-size:30px}
+.hero p{color:#c8d1f1}
+.solar-wrap{
+  height:340px;
+  max-width:650px;
+  margin:20px auto;
+  position:relative;
+  overflow:hidden;
+  border-radius:20px;
+  background:radial-gradient(ellipse,#17264b 0%,#0a1026 68%);
+  border:1px solid #303e69;
+}
+.sun{
+  width:58px;height:58px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#fff6ad,#ffb52e 55%,#ed5b1e);
+  box-shadow:0 0 25px #ffb52e,0 0 60px #ff8b27;
+  position:absolute;left:50%;top:50%;
+  transform:translate(-50%,-50%);
+}
+.orbit{
+  position:absolute;
+  left:50%;top:50%;
+  border:1px solid #63749a55;
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  animation:orbit 12s linear infinite;
+}
+.orbit .planet{
+  position:absolute;
+  left:50%;top:-6px;
+  transform:translateX(-50%);
+  width:12px;height:12px;border-radius:50%;
+}
+.o1{width:95px;height:95px;animation-duration:4s}
+.o2{width:140px;height:140px;animation-duration:7s}
+.o3{width:190px;height:190px;animation-duration:10s}
+.o4{width:245px;height:245px;animation-duration:15s}
+.o5{width:300px;height:300px;animation-duration:21s}
+.o1 .planet{background:#aaa6a0}
+.o2 .planet{background:#dca36a;width:16px;height:16px}
+.o3 .planet{background:#4b9de0;width:17px;height:17px}
+.o4 .planet{background:#c75d3f;width:14px;height:14px}
+.o5 .planet{background:#d9b47c;width:22px;height:22px}
+@keyframes orbit{
+  from{transform:translate(-50%,-50%) rotate(0)}
+  to{transform:translate(-50%,-50%) rotate(360deg)}
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:15px;
+  margin-top:20px;
+}
+.card{
+  background:#172342;
+  border:1px solid #35436e;
+  border-radius:16px;
+  padding:17px;
+  transition:.25s;
+}
+.card:hover{
+  transform:translateY(-4px);
+  border-color:#a18be9;
+}
+.card h3{color:#d7ceff;margin:5px 0}
+.card p{color:#c4cce8;font-size:14px}
+.art{
+  height:125px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  font-size:65px;
+  background:radial-gradient(circle at 50% 45%,#3e4f83,#111a35 70%);
+}
+.planet-row{
+  display:flex;flex-wrap:wrap;gap:10px;
+  margin-top:15px;
+}
+.planet-chip{
+  padding:8px 13px;
+  border-radius:20px;
+  background:#26365d;
+  color:#e5eaff;
+  font-size:14px;
+}
+.notice{
+  border-right:4px solid #9b83e8;
+  background:#252044;
+  padd
+  ing:13px 16px;
+  border-radius:10px;
+  color:#d9d2fa;
+}
+.timeline{
+  border-right:2px solid #8975d1;
+  padding-right:20px;
+  margin-right:8px;
+}
+.event{margin:20px 0;position:relative}
+.event:before{
+  content:"";
+  position:absolute;
+  right:-27px;top:10px;
+  width:12px;height:12px;
+  border-radius:50%;
+  background:#b4a1ff;
+}
+.event strong{color:#d4c8ff}
+footer{
+  text-align:center;
+  padding:22px;
+  color:#aab5d8;
+  border-top:1px solid #303b63;
+  margin-top:35px;
+  font-size:13px;
+}
+@media(max-width:600px){
+  nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}
+  nav button{white-space:nowrap}
+  .solar-wrap{height:290px}
+  .o5{width:260px;height:260px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🔭</div>
+  <h1>انجمن نجوم دبیرستان شهید بهشتی ۲</h1>
+  <p>سفری از زمین تا بی‌نهایت جهان</p>
+</header>
+
+<nav>
+  <button class="active" data-page="home">خانه</button>
+  <button data-page="astronomy">دربارهٔ نجوم</button>
+  <button data-page="exhibition">نمایشگاه</button>
+  <button data-page="library">کتابخانه</button>
+  <button data-page="tools">ابزار رصد</button>
+  <button data-page="space">سفر انسان به فضا</button>
+</nav>
+
+<main>
+
+<section id="home" class="page active">
+  <div class="hero">
+    <h2>به دنیای شگفت‌انگیز نجوم خوش آمدید!</h2>
+    <p>اینجا پنجره‌ای به سوی سیاره‌ها، ستاره‌ها و کهکشان‌های دوردست است.</p>
+  </div>
+
+  <div class="solar-wrap">
+    <div class="sun"></div>
+    <div class="orbit o1"><div class="planet"></div></div>
+    <div class="orbit o2"><div class="planet"></div></div>
+    <div class="orbit o3"><div class="planet"></div></div>
+    <div class="orbit o4"><div class="planet"></div></div>
+    <div class="orbit o5"><div class="planet"></div></div>
+  </div>
+
+  <div class="panel">
+    <h2>نجوم؛ دریچه‌ای به ناشناخته‌ها</h2>
+    <p class="intro">
+      نجوم دانش مطالعهٔ اجرام آسمانی و پدیده‌های جهان است.
+      با کمک آن می‌توانیم دربارهٔ سیاره‌ها، ستاره‌ها، کهکشان‌ها
+      و تاریخ شگفت‌انگیز کیهان بیشتر بدانیم.
+    </p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="art">🪐</div>
+      <h3>منظومهٔ شمسی</h3>
+      <p>با خورشید و سیاره‌هایی که به دور آن می‌گردند آشنا شوید.</p>
+    </div>
+    <div class="card">
+      <div class="art">🌌</div>
+      <h3>کهکشان‌ها</h3>
+      <p>جهان پر از مجموعه‌های عظیم ستاره‌ای و منظومه‌هاست.</p>
+    </div>
+    <div class="card">
+      <div class="art">🔭</div>
+      <h3>رصد آسمان</h3>
+      <p>با ابزارهای رصدی، آسمان شب را بهتر بشناسید.</p>
+    </div>
+  </div>
+</section>
+
+<section id="astronomy" class="page">
+  <h2>دربارهٔ نجوم</h2>
+  <p class="intro">در این بخش با بعضی از شگفتی‌های جهان آشنا می‌شویم.</p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="art">🪐</div>
+      <h3>سیاره‌ها</h3>
+      <p>سیاره‌ها اجرامی هستند که به دور ستاره‌ها می‌گردند و نور ستارهٔ خود را بازتاب می‌دهند.</p>
+      <div class="planet-row">
+        <span class="planet-chip">عطارد</span>
+        <span class="planet-chip">زهره</span>
+        <span class="planet-chip">زمین</span>
+        <span class="planet-chip">مریخ</span>
+        <span class="planet-chip">مشتری</span>
+        <span class="planet-chip">زحل</span>
+        <span class="planet-chip">اورانوس</span>
+        <span class="planet-chip">نپتون</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="art">⭐</div>
+      <h3>ستاره‌ها</h3>
+      <p>ستاره‌ها کره‌های عظیمی از گازهای داغ هستند که درون آن‌ها انرژی تولید می‌شود. خورشید نزدیک‌ترین ستاره به زمین است.</p>
+    </div>
+
+    <div class="card">
+      <div class="art">🌌</div>
+      <h3>کهکشان راه شیری</h3>
+      <p>راه شیری کهکشانی است که منظومهٔ شمسی ما در یکی از بخش‌های آن قرار دارد.</p>
+    </div>
+
+    <div class="card">
+      <div class="art">☁️</div>
+      <h3>سحابی‌ها</h3>
+      <p>سحابی‌ها ابرهای بزرگی از گاز و غبار در فضای میان‌ستاره‌ای هستند. برخی از آن‌ها محل شکل‌گیری ستاره‌ها هستند.</p>
+    </div>
+
+    <div class="card">
+      <div class="art">✨</div>
+      <h3>صورت‌های فلکی</h3>
+      <p>صورت فلکی الگویی فرضی از ستاره‌ها در آسمان است که نام‌ها و شکل‌های گوناگونی دارد.</p>
+    </div>
+  </div>
+</section>
+
+<
+  section id="exhibition" class="page">
+  <h2>نمایشگاه انجمن</h2>
+  <p class="intro">گوشه‌ای برای نمایش تصاویر رصدها، فعالیت‌ها و دستاوردهای اعضای انجمن.</p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="art">🌙</div>
+      <h3>ماه در آسمان شب</h3>
+      <p>تصویری از یکی از زیباترین اجرام آسمان شب.</p>
+    </div>
+    <div class="card">
+      <div class="art">🪐</div>
+      <h3>سیاره‌ها</h3>
+      <p>دنیای رنگارنگ سیاره‌های منظومهٔ شمسی.</p>
+    </div>
+    <div class="card">
+      <div class="art">🔭</div>
+      <h3>فعالیت‌های انجمن</h3>
+      <p>گزارش تصویری برنامه‌ها و رصدهای گروهی.</p>
+    </div>
+  </div>
+
+  <p class="notice">بخش بارگذاری عکس توسط مدیر، در مرحلهٔ راه‌اندازی سامانهٔ مدیریت فعال خواهد شد.</p>
+</section>
+
+<section id="library" class="page">
+  <h2>کتابخانهٔ نجوم</h2>
+  <p class="intro">در این بخش منابع آموزشی و فایل‌های مرتبط با نجوم قرار خواهند گرفت.</p>
+
+  <div class="panel">
+    <h3>📚 کتاب‌ها و منابع آموزشی</h3>
+    <p>به‌زودی فایل‌های آموزشی و منابع قابل دریافت در این قسمت نمایش داده می‌شوند.</p>
+  </div>
+  <div class="panel">
+    <h3>📄 مقاله‌ها و جزوه‌ها</h3>
+    <p>جزوه‌ها، مقاله‌ها و محتوای علمی انجمن در این بخش گردآوری خواهند شد.</p>
+  </div>
+  <p class="notice">امکان بارگذاری و دریافت فایل‌ها پس از راه‌اندازی بخش مدیریت فعال می‌شود.</p>
+</section>
+
+<section id="tools" class="page">
+  <h2>ابزار رصد</h2>
+  <p class="intro">چند ابزار کاربردی برای شروع رصد و شناخت بهتر آسمان.</p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="art">🔭</div>
+      <h3>تلسکوپ</h3>
+      <p>برای مشاهدهٔ دقیق‌تر ماه، سیاره‌ها و اجرام دوردست از تلسکوپ استفاده می‌شود.</p>
+    </div>
+    <div class="card">
+      <div class="art">👀</div>
+      <h3>دوربین دوچشمی</h3>
+      <p>ابزاری مناسب برای شروع رصد آسمان و مشاهدهٔ میدان دید گسترده‌تر است.</p>
+    </div>
+    <div class="card">
+      <div class="art">🧭</div>
+      <h3>نقشهٔ آسمان</h3>
+      <p>نقشهٔ آسمان به شناسایی صورت‌های فلکی و پیدا کردن اجرام آسمانی کمک می‌کند.</p>
+    </div>
+    <div class="card">
+      <div class="art">📓</div>
+      <h3>دفتر ثبت رصد</h3>
+      <p>زمان، شرایط آسمان و مشاهدات خود را ثبت کنید تا تجربه‌های رصدی شما ماندگار شوند.</p>
+    </div>
+  </div>
+</section>
+
+<section id="space" class="page">
+  <h2>سفر انسان به فضا</h2>
+  <p class="intro">نگاهی به مسیر شگفت‌انگیز انسان از نخستین پروازهای فضایی تا کاوش‌های امروزی.</p>
+
+  <div class="panel">
+    <div class="timeline">
+      <div class="event">
+        <strong>آغاز عصر فضا</strong>
+        <p>با پرتاب نخستین ماهواره‌های مصنوعی، عصر اکتشافات فضایی آغاز شد.</p>
+      </div>
+      <div class="event">
+        <strong>نخستین انسان در فضا</strong>
+        <p>یوری گاگارین، فضانورد شوروی، نخستین انسانی بود که به فضا سفر کرد.</p>
+      </div>
+      <div class="event">
+        <strong>قدم گذاشتن انسان روی ماه</strong>
+        <p>در مأموریت آپولو ۱۱، انسان برای نخستین بار روی سطح ماه قدم گذاشت.</p>
+      </div>
+      <div class="event">
+        <strong>ایستگاه فضایی بین‌المللی</strong>
+        <p>آزمایشگاهی بزرگ در مدار زمین که فضانوردان در آن پژوهش‌های علمی انجام می‌دهند.</p>
+      </div>
+      <div class="event">
+        <strong>کاوش‌های رباتیک</strong>
+        <p>کاوشگرها و مریخ‌نوردها اطلاعات ارزشمندی از سیاره‌ها و اجرام دیگر منظومهٔ شمسی جمع‌آوری می‌کنند.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  انجمن نجوم دبیرستان شهید بهشتی ۲
+  <br>
+  آسمان، آغاز پرسش‌های بی‌پایان ماست.
+</footer>
+
+<script>
+const buttons = document.querySelectorAll("nav button");
+const pages = document.querySelectorAll(".page");
+
+buttons.forEach(button => {
+  button.addEventListener("click", () => {
+    const target = button.dataset.page;
+
+    pages.forEach(page => page.classList.remove("active"));
+    buttons.forEach(item => item.classList.remove("active"));
+
+    document.getElementById(target).classList.add("active");
+    button.classList.add("active");
+
+    window.scrollTo({top: 0, behavior: "smooth"});
+  });
+});
+</script>
+
+</body>
+</html>
