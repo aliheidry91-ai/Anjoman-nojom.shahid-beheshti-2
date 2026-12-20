@@ -8,7 +8,7 @@
 <style>
 :root{--bg:#070c1b;--panel:#121c36;--panel2:#192647;--line:#34456f;--text:#f2f5ff;--muted:#bbc8e8;--accent:#a99aff;--blue:#70c8ff;--danger:#ff8c9a;--good:#7de0b0}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 18% 0%,#1d2b55 0,transparent 42%),radial-gradient(ellipse at 85% 70%,#2b1746 0,transparent 36%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9;min-height:100vh}button,input,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:13px}.panel{background:linear-gradient(145deg,#172443ed,#11182fed);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 12px 32px #0004}.btn{border:1px solid #596b9e;background:#27375f;color:white;border-radius:12px;padding:10px 15px}.btn.primary{background:linear-gradient(135deg,#6558aa,#3d76a3);border-color:#9c91d8}.btn.danger{background:#562838;border-color:#a85c76}.field{width:100%;border:1px solid #46577f;background:#0d1730;color:white;border-radius:11px;padding:11px 12px;outline:none}.field:focus{border-color:var(--accent)}label{display:block;color:#d9e1ff;margin:8px 0 5px}
-.login-screen{min-height:100vh;display:grid;place-items:center;padding:18px}.login-card{width:min(100%,480px);text-align:center}.brand-icon{font-size:46px}.login-card h1{font-size:24px;margin:5px 0}.login-tabs{display:flex;gap:8px;margin:18px 0}.login-tabs button{flex:1}.login-tabs button.active{background:#6558aa;border-color:#a99aff}
+.login-screen{position:fixed;inset:0;z-index:100;min-height:100vh;display:grid;place-items:center;padding:18px;background:#070c1bf2;backdrop-filter:blur(8px)}.login-card{width:min(100%,480px);text-align:center}.brand-icon{font-size:46px}.login-card h1{font-size:24px;margin:5px 0}.login-tabs{display:flex;gap:8px;margin:18px 0}.login-tabs button{flex:1}.login-tabs button.active{background:#6558aa;border-color:#a99aff}
 .top{padding:22px 16px 18px;text-align:center;background:linear-gradient(140deg,#111c3a,#261844);border-bottom:1px solid #3b4774}.brandline{display:flex;align-items:center;justify-content:center;gap:12px}.brandline img{width:58px;height:58px;object-fit:contain;border-radius:14px}.brandline h1{font-size:clamp(20px,4vw,32px);margin:0}.top p{margin:5px 0 0;color:var(--muted)}.menu-open{position:absolute;right:14px;top:20px;background:#1a294b;border:1px solid #536792;color:#fff;border-radius:12px;padding:8px 13px}.nav{display:flex;gap:8px;overflow-x:auto;padding:12px 15px;background:#0c142aee;position:sticky;top:0;z-index:15;border-bottom:1px solid #303d66}.nav button{white-space:nowrap;background:#1a294b;border:1px solid #40517b;color:#edf1ff;border-radius:20px;padding:8px 14px}.nav button.active{background:#6155a0;border-color:#ab9be8}
 .drawer-shade{position:fixed;inset:0;background:#0009;z-index:50}.drawer{position:fixed;right:0;top:0;bottom:0;width:min(86vw,340px);background:#101a33;border-left:1px solid #53658f;z-index:51;padding:20px;overflow:auto;transform:translateX(105%);transition:transform .25s}.drawer.open{transform:translateX(0)}.drawer button{display:block;width:100%;margin:8px 0;text-align:right}.content{max-width:1180px;margin:auto;padding:22px 16px}.page{display:none;animation:show .25s ease}.page.active{display:block}@keyframes show{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}h2{font-size:25px;color:#d7ceff;margin:4px 0 12px}h3{color:#d8e1ff;margin:5px 0 9px}.hero{text-align:center;padding:14px 0 4px}.hero h2{font-size:clamp(25px,5vw,36px)}.hero p{max-width:760px;margin:8px auto;color:#c4d0ee}
 .solar{height:350px;max-width:760px;position:relative;margin:25px auto;overflow:hidden;border:1px solid #33446f;border-radius:24px;background:radial-gradient(ellipse at 50% 50%,#182c55 0,#0a142d 62%,#070d1d 100%)}.stars{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#9fc9ff 1px,transparent 1.5px);background-size:73px 67px,119px 103px;background-position:9px 5px,32px 28px;opacity:.55}.sun{position:absolute;left:50%;top:50%;width:61px;height:61px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff5b4,#ffc04b 52%,#f07827);box-shadow:0 0 25px #ffbc49,0 0 70px #ff9a34}.orbit{position:absolute;left:50%;top:50%;border:1px solid #9db8e744;border-radius:50%;transform:translate(-50%,-50%);animation:spin linear infinite}.orbit i{position:absolute;left:50%;top:-6px;transform:translateX(-50%);border-radius:50%;display:block}.o1{width:91px;height:91px;animation-duration:5s}.o2{width:132px;height:132px;animation-duration:8s}.o3{width:177px;height:177px;animation-duration:11s}.o4{width:225px;height:225px;animation-duration:15s}.o5{width:275px;height:275px;animation-duration:20s}.o6{width:315px;height:315px;animation-duration:26s}.o7{width:345px;height:345px;animation-duration:32s}.o8{width:355px;height:355px;animation-duration:39s}.o1 i{width:9px;height:9px;background:#a5a6ae}.o2 i{width:14px;height:14px;background:#d8a16b}.o3 i{width:15px;height:15px;background:#4b9ee4;box-shadow:0 0 7px #4b9ee4}.o4 i{width:12px;height:12px;background:#d35e45}.o5 i{width:23px;height:23px;background:#d5b27c}.o6 i{width:20px;height:20px;background:#d8c28c;box-shadow:0 0 0 5px #d8c28c33}.o7 i{width:17px;height:17px;background:#7dd8db}.o8 i{width:17px;height:17px;background:#477be0}@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
@@ -17,12 +17,12 @@
 </style>
 </head>
 <body>
-<div id="loginScreen" class="login-screen">
+<div id="loginScreen" class="login-screen hidden">
   <div class="panel login-card">
     <div class="brand-icon">🔭</div>
     <h1>انجمن نجوم دبیرستان شهید بهشتی ۲</h1>
-    <p class="muted">برای ورود، نوع دسترسی خود را انتخاب کنید.</p>
-    <div class="login-tabs"><button id="visitorTab" class="btn active" type="button">ورود بازدیدکننده</button><button id="adminTab" class="btn" type="button">ورود مدیر</button></div>
+    <p class="muted">ورود فقط برای مدیر انجمن است. بازدیدکنندگان بدون ورود می‌توانند سایت را ببینند.</p>
+    <div class="login-tabs"><button id="visitorTab" class="btn hidden" type="button" aria-hidden="true">بازدیدکننده</button><button id="adminTab" class="btn active" type="button">ورود مدیر</button></div>
     <form id="loginForm">
       <label for="loginPassword">گذرواژه</label>
       <input id="loginPassword" class="field" type="password" autocomplete="current-password" required placeholder="گذرواژه را وارد کنید">
@@ -32,9 +32,9 @@
   </div>
 </div>
 
-<div id="app" class="hidden">
+<div id="app">
 <header class="top">
-  <button class="menu-open" id="openMenu" aria-label="باز کردن منو">☰ ✦</button>
+  <button class="menu-open" id="openMenu" aria-label="باز کردن منو">☰ ✦</button><button class="btn" id="adminLoginButton" style="position:absolute;left:14px;top:20px">ورود مدیر</button>
   <div class="brandline"><img id="siteLogo" class="hidden" alt="نشان انجمن"><div><h1 id="siteTitle">انجمن نجوم دبیرستان شهید بهشتی ۲</h1><p id="siteSubtitle">سفری از زمین تا بی‌نهایت جهان</p></div></div>
 </header>
 <nav id="nav" class="nav"></nav>
@@ -129,7 +129,7 @@
 
 <script>
 const $ = function(id){return document.getElementById(id);};
-const state = {role:null,loginRole:"visitor",site:null,files:[],activePage:"home",musicIndex:0};
+const state = {role:"visitor",loginRole:"admin",site:null,files:[],activePage:"home",musicIndex:0};
 function selectLoginRole(role){
  state.loginRole=role;
  $("visitorTab").classList.toggle("active",role==="visitor");
@@ -175,6 +175,7 @@ function selectRole(role){
 }
 $("visitorTab").addEventListener("click",function(){selectRole("visitor");});
 $("adminTab").addEventListener("click",function(){selectRole("admin");});
+$("adminLoginButton").addEventListener("click",function(){selectRole("admin");$("loginScreen").classList.remove("hidden");setStatus("loginStatus","گذرواژهٔ مدیر را وارد کنید.");});
 $("loginForm").addEventListener("submit",async function(event){
  event.preventDefault();setStatus("loginStatus","در حال بررسی گذرواژه...");
  try{
@@ -375,13 +376,17 @@ $("audioPlayer").addEventListener("play",function(){$("musicToggle").textContent
 $("audioPlayer").addEventListener("pause",function(){$("musicToggle").textContent="پخش";});
 $("logoutButton")?.addEventListener("click",async function(){
  try{await api("/api/logout",{method:"POST"});}catch(_){}
- state.role=null;$("app").classList.add("hidden");$("loginScreen").classList.remove("hidden");setStatus("loginStatus","از سایت خارج شدید.");
+ state.role="visitor";await refreshAndRender();goPage("home");setStatus("loginStatus","از حساب مدیر خارج شدید.");
 });
 async function init(){
  try{
   const me=await api("/api/me");
-  if(me.loggedIn){state.role=me.role;await enterSite();}
- }catch(_){}
+  state.role=me.loggedIn ? me.role : "visitor";
+  await enterSite();
+ }catch(error){
+  $("loginScreen").classList.remove("hidden");
+  setStatus("loginStatus","سایت هنوز آمادهٔ پاسخ‌گویی نیست: "+error.message,true);
+ }
 }
 init();
 </script>
