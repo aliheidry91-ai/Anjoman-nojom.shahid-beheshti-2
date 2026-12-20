@@ -172,6 +172,8 @@ async function handleApi(request, env, url) {
     return json({
       ok: true,
       storageReady: Boolean(env.FILES_KV),
+      adminPasswordReady: Boolean(env.ADMIN_PASSWORD),
+      sessionSecretReady: Boolean(env.SESSION_SECRET),
       loginReady: Boolean(env.ADMIN_PASSWORD && env.SESSION_SECRET)
     });
   }
