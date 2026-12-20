@@ -413,7 +413,24 @@ export default {
       if (url.pathname.indexOf("/api/") === 0) return await handleApi(request, env, url);
       if (!env.ASSETS) return new Response("اتصال فایل‌های سایت هنوز تنظیم نشده است.", { status: 503 });
       const asset = await env.ASSETS.fetch(request);
-      return asset;
+      if (!["/", "/index.html"].includes(url.pathname) || !env.FILES_KV) return asset;
+      const assetType = asset.headers.get("content-type") || "";
+      if (!asset.ok || !assetType.includes("text/html")) return asset;
+      try {
+        const tracks = (await listFiles(env)).filter(file => file.kind === "music");
+        if (!tracks.length || !/^[a-f0-9-]{36}$/i.test(String(tracks[0].id || ""))) return asset;
+        const body = await asset.text();
+        const tag = '<audio id="audioPlayer"';
+        if (!body.includes(tag)) return asset;
+        const src = "/api/files/" + encodeURIComponent(tracks[0].id);
+        const headers = new Headers(asset.headers);
+        headers.delete("content-length");
+        headers.delete("content-encoding");
+        headers.set("cache-control", "no-cache");
+        return new Response(body.replace(tag, tag + ' src="' + src + '"'), {
+          status: asset.status, statusText: asset.statusText, headers
+        });
+      } catch (_) { return asset; }
     } catch (error) {
       return json({
         error: "خطای داخلی سامانه رخ داد. تنظیمات Worker و فضای ذخیره‌سازی را بررسی کنید."
