@@ -14,12 +14,74 @@
 .solar{height:350px;max-width:760px;position:relative;margin:25px auto;overflow:hidden;border:1px solid #33446f;border-radius:24px;background:radial-gradient(ellipse at 50% 50%,#182c55 0,#0a142d 62%,#070d1d 100%)}.stars{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#9fc9ff 1px,transparent 1.5px);background-size:73px 67px,119px 103px;background-position:9px 5px,32px 28px;opacity:.55}.sun{position:absolute;left:50%;top:50%;width:61px;height:61px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff5b4,#ffc04b 52%,#f07827);box-shadow:0 0 25px #ffbc49,0 0 70px #ff9a34}.orbit{position:absolute;left:50%;top:50%;border:1px solid #9db8e744;border-radius:50%;transform:translate(-50%,-50%);animation:spin linear infinite}.orbit i{position:absolute;left:50%;top:-6px;transform:translateX(-50%);border-radius:50%;display:block}.o1{width:91px;height:91px;animation-duration:5s}.o2{width:132px;height:132px;animation-duration:8s}.o3{width:177px;height:177px;animation-duration:11s}.o4{width:225px;height:225px;animation-duration:15s}.o5{width:275px;height:275px;animation-duration:20s}.o6{width:315px;height:315px;animation-duration:26s}.o7{width:345px;height:345px;animation-duration:32s}.o8{width:355px;height:355px;animation-duration:39s}.o1 i{width:9px;height:9px;background:#a5a6ae}.o2 i{width:14px;height:14px;background:#d8a16b}.o3 i{width:15px;height:15px;background:#4b9ee4;box-shadow:0 0 7px #4b9ee4}.o4 i{width:12px;height:12px;background:#d35e45}.o5 i{width:23px;height:23px;background:#d5b27c}.o6 i{width:20px;height:20px;background:#d8c28c;box-shadow:0 0 0 5px #d8c28c33}.o7 i{width:17px;height:17px;background:#7dd8db}.o8 i{width:17px;height:17px;background:#477be0}@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:18px}.card{background:linear-gradient(145deg,#172646,#111a31);border:1px solid #34466e;border-radius:18px;padding:17px;min-width:0}.card p{color:#c3cee9;font-size:14px;margin:7px 0}.art{height:135px;border-radius:13px;background:radial-gradient(circle at 50% 44%,#344b80,#121d3a 75%);display:grid;place-items:center;font-size:67px;margin-bottom:12px}.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.subnav button{background:#1b2b50;border:1px solid #435784;color:white;border-radius:18px;padding:7px 12px}.subnav button.active{background:#6558aa}.astro-detail{display:grid;grid-template-columns:minmax(160px,.7fr) 1.3fr;gap:16px;align-items:center}.astro-detail .art{height:180px;margin:0}.gallery-item{perspective:900px}.gallery-item img{width:100%;height:210px;object-fit:cover;border-radius:13px;transition:transform .35s,filter .35s;box-shadow:0 13px 22px #0005}.gallery-item:hover img{transform:rotateY(-7deg) rotateX(5deg) translateY(-5px);filter:saturate(1.15)}.file-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #34466a}.file-row:last-child{border:0}.file-row .grow{flex:1;min-width:0}.file-row a{color:#c6baff;text-decoration:none}.timeline{border-right:2px solid #806fc2;padding-right:20px;margin:15px 8px 0 0}.event{margin:20px 0;position:relative}.event:before{content:"";position:absolute;right:-27px;top:10px;width:11px;height:11px;border-radius:50%;background:#c3b4ff}.notice{border-right:4px solid var(--accent);background:#241f42;padding:12px 15px;border-radius:10px;color:#e2dcff}.manager{display:grid;grid-template-columns:1fr 1fr;gap:15px}.manager .wide{grid-column:1/-1}.manager .panel{box-shadow:none}.upload-box{border:1px dashed #6479a8;border-radius:14px;padding:13px;margin:12px 0;background:#111b34}.upload-box input{width:100%}.custom-body{white-space:pre-wrap;color:#cad5ef}.musicbar{position:fixed;left:12px;bottom:12px;z-index:40;background:#101a31ed;border:1px solid #46577c;border-radius:15px;padding:8px 12px;max-width:calc(100% - 24px);display:flex;align-items:center;gap:8px;box-shadow:0 10px 30px #0008}.musicbar span{max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.status{margin-top:10px;min-height:25px;color:var(--good)}.status.error{color:var(--danger)}footer{text-align:center;border-top:1px solid #34436b;color:#aab8d9;padding:24px 12px;margin-top:35px;font-size:13px}a{color:#c9bfff}.pill{display:inline-block;background:#29385f;border:1px solid #536792;border-radius:99px;padding:3px 9px;font-size:12px;color:#dfe7ff}
 @media(max-width:650px){.content{padding:16px 12px}.panel{padding:15px}.solar{height:300px}.o7,.o8{display:none}.manager{grid-template-columns:1fr}.manager .wide{grid-column:auto}.astro-detail{grid-template-columns:1fr}.astro-detail .art{height:130px}.brandline{gap:9px}.brandline img{width:48px;height:48px}.menu-open{top:12px;right:10px;padding:6px 10px}}
+
+.nav{display:none!important}
+.menu-open{background:linear-gradient(135deg,#3a3975,#152d55)!important;border:1px solid #8a86d8!important;color:#fff!important;box-shadow:0 0 0 3px #8f8bda18,0 8px 24px #0007}
+.btn{background:linear-gradient(135deg,#243d68,#192846)!important;border:1px solid #607cbb!important;color:#f4f3ff!important;box-shadow:inset 0 1px #ffffff18,0 5px 16px #0003;transition:transform .18s,border-color .18s,filter .18s}
+.btn:hover,.drawer button:hover{filter:brightness(1.18);transform:translateY(-2px);border-color:#b3a5ff!important}
+.btn.primary{background:linear-gradient(135deg,#6558aa,#245d82)!important;border-color:#a99aff!important}
+.btn.danger{background:linear-gradient(135deg,#6a304d,#38233f)!important;border-color:#b76c91!important}
+.drawer{background:radial-gradient(ellipse at 15% 0%,#28396a 0,transparent 45%),linear-gradient(160deg,#101a33,#090f21)!important}
+.drawer button{background:linear-gradient(110deg,#263d68,#1a2346)!important;border:1px solid #6578b4!important;color:#f4f1ff!important;border-radius:14px!important;padding:11px 14px!important}
+.login-photo{width:88px;height:88px;object-fit:cover;border-radius:50%;border:2px solid #a99aff;box-shadow:0 0 0 7px #9f8cff18,0 8px 28px #0008}
+.home-photo-strip{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px;margin:22px 0}
+.home-photo{position:relative;min-height:210px;border:1px solid #51699a;border-radius:18px;overflow:hidden;background:#101a35;box-shadow:0 14px 28px #0005}
+.home-photo img{width:100%;height:100%;min-height:210px;position:absolute;inset:0;object-fit:cover;transition:transform .45s}
+.home-photo:hover img{transform:scale(1.045)}
+.home-photo:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#071020ed)}
+.home-photo figcaption{position:absolute;z-index:1;right:14px;left:14px;bottom:10px;color:#fff;font-weight:700}
+.photo-credit{display:block;color:#b8c5e1;font-size:11px;font-weight:400;margin-top:3px}
+.card-photo{display:block;width:100%;height:190px;object-fit:cover;border-radius:13px;border:1px solid #526995;margin-bottom:12px;background:#0b152d}
+.astro-detail{grid-template-columns:minmax(180px,.8fr) 1.2fr}
+.astro-photo img{width:100%;height:220px;object-fit:cover;border-radius:15px;border:1px solid #536a9a;box-shadow:0 12px 25px #0006}
+.astro-photo small{display:block;color:#aebddc;font-size:11px;margin-top:5px}
+.gallery-item{position:relative;transform-style:preserve-3d;transition:transform .35s,box-shadow .35s;background:linear-gradient(145deg,#1d3155,#0d1730);box-shadow:0 16px 27px #0006;overflow:visible}
+.gallery-item:hover{transform:translateY(-7px) rotateY(-4deg) rotateX(2deg);box-shadow:0 23px 36px #0008}
+.gallery-item img{width:100%;height:230px;object-fit:cover;border-radius:13px;border:1px solid #687db0;transform:translateZ(12px);box-shadow:0 15px 25px #0007}
+.gallery-item h3,.gallery-item p{transform:translateZ(8px)}
+.gallery-item:before{content:"";position:absolute;inset:12px -5px -5px 12px;border:1px solid #a99aff55;border-radius:18px;transform:translateZ(-8px);pointer-events:none}
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:18px 0}
+.tools-card{background:linear-gradient(145deg,#172646,#101a32);border:1px solid #405781;border-radius:18px;padding:15px;box-shadow:0 12px 24px #0005}
+.tools-card img{width:100%;height:185px;object-fit:cover;border-radius:13px;border:1px solid #586f9e;margin-bottom:10px}
+.tools-card p,.space-chapter p{color:#c6d2ee;margin:8px 0}
+.beginner-guide{margin-top:22px}
+.guide-steps{padding-right:22px;color:#dbe4fb}
+.guide-steps li{padding:5px 0}
+.warning-note{border:1px solid #bc8e52;background:#332a1c;color:#ffe4b2;padding:13px 15px;border-radius:13px;margin-top:14px}
+.space-chapters{display:grid;gap:18px;margin-top:20px}
+.space-chapter{display:grid;grid-template-columns:minmax(220px,.8fr) 1.2fr;gap:18px;align-items:start;padding:17px;background:linear-gradient(145deg,#192b4d,#10182d);border:1px solid #455b87;border-radius:20px;box-shadow:0 14px 26px #0005}
+.space-chapter:nth-child(even){grid-template-columns:1.2fr minmax(220px,.8fr)}
+.space-chapter:nth-child(even) figure{order:2}
+.space-chapter figure{margin:0}
+.space-chapter img{width:100%;height:230px;object-fit:cover;border-radius:14px;border:1px solid #6277a4;box-shadow:0 12px 22px #0006}
+.space-chapter figcaption{font-size:11px;color:#b6c4df;margin-top:6px}
+.chapter-label{display:inline-block;color:#b9b0ff;background:#4a427b55;border:1px solid #8076be;border-radius:99px;padding:2px 10px;font-size:12px;margin-bottom:5px}
+.space-chapter h3{font-size:19px}
+.space-chapter p{line-height:2}
+.bookcase-intro{color:#c5d2ed}
+.book-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:22px;margin-top:20px;perspective:1200px}
+.book-card{display:block;color:#f5f2ff;text-decoration:none;min-width:0;padding:4px 8px 12px;transition:transform .3s}
+.book-card:hover{transform:translateY(-8px) rotateY(-5deg)}
+.book-object{height:240px;position:relative;transform-style:preserve-3d;filter:drop-shadow(12px 16px 9px #0008)}
+.book-cover{position:absolute;inset:0 10px 0 22px;border-radius:5px 12px 12px 5px;overflow:hidden;border:1px solid #a9a3d8;transform:rotateY(-7deg);transform-origin:left center;background:#17284a}
+.book-cover img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0;opacity:.72}
+.book-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#07102020,#081127d9)}
+.book-cover strong,.book-cover small{position:absolute;z-index:1;right:12px;left:12px;text-align:center;color:#fff;text-shadow:0 2px 6px #000;line-height:1.7}
+.book-cover strong{top:26%;font-size:17px}
+.book-cover small{bottom:15px;font-size:11px}
+.book-spine{position:absolute;top:3px;bottom:3px;left:4px;width:23px;background:linear-gradient(90deg,#0b1429,#4a4b86,#171f3e);border:1px solid #7778a8;transform:skewY(-1deg);border-radius:4px 0 0 4px;box-shadow:inset -3px 0 5px #0007}
+.book-card .book-title{display:block;text-align:center;margin-top:10px;font-weight:700}
+.book-card .book-meta{display:block;text-align:center;color:#b9c6e2;font-size:12px}
+.book-card .book-action{display:block;text-align:center;margin-top:7px;color:#bdb2ff;font-size:12px}
+.musicbar{background:linear-gradient(120deg,#111b37f5,#202951f5)!important;border-color:#8c84ca!important;box-shadow:0 12px 30px #0009}
+@media(max-width:700px){.home-photo-strip{grid-template-columns:1fr 1fr}.home-photo:first-child{grid-column:1/-1}.space-chapter,.space-chapter:nth-child(even){grid-template-columns:1fr}.space-chapter:nth-child(even) figure{order:0}.space-chapter img{height:200px}.astro-detail{grid-template-columns:1fr}.astro-photo img{height:190px}.book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
 </head>
 <body>
 <div id="loginScreen" class="login-screen hidden">
   <div class="panel login-card">
-    <div class="brand-icon">🔭</div>
+    <img class="login-photo" src="https://cdn.esawebb.org/archives/images/wallpaper5/weic2210a.jpg" alt="تصویر واقعی از تلسکوپ فضایی جیمز وب">
     <h1>انجمن نجوم دبیرستان شهید بهشتی ۲</h1>
     <p class="muted">ورود فقط برای مدیر انجمن است. بازدیدکنندگان بدون ورود می‌توانند سایت را ببینند.</p>
     <div class="login-tabs"><button id="visitorTab" class="btn hidden" type="button" aria-hidden="true">بازدیدکننده</button><button id="adminTab" class="btn active" type="button">ورود مدیر</button></div>
@@ -50,9 +112,18 @@
   <section id="page-home" class="page active">
     <div class="hero"><h2 id="homeTitle">به دنیای شگفت‌انگیز نجوم خوش آمدید!</h2><p id="homeText">اینجا پنجره‌ای به سوی سیاره‌ها، ستاره‌ها و کهکشان‌های دوردست است.</p></div>
     <div class="solar" aria-label="نمایش متحرک منظومهٔ شمسی"><div class="stars"></div><div class="sun"></div><div class="orbit o1"><i></i></div><div class="orbit o2"><i></i></div><div class="orbit o3"><i></i></div><div class="orbit o4"><i></i></div><div class="orbit o5"><i></i></div><div class="orbit o6"><i></i></div><div class="orbit o7"><i></i></div><div class="orbit o8"><i></i></div></div>
+    <div class="home-photo-strip">
+      <figure class="home-photo"><img src="https://cdn.esawebb.org/archives/images/wallpaper5/weic2210a.jpg" alt="تصاویر واقعی تلسکوپ فضایی جیمز وب" loading="lazy"><figcaption>چشم‌اندازهای عمیق کیهان<span class="photo-credit">تصویر: ESA/Webb</span></figcaption></figure>
+      <figure class="home-photo"><img src="https://images-assets.nasa.gov/image/PIA06567/PIA06567~medium.jpg" alt="سیاره زحل در تصویر فضاپیمای کاسینی" loading="lazy"><figcaption>جهان سیاره‌ها<span class="photo-credit">تصویر: NASA/JPL/SSI</span></figcaption></figure>
+      <figure class="home-photo"><img src="https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar-system/skywatching/2025/february/Orion_credit_Preston%20Dyches_CC%20BY-NC%202.0.jpg?fit=clip&h=4024&w=768" alt="صورت فلکی شکارچی در آسمان شب" loading="lazy"><figcaption>آسمان شب از زمین<span class="photo-credit">تصویر: NASA/Preston Dyches</span></figcaption></figure>
+    </div>
     <div class="panel"><h2>نجوم؛ دریچه‌ای به ناشناخته‌ها</h2><p class="muted">نجوم دانش مطالعهٔ اجرام آسمانی و پدیده‌های جهان است. از همسایه‌های منظومهٔ شمسی تا دورترین کهکشان‌ها، هر کشف دریچه‌ای تازه به شناخت کیهان باز می‌کند.</p></div>
     <div class="panel"><h2>چهرهٔ روز نجوم</h2><div id="astronomerOfDay" class="astro-detail"></div></div>
-    <div class="grid"><div class="card"><div class="art">🪐</div><h3>منظومهٔ شمسی</h3><p>خورشید و هشت سیاره‌ای که به دور آن می‌گردند.</p></div><div class="card"><div class="art">🌌</div><h3>کهکشان‌ها</h3><p>جهان پر از مجموعه‌های عظیم ستاره‌ای و ساختارهای شگفت‌انگیز است.</p></div><div class="card"><div class="art">🔭</div><h3>رصد آسمان</h3><p>با ابزارهای رصدی، آسمان شب را بهتر بشناسید.</p></div></div>
+    <div class="grid">
+      <article class="card"><img class="card-photo" src="https://images-assets.nasa.gov/image/PIA06567/PIA06567~medium.jpg" alt="زحل و حلقه‌های آن، تصویر کاسینی" loading="lazy"><h3>منظومهٔ شمسی</h3><p>خورشید، هشت سیاره، قمرها، سیارک‌ها و دنباله‌دارها یک سامانهٔ گرانشی بزرگ می‌سازند. هر سیاره ویژگی‌های فیزیکی و جوی متفاوتی دارد.</p></article>
+      <article class="card"><img class="card-photo" src="https://cdn.esawebb.org/archives/images/wallpaper5/weic2210a.jpg" alt="تصاویر واقعی کهکشان‌ها و سحابی‌ها" loading="lazy"><h3>کهکشان‌ها و سحابی‌ها</h3><p>کهکشان‌ها مجموعه‌هایی از ستاره‌ها، گاز و غبارند؛ سحابی‌ها ابرهای میان‌ستاره‌ای هستند که برخی از آن‌ها زادگاه ستارگان تازه‌اند.</p></article>
+      <article class="card"><img class="card-photo" src="https://imxplatform-cust-ct.fsn1.your-objectstorage.com/media/manuel-philipp_apm_dsc06987-_sternenpark-winklmoos-alm-sebastian-voltmer.jpg" alt="رصدگر پشت تلسکوپ در آسمان تاریک" loading="lazy"><h3>رصد آسمان</h3><p>رصد از مشاهدهٔ چشم غیرمسلح آغاز می‌شود. با شناخت جهت‌ها و صورت‌های فلکی، می‌توان قدم‌به‌قدم از دوربین دوچشمی و تلسکوپ کمک گرفت.</p></article>
+    </div>
   </section>
 
   <section id="page-astronomy" class="page">
@@ -66,7 +137,7 @@
   </section>
 
   <section id="page-library" class="page">
-    <h2>کتابخانهٔ نجوم</h2><p class="muted">فایل‌های آموزشی و منابع قابل دریافت انجمن.</p>
+    <h2>کتابخانهٔ نجوم</h2><p class="bookcase-intro">قفسه‌ای از منابع آموزشی انجمن؛ روی جلد هر کتاب بزنید تا فایل باز شود. فایل‌های PDF در مرورگر نمایش داده می‌شوند و قالب‌های دیگر برای دریافت آماده‌اند.</p>
     <div id="libraryList" class="panel"></div><p id="libraryEmpty" class="notice">هنوز فایلی در کتابخانه قرار نگرفته است.</p>
   </section>
 
@@ -114,7 +185,7 @@
         <h3>افزودن تصویر به نمایشگاه</h3><div class="upload-box"><input id="galleryFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><label for="galleryTitle">عنوان تصویر</label><input id="galleryTitle" class="field"><label for="galleryDesc">توضیح</label><input id="galleryDesc" class="field"><button class="btn primary" data-upload="gallery">بارگذاری تصویر</button></div>
       </div>
       <div class="panel">
-        <h3>افزودن فایل به کتابخانه</h3><div class="upload-box"><input id="libraryFile" type="file" accept=".pdf,.txt,.zip,.docx,.pptx,.xlsx"><label for="libraryTitle">عنوان فایل</label><input id="libraryTitle" class="field"><button class="btn primary" data-upload="library">بارگذاری فایل</button></div>
+        <h3>افزودن فایل به کتابخانه</h3><div class="upload-box"><input id="libraryFile" type="file" accept=".pdf,.txt,.zip,.docx,.pptx,.xlsx,.epub"><label for="libraryTitle">عنوان فایل</label><input id="libraryTitle" class="field"><button class="btn primary" data-upload="library">بارگذاری فایل</button></div>
         <h3>افزودن موسیقی</h3><div class="upload-box"><input id="musicFile" type="file" accept="audio/mpeg,audio/ogg,audio/wav,audio/mp4,audio/aac"><label for="musicTitle">نام قطعه</label><input id="musicTitle" class="field"><button class="btn primary" data-upload="music">بارگذاری موسیقی</button></div>
       </div>
       <div class="panel wide">
@@ -124,7 +195,7 @@
   </section>
 </main>
 <footer>انجمن نجوم دبیرستان شهید بهشتی ۲ · آسمان، آغاز پرسش‌های بی‌پایان ماست.</footer>
-<div id="musicBar" class="musicbar hidden"><span id="musicName">موسیقی انجمن</span><button class="btn" id="musicToggle">پخش</button><button class="btn" id="musicNext">بعدی</button><audio id="audioPlayer" preload="none"></audio></div>
+<div id="musicBar" class="musicbar hidden"><span id="musicName">موسیقی انجمن</span><button class="btn" id="musicToggle">پخش</button><button class="btn" id="musicNext">بعدی</button><audio id="audioPlayer" preload="auto" autoplay playsinline></audio></div>
 </div>
 
 <script>
