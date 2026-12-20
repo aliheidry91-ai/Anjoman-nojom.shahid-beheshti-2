@@ -129,6 +129,15 @@
 <script>
 const $ = function(id){return document.getElementById(id);};
 const state = {role:null,loginRole:"visitor",site:null,files:[],activePage:"home",musicIndex:0};
+function selectLoginRole(role){
+ state.loginRole=role;
+ $("visitorTab").classList.toggle("active",role==="visitor");
+ $("adminTab").classList.toggle("active",role==="admin");
+ $("loginPassword").value="";
+ $("loginPassword").focus();
+}
+$("visitorTab").addEventListener("click",function(){selectLoginRole("visitor");});
+$("adminTab").addEventListener("click",function(){selectLoginRole("admin");});
 const defaultSite = {title:"انجمن نجوم دبیرستان شهید بهشتی ۲",subtitle:"سفری از زمین تا بی‌نهایت جهان",homeTitle:"به دنیای شگفت‌انگیز نجوم خوش آمدید!",homeText:"اینجا پنجره‌ای به سوی سیاره‌ها، ستاره‌ها و کهکشان‌های دوردست است. با هم آسمان را بهتر می‌شناسیم.",customSections:[]};
 const astro = [
  {name:"سیاره‌ها",symbol:"🪐",text:"سیاره‌ها اجرامی هستند که به دور ستاره‌ها می‌گردند. در منظومهٔ شمسی هشت سیاره وجود دارد: عطارد، زهره، زمین، مریخ، مشتری، زحل، اورانوس و نپتون."},
