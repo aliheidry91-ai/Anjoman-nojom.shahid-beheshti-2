@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json.schemastore.org/wrangler",
+  "name": "anjoman-nojom-shahid-beheshti-2",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-20",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "kv_namespaces": [
+    {
+      "binding": "FILES_KV",
+      "id": "c4f19faace1e4220a502e7b66c8f3bf7"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "anjoman-nojom-shahid-beheshti-2-db",
+      "database_id": "2efef961-4fb6-45fb-a000-afe0a33f65be"
+    }
+  ]
+}
