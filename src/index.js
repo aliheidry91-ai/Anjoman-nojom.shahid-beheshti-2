@@ -412,7 +412,8 @@ export default {
     try {
       if (url.pathname.indexOf("/api/") === 0) return await handleApi(request, env, url);
       if (!env.ASSETS) return new Response("اتصال فایل‌های سایت هنوز تنظیم نشده است.", { status: 503 });
-      return await env.ASSETS.fetch(request);
+      const asset = await env.ASSETS.fetch(request);
+      return asset;
     } catch (error) {
       return json({
         error: "خطای داخلی سامانه رخ داد. تنظیمات Worker و فضای ذخیره‌سازی را بررسی کنید."
