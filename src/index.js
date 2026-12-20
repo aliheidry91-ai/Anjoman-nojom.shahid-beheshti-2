@@ -141,27 +141,84 @@ function safeFilename(name) {
   return String(name || "file").replace(/[\\/\r\n]/g, "_").slice(0, 180);
 }
 
-function allowedUpload(kind, mime, size) {
+function fileExtension(name) {
+  const clean = String(name || "").toLowerCase().split(/[?#]/)[0];
+  const dot = clean.lastIndexOf(".");
+  return dot >= 0 ? clean.slice(dot) : "";
+}
+
+function normalizeUploadMime(kind, mime, name) {
+  const value = String(mime || "").toLowerCase().split(";")[0].trim();
+  const ext = fileExtension(name);
+  const byExtension = {
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".png": "image/png",
+    ".webp": "image/webp",
+    ".gif": "image/gif",
+    ".pdf": "application/pdf",
+    ".txt": "text/plain",
+    ".zip": "application/zip",
+    ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    ".pptx": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    ".xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    ".epub": "application/epub+zip",
+    ".mp3": "audio/mpeg",
+    ".ogg": "audio/ogg",
+    ".wav": "audio/wav",
+    ".m4a": "audio/mp4",
+    ".aac": "audio/aac"
+  };
+
+  if (!value || ["application/octet-stream", "binary/octet-stream", "application/x-zip-compressed"].includes(value)) {
+    return byExtension[ext] || value || "application/octet-stream";
+  }
+  return value === "application/x-zip-compressed" ? "application/zip" : value;
+}
+
+function allowedUpload(kind, mime, size, name) {
   const limits = {
     logo: 5 * 1024 * 1024,
     gallery: 8 * 1024 * 1024,
     library: 18 * 1024 * 1024,
     music: 15 * 1024 * 1024
   };
-  const types = {
-    logo: ["image/jpeg", "image/png", "image/webp"],
-    gallery: ["image/jpeg", "image/png", "image/webp", "image/gif"],
-    library: [
-      "application/pdf",
-      "text/plain",
-      "application/zip",
-      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-      "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-    ],
-    music: ["audio/mpeg", "audio/ogg", "audio/wav", "audio/x-wav", "audio/mp4", "audio/aac"]
+  const rules = {
+    logo: {
+      extensions: [".jpg", ".jpeg", ".png", ".webp"],
+      types: ["image/jpeg", "image/png", "image/webp"]
+    },
+    gallery: {
+      extensions: [".jpg", ".jpeg", ".png", ".webp", ".gif"],
+      types: ["image/jpeg", "image/png", "image/webp", "image/gif"]
+    },
+    library: {
+      extensions: [".pdf", ".txt", ".zip", ".docx", ".pptx", ".xlsx", ".epub"],
+      types: [
+        "application/pdf",
+        "text/plain",
+        "application/zip",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "application/epub+zip"
+      ]
+    },
+    music: {
+      extensions: [".mp3", ".ogg", ".wav", ".m4a", ".aac"],
+      types: ["audio/mpeg", "audio/ogg", "audio/wav", "audio/x-wav", "audio/mp4", "audio/aac"]
+    }
   };
-  return Boolean(limits[kind] && size > 0 && size <= limits[kind] && types[kind].includes(mime));
+
+  const rule = rules[kind];
+  const extension = fileExtension(name);
+  return Boolean(
+    rule &&
+    size > 0 &&
+    size <= limits[kind] &&
+    rule.extensions.includes(extension) &&
+    rule.types.includes(mime)
+  );
 }
 
 async function handleApi(request, env, url) {
@@ -236,7 +293,8 @@ async function handleApi(request, env, url) {
     if (!meta) return json({ error: "فایل پیدا نشد." }, 404);
     const data = await env.FILES_KV.get("file:" + id, "arrayBuffer");
     if (!data) return json({ error: "محتوای فایل پیدا نشد." }, 404);
-    const inline = ["logo", "gallery", "music"].includes(meta.kind);
+    const inline = ["logo", "gallery", "music"].includes(meta.kind) ||
+      (meta.kind === "library" && ["application/pdf", "text/plain"].includes(meta.type));
     const disposition = url.searchParams.get("download") === "1" || !inline ? "attachment" : "inline";
     return new Response(data, {
       headers: {
@@ -313,8 +371,8 @@ async function handleApi(request, env, url) {
     const kind = String(form.get("kind") || "");
     if (!file || typeof file.arrayBuffer !== "function") return json({ error: "ابتدا یک فایل انتخاب کنید." }, 400);
 
-    const mime = file.type || "application/octet-stream";
-    if (!allowedUpload(kind, mime, file.size)) {
+    const mime = normalizeUploadMime(kind, file.type, file.name);
+    if (!allowedUpload(kind, mime, file.size, file.name)) {
       return json({ error: "نوع یا حجم فایل برای این بخش مجاز نیست. سقف حجم بسته به بخش بین ۵ تا ۱۸ مگابایت است." }, 415);
     }
 
