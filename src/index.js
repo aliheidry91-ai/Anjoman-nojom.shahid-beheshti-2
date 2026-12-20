@@ -128,7 +128,7 @@ async function getSite(env) {
 }
 
 async function listFiles(env) {
-  const listed = await env.FILES_KV.list({ prefix: "meta:", limit: 1000 });
+  const listed = await env.FILES_KV.list({ prefix: "meta:", limit: 200 });
   const result = await Promise.all(listed.keys.map(function (key) {
     return env.FILES_KV.get(key.name, "json");
   }));
