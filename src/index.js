@@ -197,7 +197,7 @@ async function handleApi(request, env, url) {
 
     const role = body.role;
     const password = String(body.password || "");
-    if (!["admin", "visitor"].includes(role) || !password || password.length > 200) {
+    if (role !== "admin" || !password || password.length > 200) {
       return json({ error: "نوع ورود یا گذرواژه معتبر نیست." }, 400);
     }
 
@@ -206,7 +206,7 @@ async function handleApi(request, env, url) {
     const attempts = Number(await env.FILES_KV.get(attemptKey)) || 0;
     if (attempts >= 8) return json({ error: "تلاش‌های ورود زیاد بوده است. پانزده دقیقه بعد دوباره امتحان کنید." }, 429);
 
-    const expected = role === "admin" ? env.ADMIN_PASSWORD : env.VISITOR_PASSWORD;
+    const expected = env.ADMIN_PASSWORD;
     if (!equalSecret(password, expected)) {
       await env.FILES_KV.put(attemptKey, String(attempts + 1), { expirationTtl: 900 });
       return json({ error: "گذرواژه درست نیست. دوباره تلاش کنید." }, 401);
@@ -220,6 +220,31 @@ async function handleApi(request, env, url) {
   if (path === "/api/logout" && method === "POST") {
     if (!isSameOrigin(request)) return json({ error: "درخواست از مبدأ نامعتبر پذیرفته نشد." }, 403);
     return json({ ok: true }, 200, { "set-cookie": clearCookieHeader() });
+  }
+
+  // Public read access: visitors can browse without an account.
+  if (!env.FILES_KV && (path === "/api/content" || path === "/api/files" || path.indexOf("/api/files/") === 0)) {
+    return json({ error: "فضای ذخیره‌سازی هنوز به سایت وصل نشده است." }, 503);
+  }
+
+  if (path.indexOf("/api/files/") === 0 && method === "GET") {
+    const id = path.slice("/api/files/".length);
+    if (!/^[a-f0-9-]{36}$/i.test(id)) return json({ error: "شناسهٔ فایل نامعتبر است." }, 400);
+    const meta = await env.FILES_KV.get("meta:" + id, "json");
+    if (!meta) return json({ error: "فایل پیدا نشد." }, 404);
+    const data = await env.FILES_KV.get("file:" + id, "arrayBuffer");
+    if (!data) return json({ error: "محتوای فایل پیدا نشد." }, 404);
+    const inline = ["logo", "gallery", "music"].includes(meta.kind);
+    const disposition = url.searchParams.get("download") === "1" || !inline ? "attachment" : "inline";
+    return new Response(data, {
+      headers: {
+        "content-type": meta.type || "application/octet-stream",
+        "content-length": String(meta.size),
+        "content-disposition": disposition + "; filename*=UTF-8''" + encodeURIComponent(meta.name || meta.title || "file"),
+        "x-content-type-options": "nosniff",
+        "cache-control": "public, max-age=3600"
+      }
+    });
   }
 
   const auth = await requireSession(request, env);
@@ -306,34 +331,14 @@ async function handleApi(request, env, url) {
     return json({ ok: true, file: meta });
   }
 
-  if (path.indexOf("/api/files/") === 0) {
+  if (path.indexOf("/api/files/") === 0 && method === "DELETE") {
+    if (!isSameOrigin(request)) return json({ error: "درخواست از مبدأ نامعتبر پذیرفته نشد." }, 403);
+    if (auth.session.role !== "admin") return json({ error: "فقط مدیر اجازهٔ حذف فایل دارد." }, 403);
     const id = path.slice("/api/files/".length);
     if (!/^[a-f0-9-]{36}$/i.test(id)) return json({ error: "شناسهٔ فایل نامعتبر است." }, 400);
-    const meta = await env.FILES_KV.get("meta:" + id, "json");
-    if (!meta) return json({ error: "فایل پیدا نشد." }, 404);
-
-    if (method === "GET") {
-      const data = await env.FILES_KV.get("file:" + id, "arrayBuffer");
-      if (!data) return json({ error: "محتوای فایل پیدا نشد." }, 404);
-      const inline = ["logo", "gallery", "music"].includes(meta.kind);
-      const disposition = url.searchParams.get("download") === "1" || !inline ? "attachment" : "inline";
-      const headers = {
-        "content-type": meta.type || "application/octet-stream",
-        "content-length": String(meta.size),
-        "content-disposition": disposition + "; filename*=UTF-8''" + encodeURIComponent(meta.name || meta.title || "file"),
-        "x-content-type-options": "nosniff",
-        "cache-control": "private, max-age=3600"
-      };
-      return new Response(data, { headers: headers });
-    }
-
-    if (method === "DELETE") {
-      if (!isSameOrigin(request)) return json({ error: "درخواست از مبدأ نامعتبر پذیرفته نشد." }, 403);
-      if (auth.session.role !== "admin") return json({ error: "فقط مدیر اجازهٔ حذف فایل دارد." }, 403);
-      await env.FILES_KV.delete("file:" + id);
-      await env.FILES_KV.delete("meta:" + id);
-      return json({ ok: true });
-    }
+    await env.FILES_KV.delete("file:" + id);
+    await env.FILES_KV.delete("meta:" + id);
+    return json({ ok: true });
   }
 
   return json({ error: "مسیر موردنظر پیدا نشد." }, 404);
