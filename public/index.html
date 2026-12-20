@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d1e">
+<title>انجمن نجوم دبیرستان شهید بهشتی ۲</title>
+<style>
+:root{--bg:#070c1b;--panel:#121c36;--panel2:#192647;--line:#34456f;--text:#f2f5ff;--muted:#bbc8e8;--accent:#a99aff;--blue:#70c8ff;--danger:#ff8c9a;--good:#7de0b0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 18% 0%,#1d2b55 0,transparent 42%),radial-gradient(ellipse at 85% 70%,#2b1746 0,transparent 36%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9;min-height:100vh}button,input,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:13px}.panel{background:linear-gradient(145deg,#172443ed,#11182fed);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 12px 32px #0004}.btn{border:1px solid #596b9e;background:#27375f;color:white;border-radius:12px;padding:10px 15px}.btn.primary{background:linear-gradient(135deg,#6558aa,#3d76a3);border-color:#9c91d8}.btn.danger{background:#562838;border-color:#a85c76}.field{width:100%;border:1px solid #46577f;background:#0d1730;color:white;border-radius:11px;padding:11px 12px;outline:none}.field:focus{border-color:var(--accent)}label{display:block;color:#d9e1ff;margin:8px 0 5px}
+.login-screen{min-height:100vh;display:grid;place-items:center;padding:18px}.login-card{width:min(100%,480px);text-align:center}.brand-icon{font-size:46px}.login-card h1{font-size:24px;margin:5px 0}.login-tabs{display:flex;gap:8px;margin:18px 0}.login-tabs button{flex:1}.login-tabs button.active{background:#6558aa;border-color:#a99aff}
+.top{padding:22px 16px 18px;text-align:center;background:linear-gradient(140deg,#111c3a,#261844);border-bottom:1px solid #3b4774}.brandline{display:flex;align-items:center;justify-content:center;gap:12px}.brandline img{width:58px;height:58px;object-fit:contain;border-radius:14px}.brandline h1{font-size:clamp(20px,4vw,32px);margin:0}.top p{margin:5px 0 0;color:var(--muted)}.menu-open{position:absolute;right:14px;top:20px;background:#1a294b;border:1px solid #536792;color:#fff;border-radius:12px;padding:8px 13px}.nav{display:flex;gap:8px;overflow-x:auto;padding:12px 15px;background:#0c142aee;position:sticky;top:0;z-index:15;border-bottom:1px solid #303d66}.nav button{white-space:nowrap;background:#1a294b;border:1px solid #40517b;color:#edf1ff;border-radius:20px;padding:8px 14px}.nav button.active{background:#6155a0;border-color:#ab9be8}
+.drawer-shade{position:fixed;inset:0;background:#0009;z-index:50}.drawer{position:fixed;right:0;top:0;bottom:0;width:min(86vw,340px);background:#101a33;border-left:1px solid #53658f;z-index:51;padding:20px;overflow:auto;transform:translateX(105%);transition:transform .25s}.drawer.open{transform:translateX(0)}.drawer button{display:block;width:100%;margin:8px 0;text-align:right}.content{max-width:1180px;margin:auto;padding:22px 16px}.page{display:none;animation:show .25s ease}.page.active{display:block}@keyframes show{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}h2{font-size:25px;color:#d7ceff;margin:4px 0 12px}h3{color:#d8e1ff;margin:5px 0 9px}.hero{text-align:center;padding:14px 0 4px}.hero h2{font-size:clamp(25px,5vw,36px)}.hero p{max-width:760px;margin:8px auto;color:#c4d0ee}
+.solar{height:350px;max-width:760px;position:relative;margin:25px auto;overflow:hidden;border:1px solid #33446f;border-radius:24px;background:radial-gradient(ellipse at 50% 50%,#182c55 0,#0a142d 62%,#070d1d 100%)}.stars{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#9fc9ff 1px,transparent 1.5px);background-size:73px 67px,119px 103px;background-position:9px 5px,32px 28px;opacity:.55}.sun{position:absolute;left:50%;top:50%;width:61px;height:61px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff5b4,#ffc04b 52%,#f07827);box-shadow:0 0 25px #ffbc49,0 0 70px #ff9a34}.orbit{position:absolute;left:50%;top:50%;border:1px solid #9db8e744;border-radius:50%;transform:translate(-50%,-50%);animation:spin linear infinite}.orbit i{position:absolute;left:50%;top:-6px;transform:translateX(-50%);border-radius:50%;display:block}.o1{width:91px;height:91px;animation-duration:5s}.o2{width:132px;height:132px;animation-duration:8s}.o3{width:177px;height:177px;animation-duration:11s}.o4{width:225px;height:225px;animation-duration:15s}.o5{width:275px;height:275px;animation-duration:20s}.o6{width:315px;height:315px;animation-duration:26s}.o7{width:345px;height:345px;animation-duration:32s}.o8{width:355px;height:355px;animation-duration:39s}.o1 i{width:9px;height:9px;background:#a5a6ae}.o2 i{width:14px;height:14px;background:#d8a16b}.o3 i{width:15px;height:15px;background:#4b9ee4;box-shadow:0 0 7px #4b9ee4}.o4 i{width:12px;height:12px;background:#d35e45}.o5 i{width:23px;height:23px;background:#d5b27c}.o6 i{width:20px;height:20px;background:#d8c28c;box-shadow:0 0 0 5px #d8c28c33}.o7 i{width:17px;height:17px;background:#7dd8db}.o8 i{width:17px;height:17px;background:#477be0}@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:18px}.card{background:linear-gradient(145deg,#172646,#111a31);border:1px solid #34466e;border-radius:18px;padding:17px;min-width:0}.card p{color:#c3cee9;font-size:14px;margin:7px 0}.art{height:135px;border-radius:13px;background:radial-gradient(circle at 50% 44%,#344b80,#121d3a 75%);display:grid;place-items:center;font-size:67px;margin-bottom:12px}.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.subnav button{background:#1b2b50;border:1px solid #435784;color:white;border-radius:18px;padding:7px 12px}.subnav button.active{background:#6558aa}.astro-detail{display:grid;grid-template-columns:minmax(160px,.7fr) 1.3fr;gap:16px;align-items:center}.astro-detail .art{height:180px;margin:0}.gallery-item{perspective:900px}.gallery-item img{width:100%;height:210px;object-fit:cover;border-radius:13px;transition:transform .35s,filter .35s;box-shadow:0 13px 22px #0005}.gallery-item:hover img{transform:rotateY(-7deg) rotateX(5deg) translateY(-5px);filter:saturate(1.15)}.file-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #34466a}.file-row:last-child{border:0}.file-row .grow{flex:1;min-width:0}.file-row a{color:#c6baff;text-decoration:none}.timeline{border-right:2px solid #806fc2;padding-right:20px;margin:15px 8px 0 0}.event{margin:20px 0;position:relative}.event:before{content:"";position:absolute;right:-27px;top:10px;width:11px;height:11px;border-radius:50%;background:#c3b4ff}.notice{border-right:4px solid var(--accent);background:#241f42;padding:12px 15px;border-radius:10px;color:#e2dcff}.manager{display:grid;grid-template-columns:1fr 1fr;gap:15px}.manager .wide{grid-column:1/-1}.manager .panel{box-shadow:none}.upload-box{border:1px dashed #6479a8;border-radius:14px;padding:13px;margin:12px 0;background:#111b34}.upload-box input{width:100%}.custom-body{white-space:pre-wrap;color:#cad5ef}.musicbar{position:fixed;left:12px;bottom:12px;z-index:40;background:#101a31ed;border:1px solid #46577c;border-radius:15px;padding:8px 12px;max-width:calc(100% - 24px);display:flex;align-items:center;gap:8px;box-shadow:0 10px 30px #0008}.musicbar span{max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.status{margin-top:10px;min-height:25px;color:var(--good)}.status.error{color:var(--danger)}footer{text-align:center;border-top:1px solid #34436b;color:#aab8d9;padding:24px 12px;margin-top:35px;font-size:13px}a{color:#c9bfff}.pill{display:inline-block;background:#29385f;border:1px solid #536792;border-radius:99px;padding:3px 9px;font-size:12px;color:#dfe7ff}
+@media(max-width:650px){.content{padding:16px 12px}.panel{padding:15px}.solar{height:300px}.o7,.o8{display:none}.manager{grid-template-columns:1fr}.manager .wide{grid-column:auto}.astro-detail{grid-template-columns:1fr}.astro-detail .art{height:130px}.brandline{gap:9px}.brandline img{width:48px;height:48px}.menu-open{top:12px;right:10px;padding:6px 10px}}
+</style>
+</head>
+<body>
+<div id="loginScreen" class="login-screen">
+  <div class="panel login-card">
+    <div class="brand-icon">🔭</div>
+    <h1>انجمن نجوم دبیرستان شهید بهشتی ۲</h1>
+    <p class="muted">برای ورود، نوع دسترسی خود را انتخاب کنید.</p>
+    <div class="login-tabs"><button id="visitorTab" class="btn active" type="button">ورود بازدیدکننده</button><button id="adminTab" class="btn" type="button">ورود مدیر</button></div>
+    <form id="loginForm">
+      <label for="loginPassword">گذرواژه</label>
+      <input id="loginPassword" class="field" type="password" autocomplete="current-password" required placeholder="گذرواژه را وارد کنید">
+      <button class="btn primary" style="width:100%;margin-top:14px" type="submit">ورود به سایت</button>
+    </form>
+    <div id="loginStatus" class="status" role="status"></div>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+<header class="top">
+  <button class="menu-open" id="openMenu" aria-label="باز کردن منو">☰ ✦</button>
+  <div class="brandline"><img id="siteLogo" class="hidden" alt="نشان انجمن"><div><h1 id="siteTitle">انجمن نجوم دبیرستان شهید بهشتی ۲</h1><p id="siteSubtitle">سفری از زمین تا بی‌نهایت جهان</p></div></div>
+</header>
+<nav id="nav" class="nav"></nav>
+<div id="drawerShade" class="drawer-shade hidden"></div>
+<aside id="drawer" class="drawer">
+  <h2>منوی انجمن</h2>
+  <p class="muted">از این بخش به صفحه‌های سایت بروید.</p>
+  <div id="drawerLinks"></div>
+  <button class="btn" id="closeMenu">بستن منو</button>
+</aside>
+<main class="content">
+  <section id="page-home" class="page active">
+    <div class="hero"><h2 id="homeTitle">به دنیای شگفت‌انگیز نجوم خوش آمدید!</h2><p id="homeText">اینجا پنجره‌ای به سوی سیاره‌ها، ستاره‌ها و کهکشان‌های دوردست است.</p></div>
+    <div class="solar" aria-label="نمایش متحرک منظومهٔ شمسی"><div class="stars"></div><div class="sun"></div><div class="orbit o1"><i></i></div><div class="orbit o2"><i></i></div><div class="orbit o3"><i></i></div><div class="orbit o4"><i></i></div><div class="orbit o5"><i></i></div><div class="orbit o6"><i></i></div><div class="orbit o7"><i></i></div><div class="orbit o8"><i></i></div></div>
+    <div class="panel"><h2>نجوم؛ دریچه‌ای به ناشناخته‌ها</h2><p class="muted">نجوم دانش مطالعهٔ اجرام آسمانی و پدیده‌های جهان است. از همسایه‌های منظومهٔ شمسی تا دورترین کهکشان‌ها، هر کشف دریچه‌ای تازه به شناخت کیهان باز می‌کند.</p></div>
+    <div class="panel"><h2>چهرهٔ روز نجوم</h2><div id="astronomerOfDay" class="astro-detail"></div></div>
+    <div class="grid"><div class="card"><div class="art">🪐</div><h3>منظومهٔ شمسی</h3><p>خورشید و هشت سیاره‌ای که به دور آن می‌گردند.</p></div><div class="card"><div class="art">🌌</div><h3>کهکشان‌ها</h3><p>جهان پر از مجموعه‌های عظیم ستاره‌ای و ساختارهای شگفت‌انگیز است.</p></div><div class="card"><div class="art">🔭</div><h3>رصد آسمان</h3><p>با ابزارهای رصدی، آسمان شب را بهتر بشناسید.</p></div></div>
+  </section>
+
+  <section id="page-astronomy" class="page">
+    <h2>دربارهٔ نجوم</h2><p class="muted">از اجرام نزدیک منظومهٔ شمسی تا ساختارهای عظیم کیهان.</p>
+    <div id="astroTabs" class="subnav"></div><div id="astroDetail" class="panel astro-detail"></div>
+  </section>
+
+  <section id="page-exhibition" class="page">
+    <h2>نمایشگاه انجمن</h2><p class="muted">تصاویر رصدها، فعالیت‌ها و دستاوردهای اعضای انجمن.</p>
+    <div id="galleryGrid" class="grid"></div><p id="galleryEmpty" class="notice">هنوز تصویری در نمایشگاه بارگذاری نشده است.</p>
+  </section>
+
+  <section id="page-library" class="page">
+    <h2>کتابخانهٔ نجوم</h2><p class="muted">فایل‌های آموزشی و منابع قابل دریافت انجمن.</p>
+    <div id="libraryList" class="panel"></div><p id="libraryEmpty" class="notice">هنوز فایلی در کتابخانه قرار نگرفته است.</p>
+  </section>
+
+  <section id="page-tools" class="page">
+    <h2>ابزار رصد</h2><div class="grid">
+      <div class="card"><div class="art">🔭</div><h3>تلسکوپ</h3><p>برای مشاهدهٔ دقیق‌تر ماه، سیاره‌ها و اجرام دوردست به کار می‌رود.</p></div>
+      <div class="card"><div class="art">👀</div><h3>دوربین دوچشمی</h3><p>برای شروع رصد و مشاهدهٔ میدان دید گسترده‌تر مناسب است.</p></div>
+      <div class="card"><div class="art">🧭</div><h3>نقشهٔ آسمان</h3><p>به شناسایی صورت‌های فلکی و پیدا کردن اجرام آسمانی کمک می‌کند.</p></div>
+      <div class="card"><div class="art">📓</div><h3>دفتر ثبت رصد</h3><p>زمان و شرایط رصد و مشاهدات خود را در آن یادداشت کنید.</p></div>
+    </div>
+  </section>
+
+  <section id="page-space" class="page">
+    <h2>سفر انسان به فضا</h2><p class="muted">نگاهی به مسیر اکتشافات فضایی.</p>
+    <div class="panel timeline">
+      <div class="event"><strong>آغاز عصر فضا</strong><p>پرتاب نخستین ماهواره‌های مصنوعی، آغاز عصر اکتشافات فضایی بود.</p></div>
+      <div class="event"><strong>نخستین انسان در فضا</strong><p>یوری گاگارین نخستین انسانی بود که به فضا سفر کرد.</p></div>
+      <div class="event"><strong>قدم گذاشتن انسان روی ماه</strong><p>در مأموریت آپولو ۱۱، انسان برای نخستین بار روی سطح ماه قدم گذاشت.</p></div>
+      <div class="event"><strong>ایستگاه فضایی بین‌المللی</strong><p>آزمایشگاهی در مدار زمین برای انجام پژوهش‌های علمی.</p></div>
+      <div class="event"><strong>کاوش‌های رباتیک</strong><p>کاوشگرها اطلاعات ارزشمندی از سیاره‌ها و قمرهای منظومهٔ شمسی فراهم می‌کنند.</p></div>
+    </div>
+  </section>
+
+  <div id="customPages"></div>
+
+  <section id="page-manager" class="page">
+    <h2>پنل مدیریت</h2><p class="notice">تغییرات این بخش پس از ذخیره برای همهٔ بازدیدکنندگان نمایش داده می‌شود.</p>
+    <div class="manager">
+      <div class="panel wide">
+        <h3>ویرایش صفحهٔ اصلی</h3>
+        <label for="editTitle">عنوان سایت</label><input id="editTitle" class="field" maxlength="100">
+        <label for="editSubtitle">زیرعنوان</label><input id="editSubtitle" class="field" maxlength="180">
+        <label for="editHomeTitle">عنوان خوشامدگویی</label><input id="editHomeTitle" class="field" maxlength="140">
+        <label for="editHomeText">متن صفحهٔ اصلی</label><textarea id="editHomeText" class="field" rows="4" maxlength="3000"></textarea>
+        <button id="saveSettings" class="btn primary" style="margin-top:12px">ذخیرهٔ تغییرات</button><div id="settingsStatus" class="status"></div>
+      </div>
+      <div class="panel">
+        <h3>افزودن بخش تازه</h3>
+        <label for="newSectionTitle">عنوان بخش</label><input id="newSectionTitle" class="field" maxlength="100">
+        <label for="newSectionBody">متن بخش</label><textarea id="newSectionBody" class="field" rows="4" maxlength="4000"></textarea>
+        <button id="addSection" class="btn primary" style="margin-top:12px">افزودن بخش</button>
+      </div>
+      <div class="panel">
+        <h3>بارگذاری نشان انجمن</h3><div class="upload-box"><input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp"><button class="btn primary" data-upload="logo">بارگذاری نشان</button></div>
+        <h3>افزودن تصویر به نمایشگاه</h3><div class="upload-box"><input id="galleryFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><label for="galleryTitle">عنوان تصویر</label><input id="galleryTitle" class="field"><label for="galleryDesc">توضیح</label><input id="galleryDesc" class="field"><button class="btn primary" data-upload="gallery">بارگذاری تصویر</button></div>
+      </div>
+      <div class="panel">
+        <h3>افزودن فایل به کتابخانه</h3><div class="upload-box"><input id="libraryFile" type="file" accept=".pdf,.txt,.zip,.docx,.pptx,.xlsx"><label for="libraryTitle">عنوان فایل</label><input id="libraryTitle" class="field"><button class="btn primary" data-upload="library">بارگذاری فایل</button></div>
+        <h3>افزودن موسیقی</h3><div class="upload-box"><input id="musicFile" type="file" accept="audio/mpeg,audio/ogg,audio/wav,audio/mp4,audio/aac"><label for="musicTitle">نام قطعه</label><input id="musicTitle" class="field"><button class="btn primary" data-upload="music">بارگذاری موسیقی</button></div>
+      </div>
+      <div class="panel wide">
+        <h3>مدیریت بخش‌های تازه و فایل‌ها</h3><div id="customSectionList"></div><div id="manageUploads"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>انجمن نجوم دبیرستان شهید بهشتی ۲ · آسمان، آغاز پرسش‌های بی‌پایان ماست.</footer>
+<div id="musicBar" class="musicbar hidden"><span id="musicName">موسیقی انجمن</span><button class="btn" id="musicToggle">پخش</button><button class="btn" id="musicNext">بعدی</button><audio id="audioPlayer" preload="none"></audio></div>
+</div>
+
+<script>
+const $ = function(id){return document.getElementById(id);};
+const state = {role:null,loginRole:"visitor",site:null,files:[],activePage:"home",musicIndex:0};
+const defaultSite = {title:"انجمن نجوم دبیرستان شهید بهشتی ۲",subtitle:"سفری از زمین تا بی‌نهایت جهان",homeTitle:"به دنیای شگفت‌انگیز نجوم خوش آمدید!",homeText:"اینجا پنجره‌ای به سوی سیاره‌ها، ستاره‌ها و کهکشان‌های دوردست است. با هم آسمان را بهتر می‌شناسیم.",customSections:[]};
+const astro = [
+ {name:"سیاره‌ها",symbol:"🪐",text:"سیاره‌ها اجرامی هستند که به دور ستاره‌ها می‌گردند. در منظومهٔ شمسی هشت سیاره وجود دارد: عطارد، زهره، زمین، مریخ، مشتری، زحل، اورانوس و نپتون."},
+ {name:"ستاره‌ها",symbol:"⭐",text:"ستاره‌ها کره‌های عظیمی از گاز داغ هستند که درون آن‌ها انرژی تولید می‌شود. خورشید نزدیک‌ترین ستاره به زمین است."},
+ {name:"کهکشان راه شیری",symbol:"🌌",text:"راه شیری کهکشانی مارپیچی است که منظومهٔ شمسی ما در یکی از بازوهای آن قرار دارد."},
+ {name:"سحابی‌ها",symbol:"☁️",text:"سحابی‌ها ابرهایی از گاز و غبار میان‌ستاره‌ای هستند. بعضی از آن‌ها محل شکل‌گیری ستاره‌های تازه‌اند."},
+ {name:"صورت‌های فلکی",symbol:"✨",text:"صورت فلکی الگویی فرضی از ستاره‌ها در آسمان است که برای شناسایی و نام‌گذاری بخش‌های آسمان به کار می‌رود."}
+];
+const astronomers = [
+ {name:"ویرا روبین",symbol:"🔭",text:"اخترشناس آمریکایی که شواهد مهمی دربارهٔ چرخش کهکشان‌ها و مادهٔ تاریک فراهم کرد."},
+ {name:"ادوین هابل",symbol:"🌌",text:"اخترشناس آمریکایی که شواهد مهمی از گسترش جهان به دست آورد و نامش بر تلسکوپ فضایی هابل گذاشته شد."},
+ {name:"کارل ساگان",symbol:"🪐",text:"دانشمند و مروج علم که نقش بزرگی در عمومی‌کردن دانش سیاره‌شناسی و شناخت کیهان داشت."},
+ {name:"عبدالرحمن صوفی",symbol:"⭐",text:"اخترشناس ایرانی سدهٔ چهارم هجری که کتاب صورالکواکب را نوشت و ستارگان و اجرام آسمانی را توصیف کرد."},
+ {name:"آنِی جامپ کانن",symbol:"✨",text:"اخترشناس آمریکایی که در دسته‌بندی طیفی ستارگان و سامان‌دهی داده‌های رصدی نقش برجسته‌ای داشت."}
+];
+function esc(value){return String(value == null ? "" : value).replace(/[&<>"']/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];});}
+async function api(path,options){
+ const opts=Object.assign({credentials:"same-origin"},options||{});
+ const response=await fetch(path,opts);
+ let data={};
+ try{data=await response.json();}catch(_){}
+ if(!response.ok)throw new Error(data.error||"ارتباط با سامانه برقرار نشد.");
+ return data;
+}
+function setStatus(id,text,error){
+ const node=$(id);if(!node)return;node.textContent=text;node.classList.toggle("error",Boolean(error));
+}
+function selectRole(role){
+ state.loginRole=role;
+ $("visitorTab").classList.toggle("active",role==="visitor");
+ $("adminTab").classList.toggle("active",role==="admin");
+ $("loginPassword").value="";
+ $("loginPassword").focus();
+}
+$("visitorTab").addEventListener("click",function(){selectRole("visitor");});
+$("adminTab").addEventListener("click",function(){selectRole("admin");});
+$("loginForm").addEventListener("submit",async function(event){
+ event.preventDefault();setStatus("loginStatus","در حال بررسی گذرواژه...");
+ try{
+  const result=await api("/api/login",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({role:state.loginRole,password:$("loginPassword").value})});
+  state.role=result.role;await enterSite();
+ }catch(error){setStatus("loginStatus",error.message,true);}
+});
+async function enterSite(){
+ await loadData();
+ $("loginScreen").classList.add("hidden");$("app").classList.remove("hidden");
+ renderAll();tryStartMusic();
+}
+async function loadData(){
+ const values=await Promise.all([api("/api/content"),api("/api/files")]);
+ state.site=Object.assign({},defaultSite,values[0]);state.files=values[1]||[];
+}
+function pageButton(id,label){
+ const button=document.createElement("button");button.type="button";button.textContent=label;button.dataset.page=id;
+ button.classList.toggle("active",state.activePage===id);button.addEventListener("click",function(){goPage(id);});
+ return button;
+}
+function renderNav(){
+ const nav=$("nav"),drawer=$("drawerLinks");nav.innerHTML="";drawer.innerHTML="";
+ const links=[["home","خانه"],["astronomy","دربارهٔ نجوم"],["exhibition","نمایشگاه"],["library","کتابخانه"],["tools","ابزار رصد"],["space","سفر انسان به فضا"]];
+ if(state.role==="admin")links.push(["manager","پنل مدیریت"]);
+ (state.site.customSections||[]).forEach(function(section){links.push(["custom-"+section.id,section.title]);});
+ links.forEach(function(link){nav.appendChild(pageButton(link[0],link[1]));drawer.appendChild(pageButton(link[0],link[1]));});
+}
+function goPage(id){
+ state.activePage=id;
+ document.querySelectorAll(".page").forEach(function(page){page.classList.remove("active");});
+ const page=$("page-"+id);if(page)page.classList.add("active");
+ document.querySelectorAll("#nav button").forEach(function(button){button.classList.toggle("active",button.dataset.page===id);});
+ closeDrawer();window.scrollTo({top:0,behavior:"smooth"});
+}
+function openDrawer(){$("drawer").classList.add("open");$("drawerShade").classList.remove("hidden");}
+function closeDrawer(){$("drawer").classList.remove("open");$("drawerShade").classList.add("hidden");}
+$("openMenu").addEventListener("click",openDrawer);$("closeMenu").addEventListener("click",closeDrawer);$("drawerShade").addEventListener("click",closeDrawer);
+function renderAstronomy(){
+ const tabs=$("astroTabs");tabs.innerHTML="";
+ astro.forEach(function(item,index){
+  const button=document.createElement("button");button.type="button";button.textContent=item.name;
+  button.classList.toggle("active",index===0);
+  button.addEventListener("click",function(){
+   tabs.querySelectorAll("button").forEach(function(other){other.classList.remove("active");});
+   button.classList.add("active");showAstro(item);
+  });
+  tabs.appendChild(button);
+ });
+ showAstro(astro[0]);
+}
+function showAstro(item){
+ $("astroDetail").innerHTML='<div class="art">'+item.symbol+'</div><div><h3>'+esc(item.name)+'</h3><p class="muted">'+esc(item.text)+'</p></div>';
+}
+function renderAstronomer(){
+ const day=Math.floor(Date.now()/86400000)%astronomers.length;const item=astronomers[day];
+ $("astronomerOfDay").innerHTML='<div class="art">'+item.symbol+'</div><div><h3>'+esc(item.name)+'</h3><p class="muted">'+esc(item.text)+'</p></div>';
+}
+function fileUrl(id){return "/api/files/"+encodeURIComponent(id);}
+function renderGallery(){
+ const grid=$("galleryGrid");grid.innerHTML="";
+ const items=state.files.filter(function(file){return file.kind==="gallery";});
+ items.forEach(function(file){
+  const card=document.createElement("article");card.className="card gallery-item";
+  const image=document.createElement("img");image.loading="lazy";image.src=fileUrl(file.id);image.alt=file.title;
+  const title=document.createElement("h3");title.textContent=file.title;
+  const description=document.createElement("p");description.textContent=file.description||"";
+  card.append(image,title,description);grid.appendChild(card);
+ });
+ $("galleryEmpty").classList.toggle("hidden",items.length>0);
+}
+function renderLibrary(){
+ const list=$("libraryList");list.innerHTML="";
+ const items=state.files.filter(function(file){return file.kind==="library";});
+ items.forEach(function(file){
+  const row=document.createElement("div");row.className="file-row";
+  const icon=document.createElement("span");icon.textContent="📄";icon.style.fontSize="27px";
+  const info=document.createElement("div");info.className="grow";
+  const title=document.createElement("strong");title.textContent=file.title;
+  const size=document.createElement("div");size.className="muted small";size.textContent=(file.size/1024/1024).toFixed(2)+" مگابایت";
+  info.append(title,size);
+  const link=document.createElement("a");link.href=fileUrl(file.id)+"?download=1";link.textContent="دریافت فایل";
+  row.append(icon,info,link);list.appendChild(row);
+ });
+ $("libraryEmpty").classList.toggle("hidden",items.length>0);
+}
+function renderLogo(){
+ const logo=$("siteLogo");const item=state.files.find(function(file){return file.kind==="logo";});
+ if(item){logo.src=fileUrl(item.id);logo.classList.remove("hidden");}else{logo.classList.add("hidden");}
+}
+function renderMusic(){
+ const tracks=state.files.filter(function(file){return file.kind==="music";});
+ const bar=$("musicBar");
+ if(!tracks.length){bar.classList.add("hidden");return;}
+ state.musicIndex=Math.min(state.musicIndex,tracks.length-1);
+ bar.classList.remove("hidden");$("musicName").textContent=tracks[state.musicIndex].title;
+ $("audioPlayer").src=fileUrl(tracks[state.musicIndex].id);
+}
+function renderCustom(){
+ const host=$("customPages");host.innerHTML="";
+ (state.site.customSections||[]).forEach(function(section){
+  const node=document.createElement("section");node.id="page-custom-"+section.id;node.className="page";
+  node.innerHTML='<div class="panel"><h2>'+esc(section.title)+'</h2><p class="custom-body">'+esc(section.body)+'</p></div>';
+  host.appendChild(node);
+ });
+}
+function renderManager(){
+ $("editTitle").value=state.site.title||"";$("editSubtitle").value=state.site.subtitle||"";
+ $("editHomeTitle").value=state.site.homeTitle||"";$("editHomeText").value=state.site.homeText||"";
+ const sections=$("customSectionList");sections.innerHTML="";
+ (state.site.customSections||[]).forEach(function(section){
+  const panel=document.createElement("div");panel.className="panel";panel.style.marginTop="10px";
+  panel.innerHTML='<label>عنوان بخش</label><input class="field section-title" value="'+esc(section.title)+'"><label>متن بخش</label><textarea class="field section-body" rows="3">'+esc(section.body)+'</textarea><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn primary save-section">ذخیرهٔ بخش</button><button class="btn danger remove-section">حذف بخش</button></div>';
+  panel.querySelector(".save-section").addEventListener("click",async function(){
+   section.title=panel.querySelector(".section-title").value;section.body=panel.querySelector(".section-body").value;await saveSite();
+  });
+  panel.querySelector(".remove-section").addEventListener("click",async function(){
+   state.site.customSections=state.site.customSections.filter(function(item){return item.id!==section.id;});await saveSite();
+  });
+  sections.appendChild(panel);
+ });
+ const files=$("manageUploads");files.innerHTML="";
+ if(!state.files.length){files.textContent="هنوز فایلی بارگذاری نشده است.";return;}
+ state.files.forEach(function(file){
+  const row=document.createElement("div");row.className="file-row";
+  const info=document.createElement("div");info.className="grow";
+  const title=document.createElement("strong");title.textContent=file.title;
+  const meta=document.createElement("div");meta.className="muted small";meta.textContent=file.kind+" · "+(file.size/1024).toFixed(0)+" کیلوبایت";
+  info.append(title,meta);
+  const button=document.createElement("button");button.className="btn danger";button.textContent="حذف";
+  button.addEventListener("click",async function(){
+   if(!confirm("این فایل حذف شود؟"))return;
+   try{await api("/api/files/"+encodeURIComponent(file.id),{method:"DELETE"});await refreshAndRender();}catch(error){alert(error.message);}
+  });
+  row.append(info,button);files.appendChild(row);
+ });
+}
+function renderAll(){
+ $("siteTitle").textContent=state.site.title;$("siteSubtitle").textContent=state.site.subtitle;
+ $("homeTitle").textContent=state.site.homeTitle;$("homeText").textContent=state.site.homeText;
+ renderNav();renderAstronomy();renderAstronomer();renderGallery();renderLibrary();renderLogo();renderMusic();renderCustom();
+ if(state.role==="admin")renderManager();
+}
+async function saveSite(){
+ try{
+  const result=await api("/api/content",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(state.site)});
+  state.site=result.site||state.site;renderAll();setStatus("settingsStatus","تغییرات ذخیره شد و برای همه نمایش داده می‌شود.");
+ }catch(error){setStatus("settingsStatus",error.message,true);}
+}
+$("saveSettings").addEventListener("click",async function(){
+ state.site.title=$("editTitle").value;state.site.subtitle=$("editSubtitle").value;
+ state.site.homeTitle=$("editHomeTitle").value;state.site.homeText=$("editHomeText").value;await saveSite();
+});
+$("addSection").addEventListener("click",async function(){
+ const title=$("newSectionTitle").value.trim(),body=$("newSectionBody").value.trim();
+ if(!title||!body){alert("عنوان و متن بخش را وارد کنید.");return;}
+ state.site.customSections=state.site.customSections||[];
+ state.site.customSections.push({id:"s"+crypto.randomUUID().replace(/-/g,"").slice(0,12),title:title,body:body});
+ $("newSectionTitle").value="";$("newSectionBody").value="";await saveSite();
+});
+async function upload(kind){
+ const map={logo:"logoFile",gallery:"galleryFile",library:"libraryFile",music:"musicFile"};
+ const file=$(map[kind]).files[0];if(!file){alert("ابتدا فایل را انتخاب کنید.");return;}
+ const form=new FormData();form.append("file",file);form.append("kind",kind);
+ const titleIds={gallery:"galleryTitle",library:"libraryTitle",music:"musicTitle"};
+ const descIds={gallery:"galleryDesc"};
+ if(titleIds[kind])form.append("title",$(titleIds[kind]).value.trim()||file.name);
+ if(descIds[kind])form.append("description",$(descIds[kind]).value.trim());
+ try{
+  await api("/api/upload",{method:"POST",body:form});$(map[kind]).value="";
+  if(titleIds[kind])$(titleIds[kind]).value="";if(descIds[kind])$(descIds[kind]).value="";
+  await refreshAndRender();alert("فایل با موفقیت بارگذاری شد و برای بازدیدکنندگان قابل مشاهده است.");
+ }catch(error){alert(error.message);}
+}
+document.querySelectorAll("[data-upload]").forEach(function(button){
+ button.addEventListener("click",function(){upload(button.dataset.upload);});
+});
+async function refreshAndRender(){await loadData();renderAll();}
+$("audioPlayer").addEventListener("ended",function(){nextTrack(true);});
+$("musicToggle").addEventListener("click",async function(){
+ const player=$("audioPlayer");
+ if(player.paused){try{await player.play();}catch(_){$("musicName").textContent+=" · پخش را لمس کنید";}}
+ else player.pause();
+});
+$("musicNext").addEventListener("click",function(){nextTrack(true);});
+function nextTrack(autoplay){
+ const tracks=state.files.filter(function(file){return file.kind==="music";});if(!tracks.length)return;
+ state.musicIndex=(state.musicIndex+1)%tracks.length;renderMusic();
+ if(autoplay)$("audioPlayer").play().catch(function(){});
+}
+function tryStartMusic(){
+ const tracks=state.files.filter(function(file){return file.kind==="music";});if(!tracks.length)return;
+ $("audioPlayer").play().catch(function(){
+  $("musicName").textContent=tracks[state.musicIndex].title+" · برای پخش لمس کنید";
+ });
+}
+$("audioPlayer").addEventListener("play",function(){$("musicToggle").textContent="توقف";});
+$("audioPlayer").addEventListener("pause",function(){$("musicToggle").textContent="پخش";});
+$("logoutButton")?.addEventListener("click",async function(){
+ try{await api("/api/logout",{method:"POST"});}catch(_){}
+ state.role=null;$("app").classList.add("hidden");$("loginScreen").classList.remove("hidden");setStatus("loginStatus","از سایت خارج شدید.");
+});
+async function init(){
+ try{
+  const me=await api("/api/me");
+  if(me.loggedIn){state.role=me.role;await enterSite();}
+ }catch(_){}
+}
+init();
+</script>
+</body>
+</html>
