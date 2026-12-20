@@ -184,8 +184,8 @@ async function handleApi(request, env, url) {
   if (path === "/api/login" && method === "POST") {
     if (!isSameOrigin(request)) return json({ error: "درخواست از مبدأ نامعتبر پذیرفته نشد." }, 403);
     if (!env.FILES_KV) return json({ error: "فضای ذخیره‌سازی هنوز به سایت وصل نشده است." }, 503);
-    if (!env.ADMIN_PASSWORD || !env.VISITOR_PASSWORD || !env.SESSION_SECRET) {
-      return json({ error: "گذرواژه‌های مدیر و بازدیدکننده هنوز در تنظیمات محرمانهٔ کلاودفلر ثبت نشده‌اند." }, 503);
+    if (!env.ADMIN_PASSWORD || !env.SESSION_SECRET) {
+      return json({ error: "گذرواژهٔ مدیر یا کلید نشست هنوز در تنظیمات محرمانهٔ کلاودفلر ثبت نشده است." }, 503);
     }
 
     let body;
