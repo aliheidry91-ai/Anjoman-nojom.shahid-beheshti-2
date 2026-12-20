@@ -247,14 +247,20 @@ async function handleApi(request, env, url) {
     });
   }
 
+  if (path === "/api/content" && method === "GET") {
+    if (!env.FILES_KV) return json({ error: "فضای ذخیره‌سازی هنوز به سایت وصل نشده است." }, 503);
+    return json(await getSite(env));
+  }
+
+  if (path === "/api/files" && method === "GET") {
+    if (!env.FILES_KV) return json({ error: "فضای ذخیره‌سازی هنوز به سایت وصل نشده است." }, 503);
+    return json(await listFiles(env));
+  }
+
   const auth = await requireSession(request, env);
   if (auth.response) return auth.response;
 
   if (!env.FILES_KV) return json({ error: "اتصال فضای ذخیره‌سازی انجام نشده است." }, 503);
-
-  if (path === "/api/content" && method === "GET") {
-    return json(await getSite(env));
-  }
 
   if (path === "/api/content" && method === "POST") {
     if (!isSameOrigin(request)) return json({ error: "درخواست از مبدأ نامعتبر پذیرفته نشد." }, 403);
@@ -288,10 +294,6 @@ async function handleApi(request, env, url) {
 
     await env.FILES_KV.put("site:content", JSON.stringify(clean));
     return json({ ok: true, site: clean });
-  }
-
-  if (path === "/api/files" && method === "GET") {
-    return json(await listFiles(env));
   }
 
   if (path === "/api/upload" && method === "POST") {
