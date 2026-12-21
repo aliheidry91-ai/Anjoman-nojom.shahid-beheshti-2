@@ -285,8 +285,16 @@ async function enterSite(){
   if(notice&&!state.files.some(function(file){return file.kind==="music";}))notice.textContent="ورود انجام شد؛ دریافت بعضی اطلاعات سایت ناموفق بود. صفحه را تازه‌سازی کنید.";
  }
 }
+async function apiWithRetry(path,attempts){
+ let lastError;
+ for(let attempt=0;attempt<attempts;attempt++){
+  try{return await api(path+(path.includes("?")?"&":"?")+"_retry="+attempt);}
+  catch(error){lastError=error;if(attempt<attempts-1)await new Promise(function(resolve){setTimeout(resolve,700*(attempt+1));});}
+ }
+ throw lastError;
+}
 async function loadData(){
- const results=await Promise.allSettled([api("/api/content"),api("/api/files")]);
+ const results=await Promise.allSettled([apiWithRetry("/api/content",3),apiWithRetry("/api/files",4)]);
  const errors=[];
  if(results[0].status==="fulfilled")state.site=Object.assign({},defaultSite,results[0].value);
  else errors.push(results[0].reason);
