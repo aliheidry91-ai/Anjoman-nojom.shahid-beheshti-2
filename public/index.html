@@ -82,7 +82,7 @@
 .book-card .book-meta{display:block;text-align:center;color:#b9c6e2;font-size:12px}
 .book-card .book-action{display:block;text-align:center;margin-top:7px;color:#bdb2ff;font-size:12px}
 .musicbar{background:linear-gradient(120deg,#111b37f5,#202951f5)!important;border-color:#8c84ca!important;box-shadow:0 12px 30px #0009}
-@media(max-width:700px){.home-photo-strip{grid-template-columns:1fr 1fr}.home-photo:first-child{grid-column:1/-1}.space-chapter,.space-chapter:nth-child(even){grid-template-columns:1fr}.space-chapter:nth-child(even) figure{order:0}.space-chapter img{height:200px}.astro-detail{grid-template-columns:1fr}.astro-photo img{height:190px}.book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.members-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:20px}.member-card{position:relative;min-height:150px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:22px 16px;border-radius:20px;background:linear-gradient(145deg,#1a2d50,#101a32);border:1px solid #536b9c;box-shadow:0 13px 28px #0005;transition:transform .2s,border-color .2s}.member-card:hover{transform:translateY(-5px);border-color:#9cafff}.member-card h3{font-size:21px;margin:5px 0}.member-card p{color:#c4d0ee;margin:0}.member-card .member-role{font-size:12px;color:#ffe4a3;border:1px solid #d2a94e;background:#5a451d66;border-radius:99px;padding:3px 12px;margin-bottom:5px}.member-card.secretary{background:radial-gradient(ellipse at 50% 0%,#8b692b88,transparent 70%),linear-gradient(145deg,#49391f,#211b2a 78%);border:1px solid #d7b45e;box-shadow:0 0 0 2px #d7b45e22,0 15px 32px #0007}.member-card.secretary h3{color:#ffe6a3}.member-card.secretary p{color:#f0dfb8}.member-star{font-size:25px;color:#f4d27a;margin-bottom:3px}@media(max-width:600px){.members-grid{grid-template-columns:1fr 1fr;gap:12px}.member-card{min-height:135px;padding:15px 9px}.member-card h3{font-size:17px}}\n@media(max-width:700px){.home-photo-strip{grid-template-columns:1fr 1fr}.home-photo:first-child{grid-column:1/-1}.space-chapter,.space-chapter:nth-child(even){grid-template-columns:1fr}.space-chapter:nth-child(even) figure{order:0}.space-chapter img{height:200px}.astro-detail{grid-template-columns:1fr}.astro-photo img{height:190px}.book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .image-lightbox{position:fixed;inset:0;z-index:120;background:#020611ed;display:grid;place-items:center;padding:18px;backdrop-filter:blur(8px)}.image-lightbox.hidden{display:none!important}.lightbox-panel{width:min(100%,1050px);max-height:92vh;display:flex;flex-direction:column;align-items:center;gap:10px;background:#101a33;border:1px solid #6c7fb0;border-radius:18px;padding:12px;box-shadow:0 20px 70px #000b}.lightbox-toolbar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px}.lightbox-toolbar strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lightbox-image{display:block;max-width:100%;max-height:calc(92vh - 90px);width:auto;height:auto;object-fit:contain;border-radius:12px}.gallery-item{cursor:zoom-in}.gallery-item:focus-visible{outline:3px solid #b9aaff;outline-offset:4px}
 </style>
@@ -130,6 +130,17 @@
       <article class="card"><img class="card-photo" src="https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia21/pia21047/PIA21047.jpg?crop=faces%2Cfocalpoint&fit=clip&h=1173&w=1441" data-fallback="https://science.nasa.gov/wp-content/uploads/2023/09/PIA05983.jpg" alt="زحل و حلقه‌های آن، تصویر کاسینی" referrerpolicy="no-referrer" loading="eager"><h3>منظومهٔ شمسی</h3><p>خورشید، هشت سیاره، قمرها، سیارک‌ها و دنباله‌دارها یک سامانهٔ گرانشی بزرگ می‌سازند. هر سیاره ویژگی‌های فیزیکی و جوی متفاوتی دارد.</p></article>
       <article class="card"><img class="card-photo" src="https://assets.science.nasa.gov/dynamicimage/assets/science/missions/rst/releases/2026/12/STScI-01M912197P56F57W76FA1F75HH.jpg?fit=clip&h=1280&w=1224" alt="سحابی شکارچی؛ ابرهای گاز و غبار و زادگاه ستارگان" loading="lazy" decoding="async" referrerpolicy="no-referrer"><h3>کهکشان‌ها و سحابی‌ها</h3><p>کهکشان‌ها مجموعه‌هایی از ستاره‌ها، گاز و غبارند؛ سحابی‌ها ابرهای میان‌ستاره‌ای هستند که برخی از آن‌ها زادگاه ستارگان تازه‌اند.</p></article>
       <article class="card"><img class="card-photo" src="https://imxplatform-cust-ct.fsn1.your-objectstorage.com/media/manuel-philipp_apm_dsc06987-_sternenpark-winklmoos-alm-sebastian-voltmer.jpg" alt="رصدگر پشت تلسکوپ در آسمان تاریک" loading="lazy"><h3>رصد آسمان</h3><p>رصد از مشاهدهٔ چشم غیرمسلح آغاز می‌شود. با شناخت جهت‌ها و صورت‌های فلکی، می‌توان قدم‌به‌قدم از دوربین دوچشمی و تلسکوپ کمک گرفت.</p></article>
+    </div>
+  </section>
+
+  <section id="page-members" class="page">
+    <h2>اعضای انجمن</h2>
+    <p class="muted">آشنایی با اعضای فعال انجمن نجوم دبیرستان شهید بهشتی ۲</p>
+    <div class="members-grid">
+      <article class="member-card secretary"><div class="member-star" aria-hidden="true">✦</div><span class="member-role">دبیر انجمن</span><h3>علی حیدری</h3><p>کلاس ۸۰۱</p></article>
+      <article class="member-card"><h3>دانیال حیدری</h3><p>کلاس ۸۰۲</p></article>
+      <article class="member-card"><h3>آران مریدی</h3><p>کلاس ۷۰۱</p></article>
+      <article class="member-card"><h3>آروین نعمتی</h3><p>کلاس ۷۰۱</p></article>
     </div>
   </section>
 
@@ -309,7 +320,7 @@ function pageButton(id,label){
 }
 function renderNav(){
  const nav=$("nav"),drawer=$("drawerLinks");nav.innerHTML="";drawer.innerHTML="";
- const links=[["home","خانه"],["astronomy","دربارهٔ نجوم"],["exhibition","نمایشگاه"],["library","کتابخانه"],["tools","ابزار رصد"],["space","سفر انسان به فضا"]];
+ const links=[["home","خانه"],["members","اعضای انجمن"],["astronomy","دربارهٔ نجوم"],["exhibition","نمایشگاه"],["library","کتابخانه"],["tools","ابزار رصد"],["space","سفر انسان به فضا"]];
  if(state.role==="admin")links.push(["manager","پنل مدیریت"]);
  (state.site.customSections||[]).forEach(function(section){links.push(["custom-"+section.id,section.title]);});
  links.forEach(function(link){nav.appendChild(pageButton(link[0],link[1]));drawer.appendChild(pageButton(link[0],link[1]));});
