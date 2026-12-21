@@ -352,9 +352,18 @@ function renderLibrary(){
  const coverImages=[
   "https://cdn.esawebb.org/archives/images/wallpaper5/weic2210a.jpg",
   "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia21/pia21047/PIA21047.jpg?crop=faces%2Cfocalpoint&fit=clip&h=1173&w=1441",
-  "https://commons.wikimedia.org/wiki/Special:FilePath/Orion_nebula.jpg?width=1200"
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Orion_nebula.jpg?width=1200",
+  "https://commons.wikimedia.org/wiki/Special:FilePath/ESO_-_Milky_Way.jpg?width=1400",
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Hubble_ultra_deep_field_high_rez_edit1.jpg?width=1200",
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Carina_Nebula_by_Hubble.jpg?width=1200"
  ];
- items.forEach(function(file,index){
+ function coverIndex(file){
+  const key=String(file.id||file.name||file.title||"astronomy");
+  let hash=2166136261;
+  for(let i=0;i<key.length;i++){hash^=key.charCodeAt(i);hash=Math.imul(hash,16777619);}
+  return (hash>>>0)%coverImages.length;
+ }
+ items.forEach(function(file){
   const previewable=["application/pdf","text/plain"].includes(file.type);
   const ext=(String(file.name||"").split(".").pop()||"FILE").toUpperCase();
   const card=document.createElement("a");
@@ -367,7 +376,7 @@ function renderLibrary(){
   const object=document.createElement("div");object.className="book-object";
   const pages=document.createElement("div");pages.className="book-pages";
   const cover=document.createElement("div");cover.className="book-cover";
-  const image=document.createElement("img");image.src=coverImages[index%coverImages.length];image.alt="تصویر واقعی نجومی روی جلد کتاب";image.loading="lazy";
+  const image=document.createElement("img");image.src=coverImages[coverIndex(file)];image.alt="تصویر واقعی نجومی روی جلد کتاب";image.loading="lazy";
   const coverTitle=document.createElement("strong");coverTitle.textContent=file.title;
   const coverCaption=document.createElement("small");coverCaption.textContent="کتابخانهٔ انجمن نجوم";
   cover.append(image,coverTitle,coverCaption);
