@@ -180,7 +180,7 @@ function allowedUpload(kind, mime, size, name) {
   const limits = {
     logo: 5 * 1024 * 1024,
     gallery: 8 * 1024 * 1024,
-    library: 18 * 1024 * 1024,
+    library: 24 * 1024 * 1024,
     music: 15 * 1024 * 1024
   };
   const rules = {
@@ -388,7 +388,7 @@ async function handleApi(request, env, url) {
       createdAt: new Date().toISOString()
     };
 
-    await env.FILES_KV.put("file:" + id, await file.arrayBuffer());
+    await env.FILES_KV.put("file:" + id, file.stream());
     await env.FILES_KV.put("meta:" + id, JSON.stringify(meta));
     return json({ ok: true, file: meta });
   }
