@@ -260,18 +260,12 @@ async function handleApi(request, env, url) {
       return json({ error: "نوع ورود یا گذرواژه معتبر نیست." }, 400);
     }
 
-    const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-    const attemptKey = "login-attempt:" + ip;
-    const attempts = Number(await env.FILES_KV.get(attemptKey)) || 0;
-    if (attempts >= 8) return json({ error: "تلاش‌های ورود زیاد بوده است. پانزده دقیقه بعد دوباره امتحان کنید." }, 429);
-
+    // Keep login independent from KV so a slow storage lookup cannot stall authentication.
     const expected = env.ADMIN_PASSWORD;
     if (!equalSecret(password, expected)) {
-      await env.FILES_KV.put(attemptKey, String(attempts + 1), { expirationTtl: 900 });
       return json({ error: "گذرواژه درست نیست. دوباره تلاش کنید." }, 401);
     }
 
-    await env.FILES_KV.delete(attemptKey);
     const token = await createSession(role, env);
     return json({ ok: true, role: role }, 200, { "set-cookie": cookieHeader(token) });
   }
@@ -388,8 +382,22 @@ async function handleApi(request, env, url) {
       createdAt: new Date().toISOString()
     };
 
-    await env.FILES_KV.put("file:" + id, file.stream());
-    await env.FILES_KV.put("meta:" + id, JSON.stringify(meta));
+    // Use a bounded ArrayBuffer for KV compatibility with multipart File uploads.
+    try {
+      const bytes = await file.arrayBuffer();
+      if (bytes.byteLength !== file.size) {
+        return json({ error: "دریافت فایل کامل نشد. دوباره بارگذاری کنید." }, 400);
+      }
+      await env.FILES_KV.put("file:" + id, bytes);
+      try {
+        await env.FILES_KV.put("meta:" + id, JSON.stringify(meta));
+      } catch (error) {
+        await env.FILES_KV.delete("file:" + id).catch(function () {});
+        throw error;
+      }
+    } catch (error) {
+      return json({ error: "ذخیرهٔ فایل در فضای کتابخانه انجام نشد. چند لحظه بعد دوباره تلاش کنید." }, 503);
+    }
     return json({ ok: true, file: meta });
   }
 
