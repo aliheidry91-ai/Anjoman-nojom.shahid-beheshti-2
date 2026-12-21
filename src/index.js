@@ -420,7 +420,19 @@ export default {
     try {
       if (url.pathname.indexOf("/api/") === 0) return await handleApi(request, env, url);
       if (!env.ASSETS) return new Response("اتصال فایل‌های سایت هنوز تنظیم نشده است.", { status: 503 });
-      return await env.ASSETS.fetch(request);
+      const assetResponse = await env.ASSETS.fetch(request);
+      const contentType = assetResponse.headers.get("content-type") || "";
+      if (contentType.includes("text/html") || url.pathname.endsWith(".js") || url.pathname.endsWith(".css")) {
+        const headers = new Headers(assetResponse.headers);
+        headers.set("cache-control", "no-store, no-cache, must-revalidate");
+        headers.set("pragma", "no-cache");
+        return new Response(assetResponse.body, {
+          status: assetResponse.status,
+          statusText: assetResponse.statusText,
+          headers: headers
+        });
+      }
+      return assetResponse;
     } catch (error) {
       return json({
         error: "خطای داخلی سامانه رخ داد. تنظیمات Worker و فضای ذخیره‌سازی را بررسی کنید."
