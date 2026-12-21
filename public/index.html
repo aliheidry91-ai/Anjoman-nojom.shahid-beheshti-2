@@ -526,17 +526,26 @@ $("logoutButton")?.addEventListener("click",async function(){
  state.role="visitor";await refreshAndRender();goPage("home");setStatus("loginStatus","از حساب مدیر خارج شدید.");
 });
 async function init(){
+ // Render the public site immediately. Visitor access never depends on login or API availability.
  installImageFallbacks(document);
+ state.role="visitor";
+ state.site=Object.assign({},defaultSite);
+ state.files=[];
+ $("loginScreen").classList.add("hidden");
+ $("app").classList.remove("hidden");
+ renderAll();
  try{
   const me=await api("/api/me");
-  state.role=me.loggedIn ? me.role : "visitor";
-  await enterSite();
- }catch(error){
-  // Public pages must remain visible even if optional KV-backed content is temporarily unavailable.
-  state.role="visitor";state.site=Object.assign({},defaultSite);state.files=[];
-  $("loginScreen").classList.add("hidden");$("app").classList.remove("hidden");
+  state.role=me.loggedIn && me.role==="admin" ? "admin" : "visitor";
+  await loadData();
   renderAll();
-  setStatus("loginStatus","بعضی فایل‌های بارگذاری‌شده فعلاً در دسترس نیستند؛ محتوای عمومی سایت نمایش داده می‌شود.",true);
+ }catch(error){
+  // Keep the already-rendered public pages usable when optional server data is unavailable.
+  state.role="visitor";
+  $("loginScreen").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  renderAll();
+  setStatus("loginStatus","محتوای عمومی نمایش داده می‌شود؛ دریافت بعضی اطلاعات ذخیره‌شده موقتاً ممکن نیست.",true);
  }
 }
 init();
