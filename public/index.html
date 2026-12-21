@@ -261,7 +261,7 @@ $("visitorTab").addEventListener("click",function(){selectRole("visitor");});
 $("adminTab").addEventListener("click",function(){selectRole("admin");});
 $("adminLoginButton").addEventListener("click",function(){$("loginScreen").classList.remove("hidden");$("entryChoices").classList.remove("hidden");$("loginForm").classList.add("hidden");setStatus("loginStatus","نحوهٔ ورود را انتخاب کنید.");});
  $("backToRoles").addEventListener("click",function(){$("loginForm").classList.add("hidden");$("entryChoices").classList.remove("hidden");$("loginPassword").value="";setStatus("loginStatus","نحوهٔ ورود را انتخاب کنید.");});
-$$("loginForm").addEventListener("submit",async function(event){
+$("loginForm").addEventListener("submit",async function(event){
  event.preventDefault();
  const submitButton=$("loginForm").querySelector('button[type="submit"]');
  submitButton.disabled=true;submitButton.textContent="در حال بررسی…";
