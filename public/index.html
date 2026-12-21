@@ -86,6 +86,59 @@
 
 .image-lightbox{position:fixed;inset:0;z-index:120;background:#020611ed;display:grid;place-items:center;padding:18px;backdrop-filter:blur(8px)}.image-lightbox.hidden{display:none!important}.lightbox-panel{width:min(100%,1050px);max-height:92vh;display:flex;flex-direction:column;align-items:center;gap:10px;background:#101a33;border:1px solid #6c7fb0;border-radius:18px;padding:12px;box-shadow:0 20px 70px #000b}.lightbox-toolbar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px}.lightbox-toolbar strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lightbox-image{display:block;max-width:100%;max-height:calc(92vh - 90px);width:auto;height:auto;object-fit:contain;border-radius:12px}.gallery-item{cursor:zoom-in}.gallery-item:focus-visible{outline:3px solid #b9aaff;outline-offset:4px}
 
+
+/* Consistent content and image layout */
+.content{width:min(100%,1180px);margin-inline:auto}
+.page{min-width:0}
+.page h2,.page h3{line-height:1.55}
+.page p{line-height:1.95;overflow-wrap:anywhere}
+.page .hero p{max-width:780px;margin-inline:auto}
+.home-photo-strip{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.home-photo{min-width:0;min-height:0;aspect-ratio:16/10}
+.home-photo img{min-height:0}
+.astro-detail{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;align-items:center}
+.astro-detail .art{min-width:0;max-width:100%;height:auto;aspect-ratio:16/10;overflow:hidden;border-radius:15px}
+.astro-detail .art img{width:100%;height:100%;object-fit:cover}
+.astro-photo img{display:block;width:100%;height:auto;max-height:300px;aspect-ratio:16/10;object-fit:contain;object-position:center}
+.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.tools-card{min-width:0}
+.tools-card img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.space-chapters{gap:20px}
+.space-chapter,.space-chapter:nth-child(even){grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center}
+.space-chapter:nth-child(even) figure{order:2}
+.space-chapter figure{min-width:0;width:100%}
+.space-chapter img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.space-chapter p{line-height:2;margin:9px 0}
+#galleryGrid.gallery-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),240px));justify-content:center;align-items:start}
+.gallery-item{min-width:0}
+.gallery-item img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.book-grid{grid-template-columns:repeat(auto-fit,minmax(155px,190px));justify-content:center;align-items:start}
+.book-card{min-width:0}
+.members-grid{align-items:stretch}
+.member-card{min-width:0;overflow-wrap:anywhere}
+@media(max-width:700px){
+ .content{padding:16px 13px}
+ .home-photo-strip{grid-template-columns:1fr}
+ .home-photo,.home-photo:first-child{grid-column:auto;aspect-ratio:16/9}
+ .astro-detail{grid-template-columns:1fr;gap:12px}
+ .astro-detail .art{width:100%;aspect-ratio:16/9}
+ .tools-grid{grid-template-columns:1fr}
+ .space-chapter,.space-chapter:nth-child(even){grid-template-columns:1fr;gap:12px}
+ .space-chapter:nth-child(even) figure{order:0}
+ .space-chapter img{aspect-ratio:16/9;height:auto}
+ #galleryGrid.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding:6px}
+ .gallery-item{transform:none}
+ .gallery-item:hover{transform:translateY(-3px)}
+ .gallery-item img{aspect-ratio:4/3;height:auto}
+ .book-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .book-object{height:220px}
+ .members-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+}
+@media(max-width:380px){
+ #galleryGrid.gallery-grid,.members-grid{grid-template-columns:1fr}
+ .book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
 </style>
 </head>
 <body>
