@@ -276,13 +276,23 @@ $$("loginForm").addEventListener("submit",async function(event){
 });
 
 async function enterSite(){
- await loadData();
+ let loadError=null;
+ try{await loadData();}catch(error){loadError=error;}
  $("loginScreen").classList.add("hidden");$("app").classList.remove("hidden");
  renderAll();tryStartMusic();
+ if(loadError){
+  const notice=$("musicName");
+  if(notice&&!state.files.some(function(file){return file.kind==="music";}))notice.textContent="ورود انجام شد؛ دریافت بعضی اطلاعات سایت ناموفق بود. صفحه را تازه‌سازی کنید.";
+ }
 }
 async function loadData(){
- const values=await Promise.all([api("/api/content"),api("/api/files")]);
- state.site=Object.assign({},defaultSite,values[0]);state.files=values[1]||[];
+ const results=await Promise.allSettled([api("/api/content"),api("/api/files")]);
+ const errors=[];
+ if(results[0].status==="fulfilled")state.site=Object.assign({},defaultSite,results[0].value);
+ else errors.push(results[0].reason);
+ if(results[1].status==="fulfilled")state.files=results[1].value||[];
+ else errors.push(results[1].reason);
+ if(errors.length)throw errors[0];
 }
 function pageButton(id,label){
  const button=document.createElement("button");button.type="button";button.textContent=label;button.dataset.page=id;
@@ -411,15 +421,29 @@ function renderLogo(){
  const logo=$("siteLogo");const item=state.files.find(function(file){return file.kind==="logo";});
  if(item){logo.src=fileUrl(item.id);logo.classList.remove("hidden");}else{logo.classList.add("hidden");}
 }
+function renderEntryLogo(){
+ const logo=$("entryLogo");if(!logo)return;
+ const item=state.files.find(function(file){return file.kind==="logo";});
+ if(item){
+  const source=fileUrl(item.id);
+  if(logo.getAttribute("src")!==source)logo.src=source;
+  logo.classList.remove("hidden");
+ }else{logo.classList.add("hidden");}
+}
 function renderMusic(){
  const tracks=state.files.filter(function(file){return file.kind==="music";});
  const bar=$("musicBar"),player=$("audioPlayer");
  if(!tracks.length){bar.classList.add("hidden");return;}
- state.musicIndex=0;
- const track=tracks[0],source=fileUrl(track.id);
+ const currentId=player.dataset.trackId;
+ let index=tracks.findIndex(function(track){return track.id===currentId;});
+ if(index<0)index=0;
+ state.musicIndex=index;
+ const track=tracks[index],source=fileUrl(track.id);
  bar.classList.remove("hidden");$("musicName").textContent=track.title;
  player.autoplay=true;player.preload="metadata";
- if(player.getAttribute("src")!==source){player.setAttribute("src",source);player.load();}
+ if(player.getAttribute("src")!==source){
+  player.dataset.trackId=track.id;player.setAttribute("src",source);player.load();
+ }
  tryStartMusic();
 }
 function renderCustom(){
@@ -464,7 +488,7 @@ function renderManager(){
 function renderAll(){
  $("siteTitle").textContent=state.site.title;$("siteSubtitle").textContent=state.site.subtitle;
  $("homeTitle").textContent=state.site.homeTitle;$("homeText").textContent=state.site.homeText;
- renderNav();renderAstronomy();renderAstronomer();renderGallery();renderLibrary();renderLogo();renderMusic();renderCustom();
+ renderNav();renderAstronomy();renderAstronomer();renderGallery();renderLibrary();renderLogo();renderEntryLogo();renderMusic();renderCustom();
  if(state.role==="admin")renderManager();
 }
 async function saveSite(){
@@ -486,13 +510,14 @@ $("addSection").addEventListener("click",async function(){
 });
 function sendUpload(form,onProgress){
  return new Promise(function(resolve,reject){
-  const xhr=new XMLHttpRequest();xhr.open("POST","/api/upload",true);xhr.withCredentials=true;
+  const xhr=new XMLHttpRequest();xhr.open("POST","/api/upload",true);xhr.withCredentials=true;xhr.timeout=60000;
   xhr.upload.onprogress=function(event){if(event.lengthComputable&&onProgress)onProgress(Math.round(event.loaded/event.total*100));};
   xhr.onload=function(){let data={};try{data=JSON.parse(xhr.responseText||"{}");}catch(_){}
    if(xhr.status>=200&&xhr.status<300)resolve(data);
    else reject(new Error(data.error||("بارگذاری ناموفق بود (کد "+xhr.status+").")));
   };
   xhr.onerror=function(){reject(new Error("ارتباط هنگام بارگذاری قطع شد. اینترنت را بررسی کنید و دوباره تلاش کنید."));};
+  xhr.ontimeout=function(){reject(new Error("بارگذاری بیش از ۶۰ ثانیه طول کشید و متوقف شد. وضعیت اتصال یا فضای ذخیره‌سازی را بررسی کنید."));};
   xhr.onabort=function(){reject(new Error("بارگذاری لغو شد."));};
   xhr.send(form);
  });
