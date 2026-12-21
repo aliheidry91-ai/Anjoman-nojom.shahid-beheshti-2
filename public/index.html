@@ -216,6 +216,18 @@
  #galleryGrid .gallery-item img{height:145px}
 }
 
+
+/* Keep the school title clear of the two corner buttons on phones */
+@media(max-width:600px){
+ header.top{position:relative;padding:70px 14px 18px}
+ header.top .brandline{max-width:100%;margin:0 auto;gap:8px}
+ header.top .brandline>div{min-width:0}
+ header.top .brandline h1{font-size:clamp(18px,5.2vw,24px);line-height:1.55;overflow-wrap:anywhere}
+ header.top .brandline img{width:44px;height:44px;flex:0 0 44px}
+ header.top #adminLoginButton{top:12px!important;left:12px!important}
+ header.top .menu-open{top:12px;right:12px}
+}
+
 </style>
 </head>
 <body>
