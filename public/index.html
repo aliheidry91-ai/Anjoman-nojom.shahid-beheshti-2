@@ -86,26 +86,6 @@
 
 .image-lightbox{position:fixed;inset:0;z-index:120;background:#020611ed;display:grid;place-items:center;padding:18px;backdrop-filter:blur(8px)}.image-lightbox.hidden{display:none!important}.lightbox-panel{width:min(100%,1050px);max-height:92vh;display:flex;flex-direction:column;align-items:center;gap:10px;background:#101a33;border:1px solid #6c7fb0;border-radius:18px;padding:12px;box-shadow:0 20px 70px #000b}.lightbox-toolbar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px}.lightbox-toolbar strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lightbox-image{display:block;max-width:100%;max-height:calc(92vh - 90px);width:auto;height:auto;object-fit:contain;border-radius:12px}.gallery-item{cursor:zoom-in}.gallery-item:focus-visible{outline:3px solid #b9aaff;outline-offset:4px}
 
-/* Astronomy games */
-.games-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
-.games-tabs button{background:#1b2b50;border:1px solid #536792;color:#fff;border-radius:14px;padding:9px 14px}
-.games-tabs button.active{background:linear-gradient(135deg,#6558aa,#245d82);border-color:#b4a7ff}
-.game-panel{display:none}.game-panel.active{display:block}
-.game-feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin:18px 0}
-.game-feature{background:linear-gradient(145deg,#172646,#101a32);border:1px solid #405781;border-radius:18px;padding:18px}
-.game-feature .game-icon{font-size:38px}.game-feature p{color:#c6d2ee}
-.telescope-stage{position:relative;min-height:290px;overflow:hidden;border:1px solid #6176aa;border-radius:20px;background:radial-gradient(ellipse at 50% 45%,#263d6d 0,#111b3a 43%,#050a18 100%);display:grid;place-items:center;margin:15px 0}
-.telescope-stage:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#a9caff 1px,transparent 1.5px);background-size:47px 43px,83px 71px;opacity:.5}
-.telescope-object{position:relative;z-index:1;width:145px;height:145px;border-radius:50%;display:grid;place-items:center;font-size:80px;filter:drop-shadow(0 0 25px #9dc5ff);transition:transform .25s}
-.telescope-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.telescope-controls label{margin:0}
-.game-board-preview{display:grid;grid-template-columns:repeat(8,1fr);width:min(100%,440px);aspect-ratio:1;margin:16px auto;border:5px solid #7183b3;border-radius:8px;overflow:hidden}
-.game-board-preview span{display:grid;place-items:center;font-size:clamp(16px,4vw,34px);line-height:1}
-.game-board-preview span:nth-child(16n+1),.game-board-preview span:nth-child(16n+3),.game-board-preview span:nth-child(16n+5),.game-board-preview span:nth-child(16n+7),.game-board-preview span:nth-child(16n+10),.game-board-preview span:nth-child(16n+12),.game-board-preview span:nth-child(16n+14),.game-board-preview span:nth-child(16n+16){background:#b6c4df;color:#17213a}
-.game-board-preview span:not(:nth-child(16n+1)):not(:nth-child(16n+3)):not(:nth-child(16n+5)):not(:nth-child(16n+7)):not(:nth-child(16n+10)):not(:nth-child(16n+12)):not(:nth-child(16n+14)):not(:nth-child(16n+16)){background:#33466f;color:#f8f2df}
-.leaderboard-empty{text-align:center;padding:30px 12px;color:#c5d2ed}
-@media(max-width:600px){.telescope-controls{grid-template-columns:1fr}.telescope-stage{min-height:230px}}
-
 </style>
 </head>
 <body>
@@ -201,51 +181,6 @@
 </ol><div class="warning-note"><strong>نکتهٔ ایمنی بسیار مهم:</strong> هرگز با چشم، دوربین دوچشمی یا تلسکوپ بدون فیلتر خورشیدی استاندارد و نصب‌شده در جلوی دهانهٔ ابزار به خورشید نگاه نکنید. رصد خورشید فقط با تجهیزات تخصصی و نظارت فرد آموزش‌دیده انجام می‌شود.</div><p class="muted small">برای مطالعهٔ بیشتر: <a href="https://science.nasa.gov/skywatching/" target="_blank" rel="noopener">راهنمای رصد آسمان ناسا</a>.</p></div>
 </section>
 
-
-  <section id="page-games" class="page">
-    <div class="hero"><h2>بازی‌های نجومی</h2><p>یادگیری و سرگرمی در یک جهان فضایی؛ از رصد مجازی تا رقابت دوستانه.</p></div>
-    <div class="games-tabs" role="tablist" aria-label="بخش‌های بازی‌های نجومی">
-      <button type="button" class="active" data-game-tab="telescope">🔭 شبیه‌ساز تلسکوپ</button>
-      <button type="button" data-game-tab="chess">♟️ شطرنج فضایی</button>
-      <button type="button" data-game-tab="snakes">🚀 مار و پلهٔ فضایی</button>
-      <button type="button" data-game-tab="leaderboard">🏆 جدول رتبه‌بندی</button>
-    </div>
-    <div id="game-telescope" class="game-panel active">
-      <div class="panel"><h3>رصدخانهٔ مجازی</h3><p class="muted">جرم آسمانی را انتخاب کنید و بزرگ‌نمایی نمایشی تلسکوپ را تغییر دهید.</p>
-        <div class="telescope-stage"><div id="telescopeObject" class="telescope-object" aria-label="جرم آسمانی انتخاب‌شده">🌕</div></div>
-        <div class="telescope-controls">
-          <div><label for="telescopeTarget">هدف رصد</label><select id="telescopeTarget" class="field"><option value="🌕">ماه</option><option value="🪐">زحل</option><option value="🔴">مریخ</option><option value="✨">خوشهٔ ستاره‌ای</option><option value="🌌">سحابی</option></select></div>
-          <div><label for="telescopeZoom">بزرگ‌نمایی: <strong id="telescopeZoomValue">۱×</strong></label><input id="telescopeZoom" class="field" type="range" min="1" max="5" value="1"></div>
-        </div>
-        <p id="telescopeCaption" class="muted" aria-live="polite">ماه؛ نزدیک‌ترین همسایهٔ طبیعی زمین.</p>
-        <p class="small muted">این نسخه، شبیه‌ساز آموزشی اولیه است؛ اندازهٔ نمایشی اجرام، مقیاس واقعی آسمان نیست.</p>
-      </div>
-    </div>
-    <div id="game-chess" class="game-panel">
-      <div class="panel"><h3>شطرنج فضایی</h3><p>صفحهٔ شطرنج با ظاهر کهکشانی، رقابت با هوش مصنوعی در سطح‌های آسان، متوسط و سخت، و بازی دونفره با دعوت از بازیکنان دیگر.</p>
-        <div class="game-board-preview" aria-label="پیش‌نمایش صفحهٔ شطرنج">
-          <span>♜</span><span>♞</span><span>♝</span><span>♛</span><span>♚</span><span>♝</span><span>♞</span><span>♜</span>
-          <span>♟</span><span>♟</span><span>♟</span><span>♟</span><span>♟</span><span>♟</span><span>♟</span><span>♟</span>
-          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-          <span>♙</span><span>♙</span><span>♙</span><span>♙</span><span>♙</span><span>♙</span><span>♙</span><span>♙</span>
-          <span>♖</span><span>♘</span><span>♗</span><span>♕</span><span>♔</span><span>♗</span><span>♘</span><span>♖</span>
-        </div>
-        <p class="notice">مرحلهٔ بعد: پیاده‌سازی قوانین کامل شطرنج، حریف هوشمند و اتاق دعوت آنلاین. این صفحه فعلاً پیش‌نمایش طراحی است و هنوز بازی قابل انجام نیست.</p>
-      </div>
-    </div>
-    <div id="game-snakes" class="game-panel">
-      <div class="panel"><h3>مار و پلهٔ فضایی</h3><p>مسیر بازی از ایستگاه‌های فضایی و سیاره‌ها می‌گذرد؛ بازیکنان با تاس حرکت می‌کنند و با رسیدن به خانه‌های ویژه، پله‌های موشکی یا مسیرهای مارپیچی را تجربه می‌کنند.</p>
-        <div class="game-feature-grid"><article class="game-feature"><div class="game-icon">🎲</div><h3>تاس و حرکت</h3><p>حرکت نوبتی بازیکنان روی مسیر فضایی.</p></article><article class="game-feature"><div class="game-icon">🛰️</div><h3>خانه‌های ویژه</h3><p>ایستگاه‌ها و رویدادهای فضایی در طول مسیر.</p></article></div>
-        <p class="notice">مرحلهٔ بعد: ساخت صفحهٔ بازی تعاملی، تاس، نوبت بازیکنان و امکان دعوت دوستان.</p>
-      </div>
-    </div>
-    <div id="game-leaderboard" class="game-panel">
-      <div class="panel"><h3>جدول رتبه‌بندی بازیکنان</h3><div class="leaderboard-empty"><div style="font-size:42px">🏆</div><p>پس از راه‌اندازی بازی‌ها و ثبت امتیازها، رتبه‌بندی بازیکنان اینجا نمایش داده می‌شود.</p></div></div>
-    </div>
-  </section>
 
   <section id="page-space" class="page"><h2>سفر انسان به فضا</h2><p class="muted">این مسیر در چند فصل، از نخستین ماهواره تا زندگی و پژوهش در مدار و مأموریت‌های آینده مرور می‌شود.</p><div class="space-chapters">
 <article class="space-chapter"><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Sputnik_1.jpg/960px-Sputnik_1.jpg" alt="ماکت ماهوارهٔ اسپوتنیک یک" loading="lazy"><figcaption>اسپوتنیک ۱؛ تصویر از Wikimedia Commons</figcaption></figure><div><span class="chapter-label">فصل اول · ۱۹۵۷</span><h3>آغاز عصر فضا؛ اسپوتنیک ۱</h3><p>در ۴ اکتبر ۱۹۵۷ اتحاد شوروی اسپوتنیک ۱ را به مدار زمین فرستاد. این ماهواره نخستین ماهوارهٔ مصنوعی بود که در مدار زمین قرار گرفت. فرستندهٔ رادیویی آن سیگنال‌هایی می‌فرستاد که از زمین دریافت می‌شدند و نشان می‌داد ساخت و پرتاب ماهواره در عمل امکان‌پذیر شده است.</p><p>اسپوتنیک ابزار علمی کوچکی بود، اما اثر تاریخی بزرگی داشت: توجه دولت‌ها و پژوهشگران به موشک‌ها، ارتباطات رادیویی، ماهواره‌های هواشناسی و مطالعهٔ زمین از فضا افزایش یافت. از همین نقطه رقابت فضایی و برنامه‌های بزرگ‌تر پرتاب انسان شکل گرفتند.</p></div></article>
@@ -387,7 +322,7 @@ function pageButton(id,label){
 }
 function renderNav(){
  const nav=$("nav"),drawer=$("drawerLinks");nav.innerHTML="";drawer.innerHTML="";
- const links=[["home","خانه"],["members","اعضای انجمن"],["astronomy","دربارهٔ نجوم"],["exhibition","نمایشگاه"],["library","کتابخانه"],["tools","ابزار رصد"],["games","بازی‌های نجومی"],["space","سفر انسان به فضا"]];
+ const links=[["home","خانه"],["members","اعضای انجمن"],["astronomy","دربارهٔ نجوم"],["exhibition","نمایشگاه"],["library","کتابخانه"],["tools","ابزار رصد"],["space","سفر انسان به فضا"]];
  if(state.role==="admin")links.push(["manager","پنل مدیریت"]);
  (state.site.customSections||[]).forEach(function(section){links.push(["custom-"+section.id,section.title]);});
  links.forEach(function(link){nav.appendChild(pageButton(link[0],link[1]));drawer.appendChild(pageButton(link[0],link[1]));});
@@ -402,22 +337,6 @@ function goPage(id){
 function openDrawer(){$("drawer").classList.add("open");$("drawerShade").classList.remove("hidden");}
 function closeDrawer(){$("drawer").classList.remove("open");$("drawerShade").classList.add("hidden");}
 $("openMenu").addEventListener("click",openDrawer);$("closeMenu").addEventListener("click",closeDrawer);$("drawerShade").addEventListener("click",closeDrawer);
-
-function activateGameTab(name){
- document.querySelectorAll("[data-game-tab]").forEach(function(button){button.classList.toggle("active",button.dataset.gameTab===name);});
- document.querySelectorAll(".game-panel").forEach(function(panel){panel.classList.toggle("active",panel.id==="game-"+name);});
-}
-document.querySelectorAll("[data-game-tab]").forEach(function(button){button.addEventListener("click",function(){activateGameTab(button.dataset.gameTab);});});
-const telescopeTarget=$("telescopeTarget"),telescopeZoom=$("telescopeZoom"),telescopeObject=$("telescopeObject");
-const telescopeDescriptions={"🌕":"ماه؛ نزدیک‌ترین همسایهٔ طبیعی زمین.","🪐":"زحل؛ غول گازی شناخته‌شده با حلقه‌های چشمگیر.","🔴":"مریخ؛ سیارهٔ سرخ و یکی از هدف‌های شناخته‌شدهٔ رصد.","✨":"خوشهٔ ستاره‌ای؛ گروهی از ستارگان که با گرانش کنار هم قرار گرفته‌اند.","🌌":"سحابی؛ ابری میان‌ستاره‌ای از گاز و غبار."};
-function updateTelescope(){
- const target=telescopeTarget.value,zoom=Number(telescopeZoom.value);
- telescopeObject.textContent=target;telescopeObject.style.transform="scale("+(.85+zoom*.28)+")";
- $("telescopeZoomValue").textContent=zoom+"×";
- $("telescopeCaption").textContent=telescopeDescriptions[target];
-}
-telescopeTarget.addEventListener("change",updateTelescope);
-telescopeZoom.addEventListener("input",updateTelescope);
 
 function renderAstronomy(){
  const tabs=$("astroTabs");tabs.innerHTML="";
