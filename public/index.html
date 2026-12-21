@@ -235,7 +235,15 @@ const astronomers = [
 function esc(value){return String(value == null ? "" : value).replace(/[&<>"']/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];});}
 async function api(path,options){
  const opts=Object.assign({credentials:"same-origin"},options||{});
- const response=await fetch(path,opts);
+ const controller=new AbortController();
+ const timer=setTimeout(function(){controller.abort();},20000);
+ opts.signal=controller.signal;
+ let response;
+ try{response=await fetch(path,opts);}
+ catch(error){
+  if(error&&error.name==="AbortError")throw new Error("پاسخ سرور بیش از ۲۰ ثانیه طول کشید. اتصال سایت یا فضای ذخیره‌سازی را بررسی کنید و دوباره تلاش کنید.");
+  throw new Error("ارتباط با سرور برقرار نشد. اینترنت را بررسی کنید و دوباره تلاش کنید.");
+ }finally{clearTimeout(timer);}
  let data={};
  try{data=await response.json();}catch(_){}
  if(!response.ok)throw new Error(data.error||"ارتباط با سامانه برقرار نشد.");
@@ -253,13 +261,20 @@ $("visitorTab").addEventListener("click",function(){selectRole("visitor");});
 $("adminTab").addEventListener("click",function(){selectRole("admin");});
 $("adminLoginButton").addEventListener("click",function(){$("loginScreen").classList.remove("hidden");$("entryChoices").classList.remove("hidden");$("loginForm").classList.add("hidden");setStatus("loginStatus","نحوهٔ ورود را انتخاب کنید.");});
  $("backToRoles").addEventListener("click",function(){$("loginForm").classList.add("hidden");$("entryChoices").classList.remove("hidden");$("loginPassword").value="";setStatus("loginStatus","نحوهٔ ورود را انتخاب کنید.");});
-$("loginForm").addEventListener("submit",async function(event){
- event.preventDefault();setStatus("loginStatus","در حال بررسی گذرواژه...");
+$$("loginForm").addEventListener("submit",async function(event){
+ event.preventDefault();
+ const submitButton=$("loginForm").querySelector('button[type="submit"]');
+ submitButton.disabled=true;submitButton.textContent="در حال بررسی…";
+ setStatus("loginStatus","در حال بررسی گذرواژه...");
  try{
   const result=await api("/api/login",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({role:state.loginRole,password:$("loginPassword").value})});
-  state.role=result.role;await enterSite();
+  state.role=result.role;
+  setStatus("loginStatus","گذرواژه تأیید شد؛ در حال بارگذاری محتوای سایت...");
+  await enterSite();
  }catch(error){setStatus("loginStatus",error.message,true);}
+ finally{submitButton.disabled=false;submitButton.textContent="ورود به پنل مدیریت";}
 });
+
 async function enterSite(){
  await loadData();
  $("loginScreen").classList.add("hidden");$("app").classList.remove("hidden");
