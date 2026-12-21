@@ -84,6 +84,7 @@
 .musicbar{background:linear-gradient(120deg,#111b37f5,#202951f5)!important;border-color:#8c84ca!important;box-shadow:0 12px 30px #0009}
 @media(max-width:700px){.home-photo-strip{grid-template-columns:1fr 1fr}.home-photo:first-child{grid-column:1/-1}.space-chapter,.space-chapter:nth-child(even){grid-template-columns:1fr}.space-chapter:nth-child(even) figure{order:0}.space-chapter img{height:200px}.astro-detail{grid-template-columns:1fr}.astro-photo img{height:190px}.book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+.image-lightbox{position:fixed;inset:0;z-index:120;background:#020611ed;display:grid;place-items:center;padding:18px;backdrop-filter:blur(8px)}.image-lightbox.hidden{display:none!important}.lightbox-panel{width:min(100%,1050px);max-height:92vh;display:flex;flex-direction:column;align-items:center;gap:10px;background:#101a33;border:1px solid #6c7fb0;border-radius:18px;padding:12px;box-shadow:0 20px 70px #000b}.lightbox-toolbar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px}.lightbox-toolbar strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lightbox-image{display:block;max-width:100%;max-height:calc(92vh - 90px);width:auto;height:auto;object-fit:contain;border-radius:12px}.gallery-item{cursor:zoom-in}.gallery-item:focus-visible{outline:3px solid #b9aaff;outline-offset:4px}
 </style>
 </head>
 <body>
@@ -140,9 +141,11 @@
   </section>
 
   <section id="page-exhibition" class="page">
-    <h2>نمایشگاه انجمن</h2><p class="muted">تصاویر رصدها، فعالیت‌ها و دستاوردهای اعضای انجمن.</p>
+    <h2>نمایشگاه انجمن</h2>
     <div id="galleryGrid" class="grid"></div><p id="galleryEmpty" class="notice">هنوز تصویری در نمایشگاه بارگذاری نشده است.</p>
   </section>
+
+  <div id="imageLightbox" class="image-lightbox hidden" role="dialog" aria-modal="true" aria-label="نمایش بزرگ تصویر"><div class="lightbox-panel"><div class="lightbox-toolbar"><strong id="lightboxTitle">تصویر نمایشگاه</strong><button id="lightboxClose" class="btn" type="button" aria-label="بستن تصویر">بستن ✕</button></div><img id="lightboxImage" class="lightbox-image" alt=""></div></div>
 
   <section id="page-library" class="page">
     <h2>کتابخانهٔ نجوم</h2><p class="bookcase-intro">قفسه‌ای از منابع آموزشی انجمن؛ روی جلد هر کتاب بزنید تا فایل باز شود. فایل‌های PDF در مرورگر نمایش داده می‌شوند و قالب‌های دیگر برای دریافت آماده‌اند.</p>
@@ -171,7 +174,7 @@
   <section id="page-space" class="page"><h2>سفر انسان به فضا</h2><p class="muted">این مسیر در چند فصل، از نخستین ماهواره تا زندگی و پژوهش در مدار و مأموریت‌های آینده مرور می‌شود.</p><div class="space-chapters">
 <article class="space-chapter"><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Sputnik_1.jpg/960px-Sputnik_1.jpg" alt="ماکت ماهوارهٔ اسپوتنیک یک" loading="lazy"><figcaption>اسپوتنیک ۱؛ تصویر از Wikimedia Commons</figcaption></figure><div><span class="chapter-label">فصل اول · ۱۹۵۷</span><h3>آغاز عصر فضا؛ اسپوتنیک ۱</h3><p>در ۴ اکتبر ۱۹۵۷ اتحاد شوروی اسپوتنیک ۱ را به مدار زمین فرستاد. این ماهواره نخستین ماهوارهٔ مصنوعی بود که در مدار زمین قرار گرفت. فرستندهٔ رادیویی آن سیگنال‌هایی می‌فرستاد که از زمین دریافت می‌شدند و نشان می‌داد ساخت و پرتاب ماهواره در عمل امکان‌پذیر شده است.</p><p>اسپوتنیک ابزار علمی کوچکی بود، اما اثر تاریخی بزرگی داشت: توجه دولت‌ها و پژوهشگران به موشک‌ها، ارتباطات رادیویی، ماهواره‌های هواشناسی و مطالعهٔ زمین از فضا افزایش یافت. از همین نقطه رقابت فضایی و برنامه‌های بزرگ‌تر پرتاب انسان شکل گرفتند.</p></div></article>
 <article class="space-chapter"><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Yuri_Gagarin_portrait.png/960px-Yuri_Gagarin_portrait.png" alt="پرترهٔ تاریخی یوری گاگارین" loading="lazy"><figcaption>پرترهٔ یوری گاگارین؛ Wikimedia Commons</figcaption></figure><div><span class="chapter-label">فصل دوم · ۱۹۶۱</span><h3>نخستین انسان در مدار زمین</h3><p>در ۱۲ آوریل ۱۹۶۱، یوری گاگارین با فضاپیمای وستوک ۱ به فضا رفت و نخستین انسانی شد که به دور زمین چرخید. پرواز او حدود ۱۰۸ دقیقه طول کشید و یک گردش کامل به دور سیاره انجام شد.</p><p>این مأموریت به دانشمندان کمک کرد واکنش بدن انسان به بی‌وزنی، ارتباط با فضاپیما و چالش‌های بازگشت از مدار را بهتر بشناسند. تجربهٔ گاگارین راه را برای مأموریت‌های طولانی‌تر و پیچیده‌تر باز کرد.</p></div></article>
-<article class="space-chapter"><figure><img src="https://www.nasa.gov/wp-content/uploads/2023/03/1961_may_alan_shepard_1.jpg" alt="آلن شپرد در کپسول مرکوری فریدم ۷" loading="lazy"><figcaption>آلن شپرد در کپسول فریدم ۷؛ NASA</figcaption></figure><div><span class="chapter-label">فصل سوم · دههٔ ۱۹۶۰</span><h3>مرکوری و جمینی؛ یادگیری پرواز انسانی</h3><p>ایالات متحده برنامهٔ مرکوری را برای بررسی توانایی انسان در پرواز فضایی آغاز کرد. در ۵ مه ۱۹۶۱ آلن شپرد با فریدم ۷ نخستین آمریکایی شد که به فضا رفت؛ پرواز او زیرمداری بود و به دور کامل زمین نرسید. در سال ۱۹۶۲ جان گلن نخستین آمریکایی شد که مدار زمین را کامل پیمود.</p><p>پس از مرکوری، برنامهٔ جمینی تمرین‌هایی مانند ماندن طولانی‌تر در مدار، راهپیمایی فضایی و نزدیک‌شدن و اتصال دو فضاپیما را پیش برد. این تجربه‌ها برای برنامهٔ آپولو ضروری بودند؛ زیرا سفر به ماه به ناوبری دقیق و هماهنگی چند بخش فضاپیما نیاز داشت.</p></div></article>
+<article class="space-chapter"><figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Alan_shepard.jpg?width=900" data-fallback="https://commons.wikimedia.org/wiki/Special:FilePath/Alan_Shepard_in_Mercury_flight_suit.jpg?width=900" alt="آلن شپرد، نخستین فضانورد آمریکایی، در لباس پرواز مرکوری" referrerpolicy="no-referrer" loading="lazy"><figcaption>آلن شپرد در کپسول فریدم ۷؛ NASA</figcaption></figure><div><span class="chapter-label">فصل سوم · دههٔ ۱۹۶۰</span><h3>مرکوری و جمینی؛ یادگیری پرواز انسانی</h3><p>ایالات متحده برنامهٔ مرکوری را برای بررسی توانایی انسان در پرواز فضایی آغاز کرد. در ۵ مه ۱۹۶۱ آلن شپرد با فریدم ۷ نخستین آمریکایی شد که به فضا رفت؛ پرواز او زیرمداری بود و به دور کامل زمین نرسید. در سال ۱۹۶۲ جان گلن نخستین آمریکایی شد که مدار زمین را کامل پیمود.</p><p>پس از مرکوری، برنامهٔ جمینی تمرین‌هایی مانند ماندن طولانی‌تر در مدار، راهپیمایی فضایی و نزدیک‌شدن و اتصال دو فضاپیما را پیش برد. این تجربه‌ها برای برنامهٔ آپولو ضروری بودند؛ زیرا سفر به ماه به ناوبری دقیق و هماهنگی چند بخش فضاپیما نیاز داشت.</p></div></article>
 <article class="space-chapter"><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Apollo_11_Saturn_V_lifting_off_on_July_16%2C_1969.jpg/1920px-Apollo_11_Saturn_V_lifting_off_on_July_16%2C_1969.jpg" alt="پرتاب موشک ساترن ۵ در آغاز آپولو ۱۱" loading="lazy"><figcaption>پرتاب آپولو ۱۱ در ۱۶ ژوئیهٔ ۱۹۶۹؛ NASA</figcaption></figure><div><span class="chapter-label">فصل چهارم · ۱۹۶۹</span><h3>آپولو ۱۱؛ انسان روی ماه</h3><p>آپولو ۱۱ با سه فضانورد، نیل آرمسترانگ، باز آلدرین و مایکل کالینز، در ۱۶ ژوئیهٔ ۱۹۶۹ پرتاب شد. آرمسترانگ و آلدرین با ماه‌نشین به سطح ماه رفتند و کالینز در مدار ماه در فضاپیمای فرماندهی باقی ماند.</p><p>در ۲۰ ژوئیهٔ ۱۹۶۹ ماه‌نشین عقاب در دریای آسایش فرود آمد. این مأموریت نخستین فرود انسان بر ماه بود. فضانوردان نمونه‌هایی از خاک و سنگ ماه جمع‌آوری کردند و ابزارهای علمی نصب کردند. آن‌ها در ۲۴ ژوئیه به زمین بازگشتند.</p><img src="https://images-assets.nasa.gov/image/as11-40-5931/as11-40-5931~medium.jpg" alt="باز آلدرین در حال نصب ابزار علمی روی سطح ماه" loading="lazy"><p class="photo-credit">باز آلدرین در سطح ماه؛ NASA</p></div></article>
 <article class="space-chapter"><figure><img src="https://science.nasa.gov/wp-content/uploads/2022/05/meetastronauts-trivia-jpg.webp?format=png&w=4096" alt="فضانوردان در حال سرویس تلسکوپ هابل" loading="lazy"><figcaption>تعمیر تلسکوپ هابل در مدار؛ NASA</figcaption></figure><div><span class="chapter-label">فصل پنجم · از دههٔ ۱۹۷۰</span><h3>ایستگاه‌ها و زندگی در مدار</h3><p>پس از مأموریت‌های آپولو، ایستگاه فضایی اسکای‌لب در سال ۱۹۷۳ به مدار فرستاده شد تا فضانوردان بتوانند برای مدت طولانی‌تر در فضا زندگی و آزمایش علمی انجام دهند. در دهه‌های بعد، شاتل فضایی حمل‌ونقل انسان و تجهیزات به مدار را گسترش داد و امکان تعمیر تلسکوپ هابل را فراهم کرد.</p><p>ساخت ایستگاه فضایی بین‌المللی با پرتاب نخستین بخش آن در سال ۱۹۹۸ آغاز شد. از نوامبر ۲۰۰۰ تاکنون حضور پیوستهٔ انسان در این ایستگاه ادامه داشته است. پژوهشگران در آنجا اثر ریزگرانش بر بدن، رشد گیاهان، مواد، مایعات و فناوری‌های موردنیاز سفرهای دورتر را بررسی می‌کنند.</p></div></article>
 <article class="space-chapter"><figure><img src="https://images-assets.nasa.gov/image/iss056e201248/iss056e201248~large.jpg?crop=faces%2Cfocalpoint&fit=clip&h=1280&w=1920" alt="ایستگاه فضایی بین‌المللی بر فراز انحنای زمین" loading="lazy"><figcaption>ایستگاه فضایی بین‌المللی در مدار زمین؛ NASA</figcaption></figure><div><span class="chapter-label">فصل ششم · امروز و آینده</span><h3>کاوش رباتیک، ماه و گام‌های بعدی</h3><p>همهٔ کاوش‌های فضایی با حضور انسان انجام نمی‌شوند. مدارگردها، فرودگرها و مریخ‌نوردها می‌توانند در محیط‌های دوردست اندازه‌گیری کنند و اطلاعاتی بفرستند که انجام مستقیم آن‌ها برای انسان دشوار است. تلسکوپ‌های فضایی نیز با دریافت نور در طول‌موج‌های گوناگون، دربارهٔ ستاره‌ها، کهکشان‌ها و سیاره‌های فراخورشیدی داده فراهم می‌کنند.</p><p>برنامه‌های تازهٔ اکتشاف ماه و توسعهٔ فضاپیماهای جدید بر تجربهٔ دهه‌های گذشته تکیه دارند. هدف فقط رسیدن به مقصدی تازه نیست؛ بلکه ساخت فناوری ایمن‌تر، شناخت بهتر محیط فضا و گسترش همکاری علمی میان کشورهاست.</p></div></article></div><div class="panel"><h3>برای مطالعهٔ بیشتر</h3><p><a href="https://www.nasa.gov/history/dawn-of-the-space-age/" target="_blank" rel="noopener">تاریخ آغاز عصر فضا در ناسا</a> · <a href="https://www.nasa.gov/mission/apollo-11/" target="_blank" rel="noopener">مأموریت آپولو ۱۱</a> · <a href="https://www.un.org/en/observances/human-spaceflight-day" target="_blank" rel="noopener">روز جهانی پرواز انسان به فضا</a></p></div></section>
@@ -234,7 +237,7 @@ const astro = [
  {name:"صورت‌های فلکی",image:"https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar-system/skywatching/2025/february/Orion_credit_Preston%20Dyches_CC%20BY-NC%202.0.jpg?fit=clip&h=4024&w=768",credit:"NASA/Preston Dyches",text:"صورت فلکی ناحیه‌ای مشخص از کرهٔ آسمان است که مرزهای تعریف‌شده دارد؛ شکل‌های آشنایی که با وصل‌کردن چند ستاره در ذهن می‌سازیم، الگوهای کمکی برای پیدا کردن آن ناحیه‌اند. ستاره‌های یک صورت فلکی معمولاً در فاصله‌های متفاوتی از زمین قرار دارند و لزوماً از نظر فیزیکی به هم نزدیک نیستند. نقشه‌های آسمان برای شناخت صورت‌های فلکی، جهت‌یابی و برنامه‌ریزی رصد به کار می‌روند."}
 ];
 const astronomers = [
- {name:"ویرا روبین",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Vera_Rubin_AIP_%28cropped%29.jpg/500px-Vera_Rubin_AIP_%28cropped%29.jpg",credit:"AIP Emilio Segrè Visual Archives · Wikimedia Commons",text:"ویرا روبین اخترشناس آمریکایی بود که با بررسی سرعت چرخش ستارگان در کهکشان‌ها شواهد مهمی برای وجود مادهٔ تاریک فراهم کرد. اندازه‌گیری‌های او نشان داد بخش‌های بیرونی برخی کهکشان‌ها سریع‌تر از آنچه با مادهٔ مرئی انتظار می‌رفت حرکت می‌کنند. این یافته‌ها در تحول اخترفیزیک مدرن نقش مهمی داشتند."},
+ {name:"ویرا روبین",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Vera_Rubin_AIP_(cropped).jpg?width=700",fallback:"https://commons.wikimedia.org/wiki/Special:FilePath/Vera_Rubin_(cropped).jpg?width=500",credit:"AIP Emilio Segrè Visual Archives · Wikimedia Commons",text:"ویرا روبین اخترشناس آمریکایی بود که با بررسی سرعت چرخش ستارگان در کهکشان‌ها شواهد مهمی برای وجود مادهٔ تاریک فراهم کرد. اندازه‌گیری‌های او نشان داد بخش‌های بیرونی برخی کهکشان‌ها سریع‌تر از آنچه با مادهٔ مرئی انتظار می‌رفت حرکت می‌کنند. این یافته‌ها در تحول اخترفیزیک مدرن نقش مهمی داشتند."},
  {name:"ادوین هابل",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Studio_portrait_photograph_of_Edwin_Powell_Hubble.JPG?width=600",credit:"Johan Hagemeyer · Wikimedia Commons (Public Domain)",text:"ادوین هابل اخترشناس آمریکایی بود. مشاهدات او از کهکشان‌ها نشان داد بسیاری از لکه‌های مه‌آلود آسمان، سامانه‌هایی بیرون از راه شیری‌اند. پژوهش‌های او دربارهٔ رابطهٔ فاصلهٔ کهکشان‌ها و انتقال به سرخ، به شکل‌گیری درک امروزی از انبساط جهان کمک کرد."},
  {name:"کارل ساگان",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Astronomer_Carl_Sagan_in_1987.jpg?width=700",credit:"Kenneth C. Zirkel · Wikimedia Commons (CC BY-SA 4.0)",text:"کارل ساگان دانشمند سیاره‌شناس و مروج علم بود. او در پژوهش دربارهٔ جو سیاره‌ها، امکان‌پذیری حیات در محیط‌های دیگر و مأموریت‌های رباتیک منظومهٔ شمسی مشارکت داشت. کتاب‌ها و برنامه‌های عمومی او میلیون‌ها نفر را با روش علمی و شگفتی‌های کیهان آشنا کرد."},
  {name:"عبدالرحمن صوفی",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Al-Sufi%27s_Constellations.jpg/960px-Al-Sufi%27s_Constellations.jpg",credit:"تصویر نسخه‌ای از سنت نگارگری صورالکواکب · Wikimedia Commons",text:"عبدالرحمن صوفی رازی، اخترشناس ایرانی سدهٔ چهارم هجری، کتاب صورالکواکب را نوشت. او جایگاه و ویژگی‌های ستارگان را با تکیه بر رصد و آثار پیشین توصیف کرد و در انتقال و گسترش دانش ستاره‌شناسی نقش مهمی داشت. اثر او نمونه‌ای ارزشمند از تاریخ علمی جهان اسلام و ایران است."},
@@ -328,13 +331,21 @@ function showAstro(item){
  info.append(heading,paragraph);host.append(buildAstroFigure(item,"تصویر واقعی مرتبط با "+item.name),info);
 }
 function renderAstronomer(){
- const day=Math.floor(Date.now()/86400000)%astronomers.length;const item=astronomers[day];
+ const day=(Math.floor(Date.now()/86400000)+2)%astronomers.length;const item=astronomers[day];
  const host=$("astronomerOfDay");host.innerHTML="";
  const info=document.createElement("div");const heading=document.createElement("h3");heading.textContent=item.name;
  const paragraph=document.createElement("p");paragraph.className="muted";paragraph.textContent=item.text;
  info.append(heading,paragraph);host.append(buildAstroFigure(item,"تصویر "+item.name),info);
 }
 function fileUrl(id){return "/api/files/"+encodeURIComponent(id);}
+function openGalleryImage(src,title){
+ const modal=$("imageLightbox"),image=$("lightboxImage");image.src=src;image.alt=title||"تصویر نمایشگاه";$("lightboxTitle").textContent=title||"تصویر نمایشگاه";modal.classList.remove("hidden");document.body.style.overflow="hidden";$("lightboxClose").focus();
+}
+function closeGalleryImage(){const modal=$("imageLightbox");modal.classList.add("hidden");$("lightboxImage").removeAttribute("src");document.body.style.overflow="";}
+$("lightboxClose").addEventListener("click",closeGalleryImage);
+$("imageLightbox").addEventListener("click",function(event){if(event.target===$("imageLightbox"))closeGalleryImage();});
+document.addEventListener("keydown",function(event){if(event.key==="Escape"&&!$("imageLightbox").classList.contains("hidden"))closeGalleryImage();});
+function installImageFallbacks(root){(root||document).querySelectorAll("img[data-fallback]").forEach(function(image){if(image.dataset.fallbackBound)return;image.dataset.fallbackBound="1";image.addEventListener("error",function(){if(image.dataset.fallbackUsed)return;image.dataset.fallbackUsed="1";image.src=image.dataset.fallback;});});}
 function renderGallery(){
  const grid=$("galleryGrid");grid.classList.add("gallery-grid");grid.innerHTML="";
  const items=state.files.filter(function(file){return file.kind==="gallery";});
@@ -343,7 +354,7 @@ function renderGallery(){
   const image=document.createElement("img");image.loading="lazy";image.src=fileUrl(file.id);image.alt=file.title;
   const title=document.createElement("h3");title.textContent=file.title;
   const description=document.createElement("p");description.textContent=file.description||"";
-  card.append(image,title,description);grid.appendChild(card);
+  card.append(image,title,description);card.tabIndex=0;card.setAttribute("role","button");card.setAttribute("aria-label","بزرگ‌نمایی تصویر "+file.title);card.addEventListener("click",function(){openGalleryImage(image.src,file.title);});card.addEventListener("keydown",function(event){if(event.key==="Enter"||event.key===" "){event.preventDefault();openGalleryImage(image.src,file.title);}});grid.appendChild(card);
  });
  $("galleryEmpty").classList.toggle("hidden",items.length>0);
 }
@@ -515,13 +526,17 @@ $("logoutButton")?.addEventListener("click",async function(){
  state.role="visitor";await refreshAndRender();goPage("home");setStatus("loginStatus","از حساب مدیر خارج شدید.");
 });
 async function init(){
+ installImageFallbacks(document);
  try{
   const me=await api("/api/me");
   state.role=me.loggedIn ? me.role : "visitor";
   await enterSite();
  }catch(error){
-  $("loginScreen").classList.remove("hidden");
-  setStatus("loginStatus","سایت هنوز آمادهٔ پاسخ‌گویی نیست: "+error.message,true);
+  // Public pages must remain visible even if optional KV-backed content is temporarily unavailable.
+  state.role="visitor";state.site=Object.assign({},defaultSite);state.files=[];
+  $("loginScreen").classList.add("hidden");$("app").classList.remove("hidden");
+  renderAll();
+  setStatus("loginStatus","بعضی فایل‌های بارگذاری‌شده فعلاً در دسترس نیستند؛ محتوای عمومی سایت نمایش داده می‌شود.",true);
  }
 }
 init();
