@@ -139,6 +139,61 @@
  .book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
+
+/* Readable, image-first layouts for the main and astronomy pages */
+.page{min-width:0}
+.page h2{font-size:clamp(22px,3vw,28px);line-height:1.6;margin:0 0 12px}
+.page h3{font-size:clamp(18px,2.4vw,22px);line-height:1.7;margin:12px 0 7px}
+.page p{font-size:16px;line-height:2.05;margin:8px 0;overflow-wrap:anywhere}
+.page>.muted{margin:0 0 18px;font-size:15px}
+.home-photo-strip{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.home-photo{min-width:0;aspect-ratio:16/10;min-height:0}
+.home-photo img{height:100%;min-height:0;object-fit:cover}
+.home-intro-panel{margin:20px 0}
+#page-home>.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#page-home>.grid>.card{min-width:0;display:flex;flex-direction:column;align-items:stretch}
+#page-home .card-photo{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;margin:0 0 10px}
+.astronomer-panel{margin-top:20px}
+.astronomer-intro{font-size:15px!important;margin:0 0 16px!important}
+.astronomer-card{display:flex;flex-direction:column;align-items:stretch;gap:12px;max-width:760px;margin:0 auto}
+.astronomer-card .astro-photo{width:100%;margin:0}
+.astronomer-card .astro-photo img{display:block;width:100%;height:auto;max-height:390px;aspect-ratio:16/9;object-fit:contain;object-position:center;background:#0b152d;border-radius:14px}
+.astronomer-card h3{margin:4px 0 6px;font-size:22px}
+.astronomer-card p{margin:0;line-height:2.1}
+.astronomer-card .astro-photo small{display:block;margin-top:6px;font-size:12px}
+#astroDetail{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+#astroDetail .astro-photo{width:100%;margin:0}
+#astroDetail .astro-photo img{display:block;width:100%;height:auto;max-height:390px;aspect-ratio:16/9;object-fit:contain;object-position:center;background:#0b152d;border-radius:14px}
+#astroDetail>div{width:100%;min-width:0}
+#astroDetail h3{margin:4px 0 8px}
+#astroDetail p{line-height:2.1;margin:0}
+#astroTabs{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}
+#astroTabs button{font-size:14px;white-space:normal;line-height:1.6}
+.space-chapters{display:flex;flex-direction:column;gap:20px;margin-top:18px}
+.space-chapter,.space-chapter:nth-child(even){display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:16px}
+.space-chapter figure{order:0!important;width:100%;margin:0}
+.space-chapter figure img,.space-chapter>div>img{display:block;width:100%;height:auto;max-height:400px;aspect-ratio:16/9;object-fit:contain;object-position:center;background:#0b152d;border:0;border-radius:14px;box-shadow:none}
+.space-chapter figcaption{font-size:12px;line-height:1.7;margin-top:7px}
+.space-chapter>div{width:100%;min-width:0}
+.space-chapter h3{margin:8px 0}
+.space-chapter p{line-height:2.1;margin:9px 0}
+.space-chapter .photo-credit{margin-top:5px}
+@media(max-width:700px){
+ .content{padding:16px 13px}
+ .home-photo-strip{grid-template-columns:1fr;gap:13px}
+ .home-photo{aspect-ratio:16/9}
+ #page-home>.grid{grid-template-columns:1fr;gap:15px}
+ #page-home>.grid>.card{padding:14px}
+ .home-photo figcaption{font-size:15px}
+ .astronomer-card{gap:10px}
+ .astronomer-card .astro-photo img,#astroDetail .astro-photo img{aspect-ratio:4/3;max-height:300px}
+ #astroTabs{gap:7px}
+ #astroTabs button{flex:1 1 calc(50% - 7px);min-width:0}
+ .space-chapter,.space-chapter:nth-child(even){padding:13px;gap:10px}
+ .space-chapter figure img,.space-chapter>div>img{aspect-ratio:4/3;max-height:300px}
+ .space-chapter p,#astroDetail p{font-size:15px;line-height:2}
+}
+
 </style>
 </head>
 <body>
@@ -179,7 +234,7 @@
       <figure class="home-photo"><img src="https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar-system/skywatching/2025/february/Orion_credit_Preston%20Dyches_CC%20BY-NC%202.0.jpg?fit=clip&h=4024&w=768" alt="صورت فلکی شکارچی در آسمان شب" loading="lazy"><figcaption>آسمان شب از زمین<span class="photo-credit">تصویر: NASA/Preston Dyches</span></figcaption></figure>
     </div>
     <div class="panel home-intro-panel"><h2>نجوم؛ دریچه‌ای به ناشناخته‌ها</h2><p class="muted">نجوم دانش مطالعهٔ اجرام آسمانی و پدیده‌های جهان است. از همسایه‌های منظومهٔ شمسی تا دورترین کهکشان‌ها، هر کشف دریچه‌ای تازه به شناخت کیهان باز می‌کند.</p></div>
-    <div class="panel"><h2>چهرهٔ روز نجوم</h2><div id="astronomerOfDay" class="astro-detail"></div></div>
+    <div class="panel astronomer-panel"><h2>چهرهٔ روز نجوم</h2><p class="muted astronomer-intro">آشنایی با دانشمندان و پژوهشگرانی که نگاه ما به جهان را تغییر دادند</p><div id="astronomerOfDay" class="astronomer-card"></div></div>
     <div class="grid">
       <article class="card"><img class="card-photo" src="https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia21/pia21047/PIA21047.jpg?crop=faces%2Cfocalpoint&fit=clip&h=1173&w=1441" data-fallback="https://science.nasa.gov/wp-content/uploads/2023/09/PIA05983.jpg" alt="زحل و حلقه‌های آن، تصویر کاسینی" referrerpolicy="no-referrer" loading="eager"><h3>منظومهٔ شمسی</h3><p>خورشید، هشت سیاره، قمرها، سیارک‌ها و دنباله‌دارها یک سامانهٔ گرانشی بزرگ می‌سازند. هر سیاره ویژگی‌های فیزیکی و جوی متفاوتی دارد.</p></article>
       <article class="card"><img class="card-photo" src="https://assets.science.nasa.gov/dynamicimage/assets/science/missions/rst/releases/2026/12/STScI-01M912197P56F57W76FA1F75HH.jpg?fit=clip&h=1280&w=1224" alt="سحابی شکارچی؛ ابرهای گاز و غبار و زادگاه ستارگان" loading="lazy" decoding="async" referrerpolicy="no-referrer"><h3>کهکشان‌ها و سحابی‌ها</h3><p>کهکشان‌ها مجموعه‌هایی از ستاره‌ها، گاز و غبارند؛ سحابی‌ها ابرهای میان‌ستاره‌ای هستند که برخی از آن‌ها زادگاه ستارگان تازه‌اند.</p></article>
