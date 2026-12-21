@@ -90,8 +90,8 @@
 <body>
 <div id="loginScreen" class="login-screen">
   <div class="panel login-card">
-    <img class="login-photo" src="https://cdn.esawebb.org/archives/images/wallpaper5/weic2210a.jpg" alt="تصویر واقعی از تلسکوپ فضایی جیمز وب">
-    <h1>به انجمن نجوم خوش آمدید</h1><p class="muted">دوست دارید چگونه وارد سایت شوید؟</p>
+    <img id="entryLogo" class="login-photo hidden" alt="آرم سمپاد">
+    <h1>به سایت انجمن نجوم خوش آمدید</h1><p class="muted">دوست دارید چگونه وارد سایت شوید؟</p>
     <div id="entryChoices" class="login-tabs"><button id="visitorTab" class="btn primary" type="button">ورود به‌عنوان بازدیدکننده</button><button id="adminTab" class="btn" type="button">ورود مدیر</button></div>
     <form id="loginForm" class="hidden">
       <p class="muted">ورود به پنل مدیریت انجمن</p><label for="loginPassword">گذرواژهٔ مدیر</label>
@@ -217,15 +217,6 @@
 <script>
 const $ = function(id){return document.getElementById(id);};
 const state = {role:"visitor",loginRole:"admin",site:null,files:[],activePage:"home",musicIndex:0};
-function selectLoginRole(role){
- state.loginRole=role;
- $("visitorTab").classList.toggle("active",role==="visitor");
- $("adminTab").classList.toggle("active",role==="admin");
- $("loginPassword").value="";
- $("loginPassword").focus();
-}
-$("visitorTab").addEventListener("click",function(){selectLoginRole("visitor");});
-$("adminTab").addEventListener("click",function(){selectLoginRole("admin");});
 const defaultSite = {title:"انجمن نجوم دبیرستان شهید بهشتی ۲",subtitle:"سفری از زمین تا بی‌نهایت جهان",homeTitle:"به دنیای شگفت‌انگیز نجوم خوش آمدید!",homeText:"اینجا پنجره‌ای به سوی سیاره‌ها، ستاره‌ها و کهکشان‌های دوردست است. با هم آسمان را بهتر می‌شناسیم.",customSections:[]};
 const astro = [
  {name:"سیاره‌ها",image:"https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia21/pia21047/PIA21047.jpg?crop=faces%2Cfocalpoint&fit=clip&h=1173&w=1441",credit:"NASA/JPL/SSI",text:"سیاره‌ها اجرامی هستند که به دور یک ستاره می‌گردند و جرم کافی دارند تا شکل تقریباً کروی پیدا کنند. در منظومهٔ شمسی هشت سیاره داریم: عطارد، زهره، زمین، مریخ، مشتری، زحل، اورانوس و نپتون. چهار سیارهٔ درونی سنگی‌اند و چهار سیارهٔ بیرونی غول‌های گازی یا یخی‌اند. سیاره‌ها از نظر جو، دما، قمرها، حلقه‌ها و ویژگی‌های سطحی تفاوت چشمگیری دارند."},
@@ -523,16 +514,24 @@ $("logoutButton")?.addEventListener("click",async function(){
  state.role="visitor";await refreshAndRender();goPage("home");setStatus("loginStatus","از حساب مدیر خارج شدید.");
 });
 async function init(){
- installImageFallbacks(document);state.role="visitor";state.site=Object.assign({},defaultSite);state.files=[];
- $("app").classList.remove("hidden");$("loginScreen").classList.remove("hidden");$("entryChoices").classList.remove("hidden");$("loginForm").classList.add("hidden");renderAll();
- try{await loadData();renderAll();}catch(error){renderAll();setStatus("loginStatus","محتوای عمومی در دسترس است؛ بعضی اطلاعات ذخیره‌شده فعلاً بارگذاری نشدند.",true);}
-}catch(error){
-  // Keep the already-rendered public pages usable when optional server data is unavailable.
-  state.role="visitor";
-  $("loginScreen").classList.add("hidden");
-  $("app").classList.remove("hidden");
+ installImageFallbacks(document);
+ state.role="visitor";state.site=Object.assign({},defaultSite);state.files=[];
+ $("app").classList.remove("hidden");
+ $("loginScreen").classList.remove("hidden");
+ $("entryChoices").classList.remove("hidden");
+ $("loginForm").classList.add("hidden");
+ renderAll();
+ try{
+  await loadData();
+  const uploadedLogo=state.files.find(function(file){return file.kind==="logo";});
+  if(uploadedLogo){
+   $("entryLogo").src=fileUrl(uploadedLogo.id);
+   $("entryLogo").classList.remove("hidden");
+  }
   renderAll();
-  setStatus("loginStatus","محتوای عمومی نمایش داده می‌شود؛ دریافت بعضی اطلاعات ذخیره‌شده موقتاً ممکن نیست.",true);
+ }catch(error){
+  renderAll();
+  setStatus("loginStatus","محتوای عمومی در دسترس است؛ بعضی اطلاعات ذخیره‌شده فعلاً بارگذاری نشدند.",true);
  }
 }
 init();
