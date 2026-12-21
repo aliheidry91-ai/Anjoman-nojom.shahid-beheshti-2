@@ -358,6 +358,8 @@ function renderLibrary(){
   "https://commons.wikimedia.org/wiki/Special:FilePath/Carina_Nebula_by_Hubble.jpg?width=1200"
  ];
  function coverIndex(file){
+  const label=String(file.title||"")+" "+String(file.name||"");
+  if(label.includes("دفترچه نجوم")||label.includes("شگفتی های کیهان")||label.includes("شگفتی‌های کیهان"))return 4;
   const key=String(file.id||file.name||file.title||"astronomy");
   let hash=2166136261;
   for(let i=0;i<key.length;i++){hash^=key.charCodeAt(i);hash=Math.imul(hash,16777619);}
