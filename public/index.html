@@ -494,7 +494,7 @@ $("musicToggle").addEventListener("click",async function(){
  if(player.paused){try{await player.play();}catch(_){$("musicName").textContent+=" · پخش را لمس کنید";}}
  else player.pause();
 });
-$("musicNext").addEventListener("click",function(){nextTrack(true);});
+if($("musicNext"))$("musicNext").addEventListener("click",function(){nextTrack(true);});
 function nextTrack(autoplay){
  const tracks=state.files.filter(function(file){return file.kind==="music";});if(!tracks.length)return;
  state.musicIndex=(state.musicIndex+1)%tracks.length;renderMusic();
