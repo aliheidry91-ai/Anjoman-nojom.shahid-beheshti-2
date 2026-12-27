@@ -1,0 +1,23 @@
+plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+}
+
+android {
+    namespace = "com.gamefa.translator"
+    compileSdk = 35
+    defaultConfig {
+        applicationId = "com.gamefa.translator"
+        minSdk = 26
+        targetSdk = 34
+        versionCode = 1
+        versionName = "0.3.0"
+    }
+}
+
+dependencies {
+    implementation("androidx.core:core-ktx:1.15.0")
+    implementation("androidx.appcompat:appcompat:1.7.0")
+    implementation("com.google.mlkit:text-recognition:16.0.1")
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+}
