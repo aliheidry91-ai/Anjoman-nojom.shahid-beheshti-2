@@ -26,7 +26,7 @@
 .cosmic-frame-orbit:before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(from 180deg,transparent 0 12%,#ec4899 20%,#38bdf8 38%,#7c3aed 55%,transparent 72% 100%);filter:blur(8px);opacity:.9;z-index:0;animation:cosmicOrbit 3.2s linear infinite}
 .cosmic-frame-orbit:after{content:"";position:absolute;inset:5px;border-radius:50%;border:1px solid #a5d8ff99;box-shadow:inset 0 0 18px #312e8166;pointer-events:none}
 .cosmic-frame-play{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;position:relative;z-index:1;background:radial-gradient(circle at 35% 25%,#344b83,#111b3b 58%,#080e22);border:2px solid #b8a6ff88;box-shadow:inset 0 0 22px #8b5cf655}
-.cosmic-frame-play span{font-size:clamp(40px,6vw,56px);line-height:1;margin-left:7px;color:#f5c5ff;text-shadow:0 0 5px #f472b6,0 0 12px #a855f7,0 0 22px #38bdf8;animation:cosmicPlayPulse 1.8s ease-in-out infinite}
+.cosmic-frame-play span{font-size:clamp(40px,6vw,56px);line-height:1;margin-left:7px;color:#f5c5ff;text-shadow:0 0 5px #f472b6,0 0 12px #a855f7,0 0 22px #38bdf8;animation:none}
 .cosmic-frame-caption{width:100%;text-align:center;position:relative;padding:9px 10px;border-radius:10px;background:linear-gradient(120deg,#172447,#241b43);border:1px solid transparent;background-clip:padding-box;box-shadow:0 0 0 1px #8b5cf688,0 0 10px #8b5cf666,0 0 18px #06b6d455;animation:cosmicCaptionGlow 3s ease-in-out infinite}
 .cosmic-frame-caption:before{content:"";position:absolute;inset:-2px;border-radius:12px;padding:2px;background:linear-gradient(110deg,#ec4899,#7c3aed,#22d3ee,#ec4899);background-size:240% 240%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;animation:cosmicCaptionBorder 4s linear infinite}
 .cosmic-frame-caption h3{font-size:14px;line-height:1.6;margin:0;color:#e9d5ff;text-shadow:0 0 5px #c084fc,0 0 11px #8b5cf6;animation:cosmicTitleGlow 2.5s ease-in-out infinite}
@@ -648,14 +648,22 @@ function renderCosmicFrame(){
  });
  $("cosmicFrameEmpty").classList.toggle("hidden",items.length>0);
 }
+let cosmicResumeMusicAfterVideo=false;
 function openCosmicVideo(file){
- const player=$("cosmicVideoPlayer");$("cosmicVideoTitle").textContent=file.title||"قاب کیهان";
+ const music=$("audioPlayer"),player=$("cosmicVideoPlayer");
+ cosmicResumeMusicAfterVideo=!music.paused;
+ if(cosmicResumeMusicAfterVideo)music.pause();
+ $("cosmicVideoTitle").textContent=file.title||"قاب کیهان";
  player.src=fileUrl(file.id);$("cosmicVideoLightbox").classList.remove("hidden");document.body.style.overflow="hidden";
  const attempt=player.play();if(attempt&&attempt.catch)attempt.catch(function(){});
 }
 function closeCosmicVideo(){
  const player=$("cosmicVideoPlayer");player.pause();player.removeAttribute("src");player.load();
  $("cosmicVideoLightbox").classList.add("hidden");document.body.style.overflow="";
+ if(cosmicResumeMusicAfterVideo){
+  cosmicResumeMusicAfterVideo=false;
+  $("audioPlayer").play().catch(function(){});
+ }
 }
 $("cosmicVideoClose").addEventListener("click",closeCosmicVideo);
 $("cosmicVideoLightbox").addEventListener("click",function(event){if(event.target===$("cosmicVideoLightbox"))closeCosmicVideo();});
