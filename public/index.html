@@ -18,7 +18,8 @@
 .gallery-item:hover{transform:translateY(-7px) rotateY(-8deg) rotateX(4deg)}
 .gallery-item img{display:block;width:100%;height:140px;object-fit:cover;border-radius:10px;transform:translateZ(12px);box-shadow:0 10px 18px #0008}
 .gallery-item h3,.gallery-item p{font-size:13px;line-height:1.7;transform:translateZ(7px)}
-@media(max-width:600px){#galleryGrid.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gallery-item img{height:120px}}.file-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #34466a}.file-row:last-child{border:0}.file-row .grow{flex:1;min-width:0}.file-row a{color:#c6baff;text-decoration:none}.timeline{border-right:2px solid #806fc2;padding-right:20px;margin:15px 8px 0 0}.event{margin:20px 0;position:relative}.event:before{content:"";position:absolute;right:-27px;top:10px;width:11px;height:11px;border-radius:50%;background:#c3b4ff}.notice{border-right:4px solid var(--accent);background:#241f42;padding:12px 15px;border-radius:10px;color:#e2dcff}.manager{display:grid;grid-template-columns:1fr 1fr;gap:15px}.manager .wide{grid-column:1/-1}.manager .panel{box-shadow:none}.upload-box{border:1px dashed #6479a8;border-radius:14px;padding:13px;margin:12px 0;background:#111b34}.upload-box input{width:100%}.custom-body{white-space:pre-wrap;color:#cad5ef}.musicbar{position:fixed;left:12px;bottom:12px;z-index:40;background:#101a31ed;border:1px solid #46577c;border-radius:15px;padding:8px 12px;max-width:calc(100% - 24px);display:flex;align-items:center;gap:7px;flex-wrap:wrap;box-shadow:0 10px 30px #0008}.musicbar span{max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.musicbar .btn{padding:6px 10px;font-size:13px}.musicbar select{width:auto;max-width:180px;min-width:120px;padding:6px 9px;font-size:13px;background:#0d1730;color:#fff}.status{margin-top:10px;min-height:25px;color:var(--good)}.status.error{color:var(--danger)}footer{text-align:center;border-top:1px solid #34436b;color:#aab8d9;padding:24px 12px;margin-top:35px;font-size:13px}a{color:#c9bfff}.pill{display:inline-block;background:#29385f;border:1px solid #536792;border-radius:99px;padding:3px 9px;font-size:12px;color:#dfe7ff}
+@media(max-width:600px){#galleryGrid.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gallery-item img{height:120px}}
+.photo-gallery-grid{columns:3 210px;column-gap:18px;perspective:1100px;margin-top:20px}.photo-gallery-card{display:inline-block;position:relative;width:100%;margin:0 0 18px;break-inside:avoid;cursor:zoom-in;border-radius:17px;padding:9px;background:linear-gradient(145deg,#1a2b4d,#080f20);border:1px solid #536b9d;box-shadow:0 13px 25px #0008;transform:translateZ(0);transition:transform .3s,box-shadow .3s}.photo-gallery-card:hover{transform:translateY(-6px) rotateX(2deg) rotateY(-2deg);box-shadow:0 22px 34px #000a}.photo-gallery-card img{display:block;width:100%;height:auto;max-height:420px;object-fit:cover;border-radius:11px;border:1px solid #6479a8}.photo-gallery-caption{padding:5px 5px 1px}.photo-gallery-caption h3{font-size:14px;margin:5px 0 2px}.photo-lightbox-panel{gap:9px}.photo-lightbox-description{width:100%;max-width:850px;color:#d4def5;line-height:1.9;text-align:right;margin:0;padding:4px 8px 8px;white-space:pre-wrap}.photo-gallery-card:focus-visible{outline:3px solid #b9aaff;outline-offset:4px}@media(max-width:650px){.photo-gallery-grid{columns:2 145px;column-gap:11px}.photo-gallery-card{margin-bottom:11px;padding:7px}.photo-gallery-caption h3{font-size:12px}}.file-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #34466a}.file-row:last-child{border:0}.file-row .grow{flex:1;min-width:0}.file-row a{color:#c6baff;text-decoration:none}.timeline{border-right:2px solid #806fc2;padding-right:20px;margin:15px 8px 0 0}.event{margin:20px 0;position:relative}.event:before{content:"";position:absolute;right:-27px;top:10px;width:11px;height:11px;border-radius:50%;background:#c3b4ff}.notice{border-right:4px solid var(--accent);background:#241f42;padding:12px 15px;border-radius:10px;color:#e2dcff}.manager{display:grid;grid-template-columns:1fr 1fr;gap:15px}.manager .wide{grid-column:1/-1}.manager .panel{box-shadow:none}.upload-box{border:1px dashed #6479a8;border-radius:14px;padding:13px;margin:12px 0;background:#111b34}.upload-box input{width:100%}.custom-body{white-space:pre-wrap;color:#cad5ef}.musicbar{position:fixed;left:12px;bottom:12px;z-index:40;background:#101a31ed;border:1px solid #46577c;border-radius:15px;padding:8px 12px;max-width:calc(100% - 24px);display:flex;align-items:center;gap:7px;flex-wrap:wrap;box-shadow:0 10px 30px #0008}.musicbar span{max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.musicbar .btn{padding:6px 10px;font-size:13px}.musicbar select{width:auto;max-width:180px;min-width:120px;padding:6px 9px;font-size:13px;background:#0d1730;color:#fff}.status{margin-top:10px;min-height:25px;color:var(--good)}.status.error{color:var(--danger)}footer{text-align:center;border-top:1px solid #34436b;color:#aab8d9;padding:24px 12px;margin-top:35px;font-size:13px}a{color:#c9bfff}.pill{display:inline-block;background:#29385f;border:1px solid #536792;border-radius:99px;padding:3px 9px;font-size:12px;color:#dfe7ff}
 @media(max-width:650px){.content{padding:16px 12px}.panel{padding:15px}.solar{height:300px}.o7,.o8{display:none}.manager{grid-template-columns:1fr}.manager .wide{grid-column:auto}.astro-detail{grid-template-columns:1fr}.astro-detail .art{height:130px}.brandline{gap:9px}.brandline img{width:48px;height:48px}.menu-open{top:12px;right:10px;padding:6px 10px}}
 
 .nav{display:none!important}
@@ -299,6 +300,21 @@
 
   <div id="imageLightbox" class="image-lightbox hidden" role="dialog" aria-modal="true" aria-label="نمایش بزرگ تصویر"><div class="lightbox-panel"><div class="lightbox-toolbar"><strong id="lightboxTitle">تصویر نمایشگاه</strong><button id="lightboxClose" class="btn" type="button" aria-label="بستن تصویر">بستن ✕</button></div><img id="lightboxImage" class="lightbox-image" alt=""></div></div>
 
+  <section id="page-photogallery" class="page">
+    <h2>نگارخانهٔ نجوم</h2>
+    <p class="muted">گالری تصاویر نجومی و چشم‌اندازهای شگفت‌انگیز کیهان</p>
+    <div id="photoGalleryGrid" class="photo-gallery-grid"></div>
+    <p id="photoGalleryEmpty" class="notice">هنوز عکسی در نگارخانه بارگذاری نشده است.</p>
+  </section>
+
+  <div id="photoLightbox" class="image-lightbox hidden" role="dialog" aria-modal="true" aria-label="نمایش تصویر نگارخانه">
+    <div class="lightbox-panel photo-lightbox-panel">
+      <div class="lightbox-toolbar"><strong id="photoLightboxTitle">تصویر نگارخانه</strong><button id="photoLightboxClose" class="btn" type="button" aria-label="بستن تصویر">بستن ✕</button></div>
+      <img id="photoLightboxImage" class="lightbox-image" alt="">
+      <p id="photoLightboxDescription" class="photo-lightbox-description"></p>
+    </div>
+  </div>
+
   <section id="page-library" class="page">
     <h2>کتابخانهٔ نجوم</h2><p class="bookcase-intro">قفسه‌ای از منابع آموزشی انجمن؛ روی جلد هر کتاب بزنید تا فایل باز شود. فایل‌های PDF در مرورگر نمایش داده می‌شوند و قالب‌های دیگر برای دریافت آماده‌اند.</p>
     <div id="libraryList" class="panel"></div><p id="libraryEmpty" class="notice">هنوز فایلی در کتابخانه قرار نگرفته است.</p>
@@ -356,6 +372,7 @@
         <h3>افزودن تصویر به نمایشگاه</h3><div class="upload-box"><input id="galleryFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><label for="galleryTitle">عنوان تصویر</label><input id="galleryTitle" class="field"><label for="galleryDesc">توضیح</label><input id="galleryDesc" class="field"><button class="btn primary" data-upload="gallery">بارگذاری تصویر</button></div>
       </div>
       <div class="panel">
+        <h3>افزودن عکس به نگارخانه</h3><div class="upload-box"><input id="photoGalleryFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><label for="photoGalleryTitle">عنوان عکس</label><input id="photoGalleryTitle" class="field" maxlength="180"><label for="photoGalleryDesc">توضیحات عکس</label><textarea id="photoGalleryDesc" class="field" rows="3" maxlength="1000"></textarea><button class="btn primary" data-upload="photogallery">بارگذاری در نگارخانه</button></div>
         <h3>افزودن فایل به کتابخانه</h3><div class="upload-box"><input id="libraryFile" type="file" accept=".pdf,.txt,.zip,.docx,.pptx,.xlsx,.epub"><label for="libraryTitle">عنوان فایل</label><input id="libraryTitle" class="field"><button class="btn primary" data-upload="library">بارگذاری فایل</button></div>
         <h3>افزودن موسیقی</h3><div class="upload-box"><input id="musicFile" type="file" accept="audio/mpeg,audio/ogg,audio/wav,audio/mp4,audio/aac"><label for="musicTitle">نام قطعه</label><input id="musicTitle" class="field"><button class="btn primary" data-upload="music">بارگذاری موسیقی</button></div>
       </div>
@@ -464,7 +481,7 @@ function pageButton(id,label){
 }
 function renderNav(){
  const nav=$("nav"),drawer=$("drawerLinks");nav.innerHTML="";drawer.innerHTML="";
- const links=[["home","خانه"],["members","اعضای انجمن"],["astronomy","دربارهٔ نجوم"],["exhibition","نمایشگاه"],["library","کتابخانه"],["tools","ابزار رصد"],["space","سفر انسان به فضا"]];
+ const links=[["home","خانه"],["members","اعضای انجمن"],["astronomy","دربارهٔ نجوم"],["exhibition","نمایشگاه"],["photogallery","نگارخانه"],["library","کتابخانه"],["tools","ابزار رصد"],["space","سفر انسان به فضا"]];
  if(state.role==="admin")links.push(["manager","پنل مدیریت"]);
  (state.site.customSections||[]).forEach(function(section){links.push(["custom-"+section.id,section.title]);});
  links.forEach(function(link){nav.appendChild(pageButton(link[0],link[1]));drawer.appendChild(pageButton(link[0],link[1]));});
@@ -535,6 +552,34 @@ function renderGallery(){
  });
  $("galleryEmpty").classList.toggle("hidden",items.length>0);
 }
+function renderPhotoGallery(){
+ const grid=$("photoGalleryGrid");grid.innerHTML="";
+ const items=state.files.filter(function(file){return file.kind==="photogallery";});
+ items.forEach(function(file){
+  const card=document.createElement("article");card.className="photo-gallery-card";
+  const image=document.createElement("img");image.loading="lazy";image.decoding="async";image.src=fileUrl(file.id);image.alt=file.title||"عکس نجومی";
+  const caption=document.createElement("div");caption.className="photo-gallery-caption";
+  const title=document.createElement("h3");title.textContent=file.title||"عکس نجومی";
+  caption.appendChild(title);card.append(image,caption);
+  card.tabIndex=0;card.setAttribute("role","button");card.setAttribute("aria-label","نمایش "+(file.title||"عکس نجومی"));
+  const open=function(){
+   $("photoLightboxImage").src=fileUrl(file.id);$("photoLightboxImage").alt=file.title||"عکس نجومی";
+   $("photoLightboxTitle").textContent=file.title||"تصویر نگارخانه";
+   $("photoLightboxDescription").textContent=file.description||"";
+   $("photoLightbox").classList.remove("hidden");document.body.style.overflow="hidden";$("photoLightboxClose").focus();
+  };
+  card.addEventListener("click",open);card.addEventListener("keydown",function(event){if(event.key==="Enter"||event.key===" "){event.preventDefault();open();}});
+  grid.appendChild(card);
+ });
+ $("photoGalleryEmpty").classList.toggle("hidden",items.length>0);
+}
+function closePhotoLightbox(){
+ $("photoLightbox").classList.add("hidden");$("photoLightboxImage").removeAttribute("src");document.body.style.overflow="";
+}
+$("photoLightboxClose").addEventListener("click",closePhotoLightbox);
+$("photoLightbox").addEventListener("click",function(event){if(event.target===$("photoLightbox"))closePhotoLightbox();});
+document.addEventListener("keydown",function(event){if(event.key==="Escape"&&!$("photoLightbox").classList.contains("hidden"))closePhotoLightbox();});
+
 function renderLibrary(){
  const list=$("libraryList");list.className="book-grid library-bookshelf";list.innerHTML="";
  const items=state.files.filter(function(file){return file.kind==="library";});
@@ -659,7 +704,7 @@ function renderManager(){
 function renderAll(){
  $("siteTitle").textContent=state.site.title;$("siteSubtitle").textContent=state.site.subtitle;
  $("homeTitle").textContent=state.site.homeTitle;$("homeText").textContent=state.site.homeText;
- renderNav();renderAstronomy();renderAstronomer();renderGallery();renderLibrary();renderLogo();renderEntryLogo();renderMusic();renderCustom();
+ renderNav();renderAstronomy();renderAstronomer();renderGallery();renderPhotoGallery();renderLibrary();renderLogo();renderEntryLogo();renderMusic();renderCustom();
  if(state.role==="admin")renderManager();
 }
 async function saveSite(){
@@ -694,11 +739,11 @@ function sendUpload(form,onProgress){
  });
 }
 async function upload(kind){
- const map={logo:"logoFile",gallery:"galleryFile",library:"libraryFile",music:"musicFile"};
+ const map={logo:"logoFile",gallery:"galleryFile",photogallery:"photoGalleryFile",library:"libraryFile",music:"musicFile"};
  const file=$(map[kind]).files[0];if(!file){alert("ابتدا فایل را انتخاب کنید.");return;}
  const form=new FormData();form.append("file",file);form.append("kind",kind);
- const titleIds={gallery:"galleryTitle",library:"libraryTitle",music:"musicTitle"};
- const descIds={gallery:"galleryDesc"};
+ const titleIds={gallery:"galleryTitle",photogallery:"photoGalleryTitle",library:"libraryTitle",music:"musicTitle"};
+ const descIds={gallery:"galleryDesc",photogallery:"photoGalleryDesc"};
  if(titleIds[kind])form.append("title",$(titleIds[kind]).value.trim()||file.name);
  if(descIds[kind])form.append("description",$(descIds[kind]).value.trim());
  const button=document.querySelector('[data-upload="'+kind+'"]');
