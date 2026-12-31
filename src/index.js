@@ -180,6 +180,7 @@ function allowedUpload(kind, mime, size, name) {
   const limits = {
     logo: 5 * 1024 * 1024,
     gallery: 8 * 1024 * 1024,
+    photogallery: 8 * 1024 * 1024,
     library: 24 * 1024 * 1024,
     music: 15 * 1024 * 1024
   };
@@ -189,6 +190,10 @@ function allowedUpload(kind, mime, size, name) {
       types: ["image/jpeg", "image/png", "image/webp"]
     },
     gallery: {
+      extensions: [".jpg", ".jpeg", ".png", ".webp", ".gif"],
+      types: ["image/jpeg", "image/png", "image/webp", "image/gif"]
+    },
+    photogallery: {
       extensions: [".jpg", ".jpeg", ".png", ".webp", ".gif"],
       types: ["image/jpeg", "image/png", "image/webp", "image/gif"]
     },
