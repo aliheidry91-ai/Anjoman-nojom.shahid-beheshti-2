@@ -19,7 +19,29 @@
 .gallery-item img{display:block;width:100%;height:140px;object-fit:cover;border-radius:10px;transform:translateZ(12px);box-shadow:0 10px 18px #0008}
 .gallery-item h3,.gallery-item p{font-size:13px;line-height:1.7;transform:translateZ(7px)}
 @media(max-width:600px){#galleryGrid.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gallery-item img{height:120px}}
-.photo-gallery-grid{columns:3 210px;column-gap:18px;perspective:1100px;margin-top:20px;position:relative;z-index:1}.photo-gallery-card{display:inline-block;position:relative;width:100%;margin:0 0 18px;break-inside:avoid;cursor:zoom-in;border-radius:17px;padding:9px;background:linear-gradient(145deg,rgba(92,119,181,.27),rgba(13,24,52,.38));border:1px solid rgba(174,190,255,.48);box-shadow:0 13px 25px #0008,inset 0 1px 0 #ffffff20;backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%);transform:translateZ(0);transition:transform .38s cubic-bezier(.2,.75,.25,1),box-shadow .38s,border-color .38s}.photo-gallery-card:before{content:"";position:absolute;inset:-3px;border-radius:inherit;padding:4px;background:linear-gradient(115deg,#79d8ff,#a9c7ff 18%,#ffffff55 34%,#a77bff 55%,#65f0ff 76%,#79d8ff);background-size:280% 280%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:1;filter:drop-shadow(0 0 7px #78baffcc) drop-shadow(0 0 15px #9274ff99) drop-shadow(0 0 23px #65f0ff66);pointer-events:none;animation:photoBorderGlow 6s ease-in-out infinite;transition:opacity .35s,filter .35s}.photo-gallery-card:hover{transform:translateY(-7px) rotateX(2deg) rotateY(-2deg) scale(1.012);box-shadow:0 22px 38px #0009,0 0 24px #758dff33,inset 0 1px 0 #ffffff30;border-color:#a8c5ff99}.photo-gallery-card:hover:before{opacity:1;filter:drop-shadow(0 0 6px #78caff) drop-shadow(0 0 14px #a27aff)}.photo-gallery-card img{display:block;width:100%;height:auto;max-height:420px;object-fit:cover;border-radius:11px;border:1px solid #a9bfff55}.photo-gallery-caption{padding:5px 5px 1px}.photo-gallery-caption h3{font-size:14px;margin:5px 0 2px}.photo-lightbox-panel{gap:9px;animation:photoLightboxEnter .48s cubic-bezier(.18,.75,.25,1) both;transform-origin:center}.photo-lightbox-panel .lightbox-image{animation:photoImageEnter .58s cubic-bezier(.18,.75,.25,1) both}.photo-lightbox-description{width:100%;max-width:850px;color:#d4def5;line-height:1.9;text-align:right;margin:0;padding:4px 8px 8px;white-space:pre-wrap;animation:photoCaptionEnter .55s .12s ease both}.photo-gallery-card:focus-visible{outline:3px solid #b9aaff;outline-offset:4px}#page-photogallery{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 15% 10%,#293b7160,transparent 42%),radial-gradient(ellipse at 85% 80%,#563b7b55,transparent 45%)}#page-photogallery:before,#page-photogallery:after{content:"";position:absolute;inset:-35%;z-index:0;pointer-events:none;background-repeat:repeat;background-size:270px 235px;background-image:radial-gradient(2px 2px at 35px 42px,#e5edffc9 55%,transparent 100%),radial-gradient(1.5px 1.5px at 145px 120px,#9bcaffc9 55%,transparent 100%),radial-gradient(2px 2px at 245px 205px,#d2b8ffc0 55%,transparent 100%),radial-gradient(1.5px 1.5px at 90px 230px,#ffffffaa 55%,transparent 100%);opacity:.62;animation:photoStarsDrift 85s linear infinite}#page-photogallery:after{background-size:390px 330px;background-position:120px 70px;opacity:.38;animation-duration:125s;animation-direction:reverse}#page-photogallery>*{position:relative;z-index:1}@keyframes photoStarsDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(90px,55px,0)}}@keyframes photoBorderGlow{0%,100%{background-position:0% 50%;filter:drop-shadow(0 0 7px #78baffcc) drop-shadow(0 0 14px #9274ff88)}50%{background-position:100% 50%;filter:drop-shadow(0 0 10px #78dfff) drop-shadow(0 0 21px #a27affcc)}}@keyframes photoLightboxEnter{from{opacity:0;transform:translateY(22px) scale(.94);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}@keyframes photoImageEnter{from{opacity:.35;transform:scale(.965)}to{opacity:1;transform:scale(1)}}@keyframes photoCaptionEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}@media(max-width:650px){.photo-gallery-grid{columns:2 145px;column-gap:11px}.photo-gallery-card{margin-bottom:11px;padding:7px}}@media(prefers-reduced-motion:reduce){#page-photogallery:before,#page-photogallery:after,.photo-gallery-card,.photo-lightbox-panel,.photo-lightbox-panel .lightbox-image,.photo-lightbox-description{animation:none!important;transition:none!important}}.file-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #34466a}.file-row:last-child{border:0}.file-row .grow{flex:1;min-width:0}.file-row a{color:#c6baff;text-decoration:none}.timeline{border-right:2px solid #806fc2;padding-right:20px;margin:15px 8px 0 0}.event{margin:20px 0;position:relative}.event:before{content:"";position:absolute;right:-27px;top:10px;width:11px;height:11px;border-radius:50%;background:#c3b4ff}.notice{border-right:4px solid var(--accent);background:#241f42;padding:12px 15px;border-radius:10px;color:#e2dcff}.manager{display:grid;grid-template-columns:1fr 1fr;gap:15px}.manager .wide{grid-column:1/-1}.manager .panel{box-shadow:none}.upload-box{border:1px dashed #6479a8;border-radius:14px;padding:13px;margin:12px 0;background:#111b34}.upload-box input{width:100%}.custom-body{white-space:pre-wrap;color:#cad5ef}.musicbar{position:fixed;left:12px;bottom:12px;z-index:40;background:#101a31ed;border:1px solid #46577c;border-radius:15px;padding:8px 12px;max-width:calc(100% - 24px);display:flex;align-items:center;gap:7px;flex-wrap:wrap;box-shadow:0 10px 30px #0008}.musicbar span{max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.musicbar .btn{padding:6px 10px;font-size:13px}.musicbar select{width:auto;max-width:180px;min-width:120px;padding:6px 9px;font-size:13px;background:#0d1730;color:#fff}.status{margin-top:10px;min-height:25px;color:var(--good)}.status.error{color:var(--danger)}footer{text-align:center;border-top:1px solid #34436b;color:#aab8d9;padding:24px 12px;margin-top:35px;font-size:13px}a{color:#c9bfff}.pill{display:inline-block;background:#29385f;border:1px solid #536792;border-radius:99px;padding:3px 9px;font-size:12px;color:#dfe7ff}
+.photo-gallery-grid{columns:3 210px;column-gap:18px;perspective:1100px;margin-top:20px;position:relative;z-index:1}.photo-gallery-card{display:inline-block;position:relative;width:100%;margin:0 0 18px;break-inside:avoid;cursor:zoom-in;border-radius:17px;padding:9px;background:linear-gradient(145deg,rgba(92,119,181,.27),rgba(13,24,52,.38));border:1px solid rgba(174,190,255,.48);box-shadow:0 13px 25px #0008,inset 0 1px 0 #ffffff20;backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%);transform:translateZ(0);transition:transform .38s cubic-bezier(.2,.75,.25,1),box-shadow .38s,border-color .38s}.photo-gallery-card:before{content:"";position:absolute;inset:-3px;border-radius:inherit;padding:4px;background:linear-gradient(115deg,#79d8ff,#a9c7ff 18%,#ffffff55 34%,#a77bff 55%,#65f0ff 76%,#79d8ff);background-size:280% 280%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:1;filter:drop-shadow(0 0 7px #78baffcc) drop-shadow(0 0 15px #9274ff99) drop-shadow(0 0 23px #65f0ff66);pointer-events:none;animation:photoBorderGlow 6s ease-in-out infinite;transition:opacity .35s,filter .35s}.photo-gallery-card:hover{transform:translateY(-7px) rotateX(2deg) rotateY(-2deg) scale(1.012);box-shadow:0 22px 38px #0009,0 0 24px #758dff33,inset 0 1px 0 #ffffff30;border-color:#a8c5ff99}.photo-gallery-card:hover:before{opacity:1;filter:drop-shadow(0 0 6px #78caff) drop-shadow(0 0 14px #a27aff)}.photo-gallery-card img{display:block;width:100%;height:auto;max-height:420px;object-fit:cover;border-radius:11px;border:1px solid #a9bfff55}.photo-gallery-caption{padding:5px 5px 1px}.photo-gallery-caption h3{font-size:14px;margin:5px 0 2px}.photo-lightbox-panel{gap:9px;animation:photoLightboxEnter .48s cubic-bezier(.18,.75,.25,1) both;transform-origin:center}.photo-lightbox-panel .lightbox-image{animation:photoImageEnter .58s cubic-bezier(.18,.75,.25,1) both}.photo-lightbox-description{width:100%;max-width:850px;color:#d4def5;line-height:1.9;text-align:right;margin:0;padding:4px 8px 8px;white-space:pre-wrap;animation:photoCaptionEnter .55s .12s ease both}.photo-gallery-card:focus-visible{outline:3px solid #b9aaff;outline-offset:4px}#page-photogallery{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 15% 10%,#293b7160,transparent 42%),radial-gradient(ellipse at 85% 80%,#563b7b55,transparent 45%)}#page-photogallery:before,#page-photogallery:after{content:"";position:absolute;inset:-35%;z-index:0;pointer-events:none;background-repeat:repeat;background-size:270px 235px;background-image:radial-gradient(2px 2px at 35px 42px,#e5edffc9 55%,transparent 100%),radial-gradient(1.5px 1.5px at 145px 120px,#9bcaffc9 55%,transparent 100%),radial-gradient(2px 2px at 245px 205px,#d2b8ffc0 55%,transparent 100%),radial-gradient(1.5px 1.5px at 90px 230px,#ffffffaa 55%,transparent 100%);opacity:.62;animation:photoStarsDrift 85s linear infinite}#page-photogallery:after{background-size:390px 330px;background-position:120px 70px;opacity:.38;animation-duration:125s;animation-direction:reverse}#page-photogallery>*{position:relative;z-index:1}@keyframes photoStarsDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(90px,55px,0)}}@keyframes photoBorderGlow{0%,100%{background-position:0% 50%;filter:drop-shadow(0 0 7px #78baffcc) drop-shadow(0 0 14px #9274ff88)}50%{background-position:100% 50%;filter:drop-shadow(0 0 10px #78dfff) drop-shadow(0 0 21px #a27affcc)}}@keyframes photoLightboxEnter{from{opacity:0;transform:translateY(22px) scale(.94);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}@keyframes photoImageEnter{from{opacity:.35;transform:scale(.965)}to{opacity:1;transform:scale(1)}}@keyframes photoCaptionEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}@media(max-width:650px){.photo-gallery-grid{columns:2 145px;column-gap:11px}.photo-gallery-card{margin-bottom:11px;padding:7px}}@media(prefers-reduced-motion:reduce){#page-photogallery:before,#page-photogallery:after,.photo-gallery-card,.photo-lightbox-panel,.photo-lightbox-panel .lightbox-image,.photo-lightbox-description{animation:none!important;transition:none!important}}/* Cosmic Frame: circular animated play portals and glowing captions */
+.cosmic-frame-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,190px));justify-content:center;gap:30px 24px;margin:26px 0 12px}
+.cosmic-frame-card{display:flex;flex-direction:column;align-items:center;gap:13px;min-width:0;cursor:pointer;background:transparent;border:0;padding:8px;color:inherit}
+.cosmic-frame-orbit{width:clamp(118px,16vw,158px);aspect-ratio:1;border-radius:50%;padding:5px;position:relative;display:grid;place-items:center;background:conic-gradient(from 0deg,#ec4899,#7c3aed,#22d3ee,#172554,#ec4899);box-shadow:0 0 10px #d946ef99,0 0 22px #3b82f688;animation:cosmicOrbit 4s linear infinite}
+.cosmic-frame-orbit:before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(from 180deg,transparent 0 12%,#ec4899 20%,#38bdf8 38%,#7c3aed 55%,transparent 72% 100%);filter:blur(8px);opacity:.9;z-index:0;animation:cosmicOrbit 3.2s linear infinite}
+.cosmic-frame-orbit:after{content:"";position:absolute;inset:5px;border-radius:50%;border:1px solid #a5d8ff99;box-shadow:inset 0 0 18px #312e8166;pointer-events:none}
+.cosmic-frame-play{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;position:relative;z-index:1;background:radial-gradient(circle at 35% 25%,#344b83,#111b3b 58%,#080e22);border:2px solid #b8a6ff88;box-shadow:inset 0 0 22px #8b5cf655}
+.cosmic-frame-play span{font-size:clamp(40px,6vw,56px);line-height:1;margin-left:7px;color:#f5c5ff;text-shadow:0 0 5px #f472b6,0 0 12px #a855f7,0 0 22px #38bdf8;animation:cosmicPlayPulse 1.8s ease-in-out infinite}
+.cosmic-frame-caption{width:100%;text-align:center;position:relative;padding:9px 10px;border-radius:10px;background:linear-gradient(120deg,#172447,#241b43);border:1px solid transparent;background-clip:padding-box;box-shadow:0 0 0 1px #8b5cf688,0 0 10px #8b5cf666,0 0 18px #06b6d455;animation:cosmicCaptionGlow 3s ease-in-out infinite}
+.cosmic-frame-caption:before{content:"";position:absolute;inset:-2px;border-radius:12px;padding:2px;background:linear-gradient(110deg,#ec4899,#7c3aed,#22d3ee,#ec4899);background-size:240% 240%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;animation:cosmicCaptionBorder 4s linear infinite}
+.cosmic-frame-caption h3{font-size:14px;line-height:1.6;margin:0;color:#e9d5ff;text-shadow:0 0 5px #c084fc,0 0 11px #8b5cf6;animation:cosmicTitleGlow 2.5s ease-in-out infinite}
+.cosmic-frame-card:hover .cosmic-frame-orbit{filter:brightness(1.25);transform:scale(1.045)}
+.cosmic-frame-card:hover .cosmic-frame-caption{box-shadow:0 0 0 1px #ec4899,0 0 15px #ec4899aa,0 0 24px #22d3ee77}
+.cosmic-video-panel{width:min(100%,1000px)}
+#cosmicVideoPlayer{display:block;width:100%;max-height:72vh;background:#030712;border-radius:12px}
+@keyframes cosmicOrbit{to{transform:rotate(360deg)}}
+@keyframes cosmicPlayPulse{0%,100%{opacity:.82;filter:brightness(.9)}50%{opacity:1;filter:brightness(1.45)}}
+@keyframes cosmicCaptionGlow{0%,100%{box-shadow:0 0 0 1px #8b5cf688,0 0 9px #8b5cf655,0 0 15px #06b6d444}50%{box-shadow:0 0 0 1px #ec4899aa,0 0 13px #ec489988,0 0 20px #22d3ee66}}
+@keyframes cosmicCaptionBorder{to{background-position:240% 50%}}
+@keyframes cosmicTitleGlow{0%,100%{color:#e9d5ff;text-shadow:0 0 5px #c084fc,0 0 11px #8b5cf6}50%{color:#a5f3fc;text-shadow:0 0 5px #22d3ee,0 0 12px #0ea5e9,0 0 18px #2563eb}}
+@media(max-width:600px){.cosmic-frame-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.cosmic-frame-orbit{width:min(34vw,140px)}}
+@media(prefers-reduced-motion:reduce){.cosmic-frame-orbit,.cosmic-frame-orbit:before,.cosmic-frame-play span,.cosmic-frame-caption,.cosmic-frame-caption:before,.cosmic-frame-caption h3{animation:none!important;transition:none!important}}
+.file-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #34466a}.file-row:last-child{border:0}.file-row .grow{flex:1;min-width:0}.file-row a{color:#c6baff;text-decoration:none}.timeline{border-right:2px solid #806fc2;padding-right:20px;margin:15px 8px 0 0}.event{margin:20px 0;position:relative}.event:before{content:"";position:absolute;right:-27px;top:10px;width:11px;height:11px;border-radius:50%;background:#c3b4ff}.notice{border-right:4px solid var(--accent);background:#241f42;padding:12px 15px;border-radius:10px;color:#e2dcff}.manager{display:grid;grid-template-columns:1fr 1fr;gap:15px}.manager .wide{grid-column:1/-1}.manager .panel{box-shadow:none}.upload-box{border:1px dashed #6479a8;border-radius:14px;padding:13px;margin:12px 0;background:#111b34}.upload-box input{width:100%}.custom-body{white-space:pre-wrap;color:#cad5ef}.musicbar{position:fixed;left:12px;bottom:12px;z-index:40;background:#101a31ed;border:1px solid #46577c;border-radius:15px;padding:8px 12px;max-width:calc(100% - 24px);display:flex;align-items:center;gap:7px;flex-wrap:wrap;box-shadow:0 10px 30px #0008}.musicbar span{max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.musicbar .btn{padding:6px 10px;font-size:13px}.musicbar select{width:auto;max-width:180px;min-width:120px;padding:6px 9px;font-size:13px;background:#0d1730;color:#fff}.status{margin-top:10px;min-height:25px;color:var(--good)}.status.error{color:var(--danger)}footer{text-align:center;border-top:1px solid #34436b;color:#aab8d9;padding:24px 12px;margin-top:35px;font-size:13px}a{color:#c9bfff}.pill{display:inline-block;background:#29385f;border:1px solid #536792;border-radius:99px;padding:3px 9px;font-size:12px;color:#dfe7ff}
 @media(max-width:650px){.content{padding:16px 12px}.panel{padding:15px}.solar{height:300px}.o7,.o8{display:none}.manager{grid-template-columns:1fr}.manager .wide{grid-column:auto}.astro-detail{grid-template-columns:1fr}.astro-detail .art{height:130px}.brandline{gap:9px}.brandline img{width:48px;height:48px}.menu-open{top:12px;right:10px;padding:6px 10px}}
 
 .nav{display:none!important}
@@ -332,6 +354,20 @@
     </div>
   </div>
 
+  <section id="page-cosmicframe" class="page">
+    <h2>قاب کیهان</h2>
+    <p class="muted">تماشای کلیپ‌ها و روایت‌های تصویری از شگفتی‌های کیهان</p>
+    <div id="cosmicFrameGrid" class="cosmic-frame-grid"></div>
+    <p id="cosmicFrameEmpty" class="notice">هنوز کلیپی در قاب کیهان بارگذاری نشده است.</p>
+  </section>
+
+  <div id="cosmicVideoLightbox" class="image-lightbox hidden" role="dialog" aria-modal="true" aria-label="پخش کلیپ قاب کیهان">
+    <div class="lightbox-panel cosmic-video-panel">
+      <div class="lightbox-toolbar"><strong id="cosmicVideoTitle">قاب کیهان</strong><button id="cosmicVideoClose" class="btn" type="button" aria-label="بستن ویدئو">بستن ✕</button></div>
+      <video id="cosmicVideoPlayer" controls playsinline preload="metadata"></video>
+    </div>
+  </div>
+
   <section id="page-library" class="page">
     <h2>کتابخانهٔ نجوم</h2><p class="bookcase-intro">قفسه‌ای از منابع آموزشی انجمن؛ روی جلد هر کتاب بزنید تا فایل باز شود. فایل‌های PDF در مرورگر نمایش داده می‌شوند و قالب‌های دیگر برای دریافت آماده‌اند.</p>
     <div id="libraryList" class="panel"></div><p id="libraryEmpty" class="notice">هنوز فایلی در کتابخانه قرار نگرفته است.</p>
@@ -390,6 +426,7 @@
       </div>
       <div class="panel">
         <h3>افزودن عکس به نگارخانه</h3><div class="upload-box"><input id="photoGalleryFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><label for="photoGalleryTitle">عنوان عکس</label><input id="photoGalleryTitle" class="field" maxlength="180"><label for="photoGalleryDesc">توضیحات عکس</label><textarea id="photoGalleryDesc" class="field" rows="3" maxlength="1000"></textarea><button class="btn primary" data-upload="photogallery">بارگذاری در نگارخانه</button></div>
+        <h3>افزودن کلیپ به قاب کیهان</h3><div class="upload-box"><input id="cosmicFrameFile" type="file" accept="video/mp4,video/webm,.mp4,.webm"><label for="cosmicFrameTitle">عنوان کلیپ</label><input id="cosmicFrameTitle" class="field" maxlength="180"><p class="muted small">فقط MP4 و WebM؛ حداکثر حجم هر کلیپ ۱۸ مگابایت.</p><button class="btn primary" data-upload="cosmicframe">بارگذاری در قاب کیهان</button></div>
         <h3>افزودن فایل به کتابخانه</h3><div class="upload-box"><input id="libraryFile" type="file" accept=".pdf,.txt,.zip,.docx,.pptx,.xlsx,.epub"><label for="libraryTitle">عنوان فایل</label><input id="libraryTitle" class="field"><button class="btn primary" data-upload="library">بارگذاری فایل</button></div>
         <h3>افزودن موسیقی</h3><div class="upload-box"><input id="musicFile" type="file" accept="audio/mpeg,audio/ogg,audio/wav,audio/mp4,audio/aac"><label for="musicTitle">نام قطعه</label><input id="musicTitle" class="field"><button class="btn primary" data-upload="music">بارگذاری موسیقی</button></div>
       </div>
@@ -498,7 +535,7 @@ function pageButton(id,label){
 }
 function renderNav(){
  const nav=$("nav"),drawer=$("drawerLinks");nav.innerHTML="";drawer.innerHTML="";
- const links=[["home","خانه"],["members","اعضای انجمن"],["astronomy","دربارهٔ نجوم"],["exhibition","نمایشگاه"],["photogallery","نگارخانه"],["library","کتابخانه"],["tools","ابزار رصد"],["space","سفر انسان به فضا"]];
+ const links=[["home","خانه"],["members","اعضای انجمن"],["astronomy","دربارهٔ نجوم"],["exhibition","نمایشگاه"],["photogallery","نگارخانه"],["cosmicframe","قاب کیهان"],["library","کتابخانه"],["tools","ابزار رصد"],["space","سفر انسان به فضا"]];
  if(state.role==="admin")links.push(["manager","پنل مدیریت"]);
  (state.site.customSections||[]).forEach(function(section){links.push(["custom-"+section.id,section.title]);});
  links.forEach(function(link){nav.appendChild(pageButton(link[0],link[1]));drawer.appendChild(pageButton(link[0],link[1]));});
@@ -596,6 +633,33 @@ function closePhotoLightbox(){
 $("photoLightboxClose").addEventListener("click",closePhotoLightbox);
 $("photoLightbox").addEventListener("click",function(event){if(event.target===$("photoLightbox"))closePhotoLightbox();});
 document.addEventListener("keydown",function(event){if(event.key==="Escape"&&!$("photoLightbox").classList.contains("hidden"))closePhotoLightbox();});
+
+function renderCosmicFrame(){
+ const grid=$("cosmicFrameGrid");grid.innerHTML="";
+ const items=state.files.filter(function(file){return file.kind==="cosmicframe";});
+ items.forEach(function(file){
+  const card=document.createElement("button");card.type="button";card.className="cosmic-frame-card";card.setAttribute("aria-label","پخش کلیپ "+(file.title||"بدون عنوان"));
+  const orbit=document.createElement("span");orbit.className="cosmic-frame-orbit";
+  const play=document.createElement("span");play.className="cosmic-frame-play";
+  const symbol=document.createElement("span");symbol.textContent="▶";play.appendChild(symbol);orbit.appendChild(play);
+  const caption=document.createElement("span");caption.className="cosmic-frame-caption";
+  const title=document.createElement("h3");title.textContent=file.title||"کلیپ نجومی";caption.appendChild(title);
+  card.append(orbit,caption);card.addEventListener("click",function(){openCosmicVideo(file);});grid.appendChild(card);
+ });
+ $("cosmicFrameEmpty").classList.toggle("hidden",items.length>0);
+}
+function openCosmicVideo(file){
+ const player=$("cosmicVideoPlayer");$("cosmicVideoTitle").textContent=file.title||"قاب کیهان";
+ player.src=fileUrl(file.id);$("cosmicVideoLightbox").classList.remove("hidden");document.body.style.overflow="hidden";
+ const attempt=player.play();if(attempt&&attempt.catch)attempt.catch(function(){});
+}
+function closeCosmicVideo(){
+ const player=$("cosmicVideoPlayer");player.pause();player.removeAttribute("src");player.load();
+ $("cosmicVideoLightbox").classList.add("hidden");document.body.style.overflow="";
+}
+$("cosmicVideoClose").addEventListener("click",closeCosmicVideo);
+$("cosmicVideoLightbox").addEventListener("click",function(event){if(event.target===$("cosmicVideoLightbox"))closeCosmicVideo();});
+document.addEventListener("keydown",function(event){if(event.key==="Escape"&&!$("cosmicVideoLightbox").classList.contains("hidden"))closeCosmicVideo();});
 
 function renderLibrary(){
  const list=$("libraryList");list.className="book-grid library-bookshelf";list.innerHTML="";
@@ -721,7 +785,7 @@ function renderManager(){
 function renderAll(){
  $("siteTitle").textContent=state.site.title;$("siteSubtitle").textContent=state.site.subtitle;
  $("homeTitle").textContent=state.site.homeTitle;$("homeText").textContent=state.site.homeText;
- renderNav();renderAstronomy();renderAstronomer();renderGallery();renderPhotoGallery();renderLibrary();renderLogo();renderEntryLogo();renderMusic();renderCustom();
+ renderNav();renderAstronomy();renderAstronomer();renderGallery();renderPhotoGallery();renderCosmicFrame();renderLibrary();renderLogo();renderEntryLogo();renderMusic();renderCustom();
  if(state.role==="admin")renderManager();
 }
 async function saveSite(){
@@ -756,10 +820,10 @@ function sendUpload(form,onProgress){
  });
 }
 async function upload(kind){
- const map={logo:"logoFile",gallery:"galleryFile",photogallery:"photoGalleryFile",library:"libraryFile",music:"musicFile"};
+ const map={logo:"logoFile",gallery:"galleryFile",photogallery:"photoGalleryFile",cosmicframe:"cosmicFrameFile",library:"libraryFile",music:"musicFile"};
  const file=$(map[kind]).files[0];if(!file){alert("ابتدا فایل را انتخاب کنید.");return;}
  const form=new FormData();form.append("file",file);form.append("kind",kind);
- const titleIds={gallery:"galleryTitle",photogallery:"photoGalleryTitle",library:"libraryTitle",music:"musicTitle"};
+ const titleIds={gallery:"galleryTitle",photogallery:"photoGalleryTitle",cosmicframe:"cosmicFrameTitle",library:"libraryTitle",music:"musicTitle"};
  const descIds={gallery:"galleryDesc",photogallery:"photoGalleryDesc"};
  if(titleIds[kind])form.append("title",$(titleIds[kind]).value.trim()||file.name);
  if(descIds[kind])form.append("description",$(descIds[kind]).value.trim());
