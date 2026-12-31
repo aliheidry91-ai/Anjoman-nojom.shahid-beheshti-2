@@ -230,15 +230,21 @@
 }
 
 
-/* Visible animated cosmic glow for exhibition image titles */
+/* Distinct purple-cyan animated glow for exhibition image titles */
 #page-exhibition #galleryGrid .gallery-item h3{
- color:#fff !important;
- text-shadow:0 0 5px #b9aaff,0 0 12px #9a82ff,0 0 20px #70c8ff !important;
- animation:exhibitionTitleGlow 2.2s ease-in-out infinite !important;
+ color:#d9c8ff !important;
+ text-shadow:0 0 3px #b18cff,0 0 8px #8b5cf6,0 0 15px #6d28d9 !important;
+ animation:exhibitionTitleGlow 2.4s ease-in-out infinite !important;
 }
 @keyframes exhibitionTitleGlow{
- 0%,100%{color:#e8e5ff;text-shadow:0 0 5px #9d91ff,0 0 12px #8c7bff !important}
- 50%{color:#fff;text-shadow:0 0 8px #fff,0 0 16px #b9aaff,0 0 26px #70c8ff !important}
+ 0%,100%{
+  color:#c9b5ff;
+  text-shadow:0 0 3px #a78bfa,0 0 8px #8b5cf6,0 0 15px #6d28d9 !important;
+ }
+ 50%{
+  color:#8eeaff;
+  text-shadow:0 0 3px #67e8f9,0 0 9px #06b6d4,0 0 17px #0284c7,0 0 24px #2563eb !important;
+ }
 }
 </style>
 </head>
