@@ -167,7 +167,9 @@ function normalizeUploadMime(kind, mime, name) {
     ".ogg": "audio/ogg",
     ".wav": "audio/wav",
     ".m4a": "audio/mp4",
-    ".aac": "audio/aac"
+    ".aac": "audio/aac",
+    ".mp4": "video/mp4",
+    ".webm": "video/webm"
   };
 
   if (!value || ["application/octet-stream", "binary/octet-stream", "application/x-zip-compressed"].includes(value)) {
@@ -182,7 +184,8 @@ function allowedUpload(kind, mime, size, name) {
     gallery: 8 * 1024 * 1024,
     photogallery: 8 * 1024 * 1024,
     library: 24 * 1024 * 1024,
-    music: 15 * 1024 * 1024
+    music: 15 * 1024 * 1024,
+    cosmicframe: 18 * 1024 * 1024
   };
   const rules = {
     logo: {
@@ -212,6 +215,10 @@ function allowedUpload(kind, mime, size, name) {
     music: {
       extensions: [".mp3", ".ogg", ".wav", ".m4a", ".aac"],
       types: ["audio/mpeg", "audio/ogg", "audio/wav", "audio/x-wav", "audio/mp4", "audio/aac"]
+    },
+    cosmicframe: {
+      extensions: [".mp4", ".webm"],
+      types: ["video/mp4", "video/webm"]
     }
   };
 
@@ -292,7 +299,7 @@ async function handleApi(request, env, url) {
     if (!meta) return json({ error: "فایل پیدا نشد." }, 404);
     const data = await env.FILES_KV.get("file:" + id, "arrayBuffer");
     if (!data) return json({ error: "محتوای فایل پیدا نشد." }, 404);
-    const inline = ["logo", "gallery", "music"].includes(meta.kind) ||
+    const inline = ["logo", "gallery", "music", "cosmicframe"].includes(meta.kind) ||
       (meta.kind === "library" && ["application/pdf", "text/plain"].includes(meta.type));
     const disposition = url.searchParams.get("download") === "1" || !inline ? "attachment" : "inline";
     return new Response(data, {
