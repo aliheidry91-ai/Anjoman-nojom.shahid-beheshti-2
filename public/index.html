@@ -268,6 +268,22 @@
   text-shadow:0 0 3px #67e8f9,0 0 9px #06b6d4,0 0 17px #0284c7,0 0 24px #2563eb !important;
  }
 }
+
+/* Iranian astronomy pioneers profile page */
+.pioneers-intro-panel{position:relative;overflow:hidden;background:radial-gradient(ellipse at 90% 10%,#6653a455,transparent 45%),linear-gradient(135deg,#172443ed,#11182fed)}
+.pioneers-intro-panel:after{content:"✦";position:absolute;left:22px;top:12px;font-size:54px;color:#b8a6ff55;text-shadow:0 0 24px #9b7cff88;pointer-events:none}
+.pioneers-intro-panel .btn{margin-top:8px}
+.pioneer-detail{align-items:stretch;gap:20px}
+.pioneer-emblem{flex:0 0 190px;min-height:190px;display:grid;place-items:center;border-radius:18px;border:1px solid #8f83d7;background:radial-gradient(circle at 50% 45%,#3e4c82 0,#1c2850 48%,#0b142d 78%);font-size:86px;color:#d8c6ff;text-shadow:0 0 12px #b17aff,0 0 28px #38bdf8;box-shadow:inset 0 0 28px #a78bfa33,0 0 18px #6d5ac455}
+.pioneer-info{flex:1;min-width:0}
+.pioneer-info h3{font-size:22px;color:#e5d8ff;margin:0 0 12px}
+.pioneer-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0 16px}
+.pioneer-fact{padding:9px 11px;border:1px solid #40527d;border-radius:11px;background:#0c1730a8;display:flex;flex-direction:column;gap:3px;min-width:0}
+.pioneer-fact strong{font-size:12px;color:#a9cfff}
+.pioneer-fact span{font-size:13px;color:#edf0ff;line-height:1.8}
+.pioneer-info>p{line-height:2.15;margin:8px 0}
+.pioneer-note{padding:8px 11px;border-right:3px solid #8b7ad0;background:#211d3d;color:#d8d1f3;border-radius:8px;font-size:13px}
+@media(max-width:650px){.pioneer-detail{flex-direction:column}.pioneer-emblem{flex:auto;min-height:130px;font-size:65px}.pioneer-facts{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -308,7 +324,7 @@
       <figure class="home-photo"><img src="https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar-system/skywatching/2025/february/Orion_credit_Preston%20Dyches_CC%20BY-NC%202.0.jpg?fit=clip&h=4024&w=768" alt="صورت فلکی شکارچی در آسمان شب" loading="lazy"><figcaption>آسمان شب از زمین<span class="photo-credit">تصویر: NASA/Preston Dyches</span></figcaption></figure>
     </div>
     <div class="panel home-intro-panel"><h2>نجوم؛ دریچه‌ای به ناشناخته‌ها</h2><p class="muted">نجوم دانش مطالعهٔ اجرام آسمانی و پدیده‌های جهان است. از همسایه‌های منظومهٔ شمسی تا دورترین کهکشان‌ها، هر کشف دریچه‌ای تازه به شناخت کیهان باز می‌کند.</p></div>
-    <div class="panel astronomer-panel"><h2>چهرهٔ روز نجوم</h2><p class="muted astronomer-intro">آشنایی با دانشمندان و پژوهشگرانی که نگاه ما به جهان را تغییر دادند</p><div id="astronomerOfDay" class="astronomer-card"></div></div>
+    <div class="panel astronomer-panel pioneers-intro-panel"><h2>پیشگامان نجوم ایران</h2><p class="muted astronomer-intro">با زندگی و دستاوردهای دانشمندان ایرانی آشنا شوید؛ از رصدگران ستارگان در روزگار کهن تا پایه‌گذاران رصدخانه‌ها و اصلاح‌گران گاه‌شماری. در این بخش، مسیر علمی، آثار و میراث هر یک را مرور می‌کنیم.</p><button id="openPioneers" class="btn primary" type="button">آشنایی با پیشگامان نجوم ایران</button></div>
     <div class="grid">
       <article class="card"><img class="card-photo" src="https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia21/pia21047/PIA21047.jpg?crop=faces%2Cfocalpoint&fit=clip&h=1173&w=1441" data-fallback="https://science.nasa.gov/wp-content/uploads/2023/09/PIA05983.jpg" alt="زحل و حلقه‌های آن، تصویر کاسینی" referrerpolicy="no-referrer" loading="eager"><h3>منظومهٔ شمسی</h3><p>خورشید، هشت سیاره، قمرها، سیارک‌ها و دنباله‌دارها یک سامانهٔ گرانشی بزرگ می‌سازند. هر سیاره ویژگی‌های فیزیکی و جوی متفاوتی دارد.</p></article>
       <article class="card"><img class="card-photo" src="https://assets.science.nasa.gov/dynamicimage/assets/science/missions/rst/releases/2026/12/STScI-01M912197P56F57W76FA1F75HH.jpg?fit=clip&h=1280&w=1224" alt="سحابی شکارچی؛ ابرهای گاز و غبار و زادگاه ستارگان" loading="lazy" decoding="async" referrerpolicy="no-referrer"><h3>کهکشان‌ها و سحابی‌ها</h3><p>کهکشان‌ها مجموعه‌هایی از ستاره‌ها، گاز و غبارند؛ سحابی‌ها ابرهای میان‌ستاره‌ای هستند که برخی از آن‌ها زادگاه ستارگان تازه‌اند.</p></article>
@@ -332,7 +348,7 @@
     <div id="astroTabs" class="subnav"></div><div id="astroDetail" class="panel astro-detail"></div>
   </section>
 
-  <section id="page-exhibition" class="page">
+  <section id="page-pioneers" class="page">\n    <h2>پیشگامان نجوم ایران</h2>\n    <p class="muted">نام هر دانشمند را انتخاب کنید تا زندگی، آثار و دستاوردهای علمی او را بخوانید.</p>\n    <div id="pioneerTabs" class="subnav"></div><div id="pioneerDetail" class="panel astro-detail pioneer-detail"></div>\n  </section>\n\n  <section id="page-exhibition" class="page">
     <h2>نمایشگاه انجمن</h2>
     <div id="galleryGrid" class="grid"></div><p id="galleryEmpty" class="notice">هنوز تصویری در نمایشگاه بارگذاری نشده است.</p>
   </section>
@@ -451,12 +467,11 @@ const astro = [
  {name:"سحابی‌ها",image:"https://assets.science.nasa.gov/dynamicimage/assets/science/missions/rst/releases/2026/12/STScI-01M912197P56F57W76FA1F75HH.jpg?fit=clip&h=1280&w=1224",credit:"NASA, STScI, Caltech/IPAC",text:"سحابی‌ها ابرهای گسترده‌ای از گاز و غبار میان‌ستاره‌ای هستند. بعضی از آن‌ها محل تولد ستاره‌ها هستند؛ گرانش می‌تواند بخش‌هایی از ابر را فشرده کند تا هسته‌های پیش‌ستاره‌ای شکل بگیرند. گروهی دیگر از سحابی‌ها از مواد بیرون‌ریختهٔ ستاره‌های پیر یا انفجارهای ستاره‌ای پدید می‌آیند. رصد سحابی‌ها به اخترشناسان کمک می‌کند چرخهٔ تولد و تحول ستاره‌ها را بررسی کنند."},
  {name:"صورت‌های فلکی",image:"https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar-system/skywatching/2025/february/Orion_credit_Preston%20Dyches_CC%20BY-NC%202.0.jpg?fit=clip&h=4024&w=768",credit:"NASA/Preston Dyches",text:"صورت فلکی ناحیه‌ای مشخص از کرهٔ آسمان است که مرزهای تعریف‌شده دارد؛ شکل‌های آشنایی که با وصل‌کردن چند ستاره در ذهن می‌سازیم، الگوهای کمکی برای پیدا کردن آن ناحیه‌اند. ستاره‌های یک صورت فلکی معمولاً در فاصله‌های متفاوتی از زمین قرار دارند و لزوماً از نظر فیزیکی به هم نزدیک نیستند. نقشه‌های آسمان برای شناخت صورت‌های فلکی، جهت‌یابی و برنامه‌ریزی رصد به کار می‌روند."}
 ];
-const astronomers = [
- {name:"ویرا روبین",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Vera_Rubin_AIP_(cropped).jpg?width=700",fallback:"https://commons.wikimedia.org/wiki/Special:FilePath/Vera_Rubin_(cropped).jpg?width=500",credit:"AIP Emilio Segrè Visual Archives · Wikimedia Commons",text:"ویرا روبین اخترشناس آمریکایی بود که با بررسی سرعت چرخش ستارگان در کهکشان‌ها شواهد مهمی برای وجود مادهٔ تاریک فراهم کرد. اندازه‌گیری‌های او نشان داد بخش‌های بیرونی برخی کهکشان‌ها سریع‌تر از آنچه با مادهٔ مرئی انتظار می‌رفت حرکت می‌کنند. این یافته‌ها در تحول اخترفیزیک مدرن نقش مهمی داشتند."},
- {name:"ادوین هابل",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Studio_portrait_photograph_of_Edwin_Powell_Hubble.JPG?width=600",credit:"Johan Hagemeyer · Wikimedia Commons (Public Domain)",text:"ادوین هابل اخترشناس آمریکایی بود. مشاهدات او از کهکشان‌ها نشان داد بسیاری از لکه‌های مه‌آلود آسمان، سامانه‌هایی بیرون از راه شیری‌اند. پژوهش‌های او دربارهٔ رابطهٔ فاصلهٔ کهکشان‌ها و انتقال به سرخ، به شکل‌گیری درک امروزی از انبساط جهان کمک کرد."},
- {name:"کارل ساگان",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Astronomer_Carl_Sagan_in_1987.jpg?width=700",credit:"Kenneth C. Zirkel · Wikimedia Commons (CC BY-SA 4.0)",text:"کارل ساگان دانشمند سیاره‌شناس و مروج علم بود. او در پژوهش دربارهٔ جو سیاره‌ها، امکان‌پذیری حیات در محیط‌های دیگر و مأموریت‌های رباتیک منظومهٔ شمسی مشارکت داشت. کتاب‌ها و برنامه‌های عمومی او میلیون‌ها نفر را با روش علمی و شگفتی‌های کیهان آشنا کرد."},
- {name:"عبدالرحمن صوفی",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Book_Al_Sufi.jpg?width=900",credit:"تصویر نسخه‌ای از سنت نگارگری صورالکواکب · Wikimedia Commons",text:"عبدالرحمن صوفی رازی، اخترشناس ایرانی سدهٔ چهارم هجری، کتاب صورالکواکب را نوشت. او جایگاه و ویژگی‌های ستارگان را با تکیه بر رصد و آثار پیشین توصیف کرد و در انتقال و گسترش دانش ستاره‌شناسی نقش مهمی داشت. اثر او نمونه‌ای ارزشمند از تاریخ علمی جهان اسلام و ایران است."},
- {name:"آنِی جامپ کانن",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Annie_Jump_Cannon_1922_Portrait.jpg?width=600",credit:"New York World-Telegram and the Sun Newspaper · Wikimedia Commons",text:"آنِی جامپ کانن اخترشناس آمریکایی بود که در طبقه‌بندی طیفی ستارگان نقش برجسته‌ای داشت. او با بررسی طیف ستارگان، روشی کارآمد برای دسته‌بندی آن‌ها بر اساس ویژگی‌های نوری‌شان توسعه داد. این سامان‌دهی داده‌ها به پژوهشگران کمک کرد دما و ویژگی‌های فیزیکی ستارگان را بهتر مقایسه کنند."}
+const pioneers = [
+ {name:"عبدالرحمن صوفی رازی",born:"حدود ۹۰۳ میلادی، ری",died:"حدود ۹۸۶ میلادی، احتمالاً شیراز",century:"سدهٔ دهم میلادی",lifespan:"حدود ۸۳ سال",works:"صورالکواکب الثابته (حدود ۹۶۴ میلادی)",text:"عبدالرحمن صوفی از برجسته‌ترین اخترشناسان ایرانی سدهٔ دهم بود. او با مشاهدهٔ آسمان و بررسی داده‌های پیشین، جایگاه و ویژگی‌های ستارگان را بازبینی کرد و شرحی از ۴۸ صورت فلکیِ سنت بطلمیوسی نوشت. کتاب صورالکواکب او برای هر صورت فلکی تصویر و توضیحی جداگانه داشت و در جهان علمی شرق و غرب اثرگذار شد. از کارهای مهم او اصلاح و تکمیل اطلاعات فهرست ستارگان بود.",note:"تاریخ دقیق برخی جزئیات زندگی او در منابع تاریخی یکسان نیست."},
+ {name:"ابوریحان بیرونی",born:"۴ سپتامبر ۹۷۳ میلادی، حوالی کاث در خوارزم تاریخی (امروزه در ازبکستان)",died:"حدود ۱۰۴۸ میلادی، غزنه",century:"سده‌های دهم و یازدهم میلادی",lifespan:"حدود ۷۵ سال",works:"التفهیم لأوائل صناعة التنجیم؛ القانون المسعودی؛ الآثار الباقیه",text:"ابوریحان بیرونی دانشمندی ایرانی‌تبار و چنددانشی بود که در نجوم، ریاضیات، جغرافیا و تاریخ پژوهش کرد. او به رصدهای دقیق آسمانی پرداخت، دربارهٔ حرکت اجرام و روش‌های اندازه‌گیری بحث کرد و در آثارش دانش زمان خود را با محاسبه و مشاهده پیوند داد. کتاب القانون المسعودی از آثار مهم او در نجوم و ریاضیات است. بیرونی همچنین با مطالعهٔ فرهنگ و دانش هند، پژوهشی گسترده دربارهٔ آن سرزمین نوشت.",note:"زادگاه بیرونی در خوارزم تاریخی قرار داشت؛ این ناحیه امروزه در محدودهٔ ازبکستان است."},
+ {name:"عمر خیام نیشابوری",born:"۱۸ مهٔ ۱۰۴۸ میلادی، نیشابور",died:"درگذشت در نیشابور؛ تاریخ دقیق محل اختلاف منابع است و معمولاً حدود دههٔ ۱۱۲۰ میلادی دانسته می‌شود",century:"سده‌های یازدهم و دوازدهم میلادی",lifespan:"حدود ۷۵ تا ۸۰ سال؛ برآوردی به‌دلیل اختلاف در تاریخ درگذشت",works:"زیج ملکشاهی؛ رساله‌های جبر و مقابله و شرح دشواری‌های اقلیدس",text:"عمر خیام ریاضی‌دان، اخترشناس و شاعر برجستهٔ ایرانی بود. او در سامان‌دهی رصدهای نجومی و اصلاح گاه‌شماری در دورهٔ سلجوقی نقش داشت و با گروهی از دانشمندان در تدوین تقویم جلالی همکاری کرد؛ تقویمی که دقت محاسباتی بالایی داشت. شهرت علمی خیام تنها به نجوم محدود نبود و پژوهش‌های او در جبر و هندسه نیز اهمیت فراوانی دارند.",note:"سال درگذشت خیام در منابع یکسان نیست؛ بنابراین سن دقیق او را نمی‌توان با قطعیت تعیین کرد."},
+ {name:"خواجه نصیرالدین طوسی",born:"۱۷ فوریهٔ ۱۲۰۱ میلادی، طوس",died:"۲۵ ژوئن ۱۲۷۴ میلادی، بغداد",century:"سدهٔ سیزدهم میلادی",lifespan:"حدود ۷۳ سال",works:"زیج ایلخانی؛ التذکرة فی علم الهیئة؛ اخلاق ناصری",text:"خواجه نصیرالدین طوسی ریاضی‌دان، فیلسوف و اخترشناس ایرانی بود. او در شکل‌گیری و ادارهٔ رصدخانهٔ مراغه نقش محوری داشت؛ مرکزی علمی که اخترشناسان و پژوهشگران بسیاری در آن فعالیت می‌کردند. طوسی و همکارانش رصدهای گسترده‌ای انجام دادند و جدول‌های نجومی زیج ایلخانی را تدوین کردند. او همچنین در هندسه و مدل‌سازی حرکت سیاره‌ها نوآوری‌هایی داشت که در تاریخ نجوم اهمیت پیدا کردند.",note:"رصدخانهٔ مراغه در سال ۱۲۵۹ میلادی بنیان گذاشته شد و طوسی نخستین چهرهٔ علمی برجستهٔ آن بود."}
 ];
 function esc(value){return String(value == null ? "" : value).replace(/[&<>"']/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];});}
 async function api(path,options){
@@ -535,7 +550,7 @@ function pageButton(id,label){
 }
 function renderNav(){
  const nav=$("nav"),drawer=$("drawerLinks");nav.innerHTML="";drawer.innerHTML="";
- const links=[["home","خانه"],["members","اعضای انجمن"],["astronomy","دربارهٔ نجوم"],["exhibition","نمایشگاه"],["photogallery","نگارخانه"],["cosmicframe","قاب کیهان"],["library","کتابخانه"],["tools","ابزار رصد"],["space","سفر انسان به فضا"]];
+ const links=[["home","خانه"],["members","اعضای انجمن"],["astronomy","دربارهٔ نجوم"],["pioneers","پیشگامان نجوم ایران"],["exhibition","نمایشگاه"],["photogallery","نگارخانه"],["cosmicframe","قاب کیهان"],["library","کتابخانه"],["tools","ابزار رصد"],["space","سفر انسان به فضا"]];
  if(state.role==="admin")links.push(["manager","پنل مدیریت"]);
  (state.site.customSections||[]).forEach(function(section){links.push(["custom-"+section.id,section.title]);});
  links.forEach(function(link){nav.appendChild(pageButton(link[0],link[1]));drawer.appendChild(pageButton(link[0],link[1]));});
@@ -578,13 +593,37 @@ function showAstro(item){
  const paragraph=document.createElement("p");paragraph.className="muted";paragraph.textContent=item.text;
  info.append(heading,paragraph);host.append(buildAstroFigure(item,"تصویر واقعی مرتبط با "+item.name),info);
 }
-function renderAstronomer(){
- const day=(Math.floor(Date.now()/86400000)+2)%astronomers.length;const item=astronomers[day];
- const host=$("astronomerOfDay");host.innerHTML="";
- const info=document.createElement("div");const heading=document.createElement("h3");heading.textContent=item.name;
- const paragraph=document.createElement("p");paragraph.className="muted";paragraph.textContent=item.text;
- info.append(heading,paragraph);host.append(buildAstroFigure(item,"تصویر "+item.name),info);
+function renderPioneers(){
+ const tabs=$("pioneerTabs");tabs.innerHTML="";
+ pioneers.forEach(function(item,index){
+  const button=document.createElement("button");button.type="button";button.textContent=item.name;
+  button.classList.toggle("active",index===0);
+  button.addEventListener("click",function(){
+   tabs.querySelectorAll("button").forEach(function(other){other.classList.remove("active");});
+   button.classList.add("active");showPioneer(item);
+  });
+  tabs.appendChild(button);
+ });
+ showPioneer(pioneers[0]);
 }
+function showPioneer(item){
+ const host=$("pioneerDetail");host.innerHTML="";
+ const emblem=document.createElement("div");emblem.className="pioneer-emblem";emblem.setAttribute("aria-hidden","true");emblem.textContent="✦";
+ const info=document.createElement("div");info.className="pioneer-info";
+ const heading=document.createElement("h3");heading.textContent=item.name;
+ const facts=document.createElement("div");facts.className="pioneer-facts";
+ [["زادگاه و تولد",item.born],["درگذشت",item.died],["دورهٔ زندگی",item.century],["طول عمر",item.lifespan],["آثار شناخته‌شده",item.works]].forEach(function(pair){
+  const row=document.createElement("div");row.className="pioneer-fact";
+  const label=document.createElement("strong");label.textContent=pair[0];
+  const value=document.createElement("span");value.textContent=pair[1];
+  row.append(label,value);facts.appendChild(row);
+ });
+ const paragraph=document.createElement("p");paragraph.className="muted";paragraph.textContent=item.text;
+ info.append(heading,facts,paragraph);
+ if(item.note){const note=document.createElement("p");note.className="pioneer-note";note.textContent=item.note;info.appendChild(note);}
+ host.append(emblem,info);
+}
+$("openPioneers").addEventListener("click",function(){goPage("pioneers");});
 function fileUrl(id){return "/api/files/"+encodeURIComponent(id);}
 function openGalleryImage(src,title){
  const modal=$("imageLightbox"),image=$("lightboxImage");image.src=src;image.alt=title||"تصویر نمایشگاه";$("lightboxTitle").textContent=title||"تصویر نمایشگاه";modal.classList.remove("hidden");document.body.style.overflow="hidden";$("lightboxClose").focus();
@@ -793,7 +832,7 @@ function renderManager(){
 function renderAll(){
  $("siteTitle").textContent=state.site.title;$("siteSubtitle").textContent=state.site.subtitle;
  $("homeTitle").textContent=state.site.homeTitle;$("homeText").textContent=state.site.homeText;
- renderNav();renderAstronomy();renderAstronomer();renderGallery();renderPhotoGallery();renderCosmicFrame();renderLibrary();renderLogo();renderEntryLogo();renderMusic();renderCustom();
+ renderNav();renderAstronomy();renderPioneers();renderGallery();renderPhotoGallery();renderCosmicFrame();renderLibrary();renderLogo();renderEntryLogo();renderMusic();renderCustom();
  if(state.role==="admin")renderManager();
 }
 async function saveSite(){
