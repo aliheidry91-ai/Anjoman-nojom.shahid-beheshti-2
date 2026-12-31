@@ -229,6 +229,17 @@
  header.top .menu-open{top:12px;right:12px}
 }
 
+
+/* Subtle animated glow for exhibition photo titles only */
+#page-exhibition .gallery-item h3{
+ color:#f0eaff;
+ text-shadow:0 0 5px #a99aff,0 0 11px #8c7bff99;
+ animation:exhibitionTitleGlow 3.2s ease-in-out infinite;
+}
+@keyframes exhibitionTitleGlow{
+ 0%,100%{color:#e8e5ff;text-shadow:0 0 4px #9d91ff99,0 0 9px #8c7bff66}
+ 50%{color:#ffffff;text-shadow:0 0 7px #b9aaff,0 0 15px #9a82ff,0 0 22px #70c8ff99}
+}
 </style>
 </head>
 <body>
